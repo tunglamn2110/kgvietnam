@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K&G - Tuyển dụng</title>
+
+<style>
+:root {
+    --primary: #005440;
+    --border: #d8dadd;
+    --background: #f7f8f9;
+    --text: #212529;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--background);
+}
+
+button, input, select, textarea { font: inherit; }
+
+button {
+    border: 0;
+    border-radius: 4px;
+    padding: 9px 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #e7e8eb;
+    color: var(--text);
+}
+
+button:hover { filter: brightness(.96); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { background: var(--primary); color: white; }
+.hidden { display: none !important; }
+.readonly { color: #777; }
+.danger { color: #c44b48; }
+.warning { color: #9b770c; }
+.spacer { flex: 1; }
+
+.navbar {
+    height: 46px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 16px;
+}
+
+.navbar span { cursor: pointer; }
+
+.brand {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 24px;
+    height: 24px;
+    border: 5px solid #35c4af;
+    border-radius: 50%;
+    position: relative;
+}
+
+.logo:after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 5px;
+    background: #35c4af;
+    bottom: -4px;
+    right: -6px;
+    transform: rotate(45deg);
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.user { font-size: 12px; line-height: 15px; }
+
+.database {
+    background: #fff3cd;
+    color: #333;
+    padding: 0 5px;
+}
+
+.control-panel {
+    background: white;
+    min-height: 60px;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.record-name { margin-top: 4px; }
+
+.pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pager button {
+    font-size: 20px;
+    padding: 5px 12px;
+}
+
+.search {
+    width: 400px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    text-align: left;
+}
+
+th {
+    background: #f7f8f9;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) { background: #fafafa; }
+
+tbody tr:hover {
+    background: #edf4f3;
+    cursor: pointer;
+}
+
+tbody tr.selected { background: #cde8ec; }
+
+input[type=checkbox] {
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.center { text-align: center; }
+
+.action-wrapper {
+    position: relative;
+    display: flex;
+    gap: 5px;
+}
+
+.action-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 210px;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 16px #0002;
+    border-radius: 4px;
+    z-index: 20;
+    padding: 7px 0;
+}
+
+.action-menu div {
+    padding: 8px 18px;
+    cursor: pointer;
+}
+
+.action-menu div:hover { background: #f0f1f2; }
+
+.separator {
+    border-top: 1px solid var(--border);
+    margin: 6px 0;
+    padding: 0 !important;
+}
+
+.form-container { padding: 8px 32px 32px; }
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.sheet {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 16px;
+}
+
+.candidate-code { margin-bottom: 12px; }
+
+h1 {
+    font-size: 32px;
+    font-weight: 400;
+    color: #151515;
+    margin: 0 0 26px;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+}
+
+.tab {
+    padding: 12px 17px;
+    background: #f7f8f9;
+    border: 1px solid var(--border);
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    margin-right: -1px;
+    margin-bottom: -1px;
+}
+
+.tab.active {
+    background: white;
+    border-top: 3px solid var(--primary);
+    border-bottom-color: white;
+    color: var(--primary);
+    padding-top: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.group {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 16px 20px;
+    min-height: 235px;
+}
+
+.group-title {
+    font-weight: 700;
+    font-size: 13px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 9px;
+    margin-bottom: 8px;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    align-items: start;
+    min-height: 37px;
+    padding: 9px 0;
+    gap: 8px;
+}
+
+.field label {
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.help {
+    color: #1685a0;
+    font-size: 11px;
+    vertical-align: super;
+    margin-left: 3px;
+}
+
+.field input, .field select {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    padding: 3px 0;
+}
+
+.field input:focus,
+.field select:focus {
+    border-bottom: 1px solid var(--primary);
+}
+
+.smart-button {
+    border: 1px solid var(--border);
+    background: white;
+    font-weight: 400;
+    padding: 5px 12px;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    background: white;
+    width: 91%;
+    max-width: 1500px;
+    border-radius: 5px;
+    box-shadow: 0 4px 20px #0003;
+    max-height: 95vh;
+    overflow: auto;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.close {
+    margin-left: auto;
+    background: transparent;
+    font-size: 27px;
+    font-weight: 400;
+    color: #888;
+    padding: 0;
+}
+
+.modal-body { padding: 30px 24px 45px; }
+
+.modal-body .field {
+    grid-template-columns: 230px 1fr;
+    min-height: 48px;
+    font-size: 16px;
+}
+
+.modal-body select {
+    border-bottom: 1px solid var(--primary);
+    padding: 7px 0;
+}
+
+.modal-footer {
+    padding: 22px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.modal-footer button {
+    font-size: 16px;
+    padding: 12px 16px;
+}
+
+.toast {
+    position: fixed;
+    right: 25px;
+    top: 65px;
+    background: white;
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 3px 15px #0002;
+    padding: 18px;
+    z-index: 200;
+}
+
+/* BULK WIZARD */
+
+.bulk-modal { max-width: 1350px; }
+
+.bulk-body { padding: 24px 24px 18px; }
+
+.bulk-default {
+    background: #f7f8f9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px 6px;
+    margin-bottom: 18px;
+}
+
+.bulk-default-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.bulk-default-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+}
+
+.bulk-default .field {
+    grid-template-columns: 170px 1fr;
+    min-height: 40px;
+    font-size: 15px;
+}
+
+.bulk-table-wrap {
+    max-height: 46vh;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.bulk-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-size: 13px;
+    padding: 11px 10px;
+}
+
+.bulk-table td {
+    padding: 8px 10px;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.bulk-table tbody tr:hover {
+    background: inherit;
+    cursor: default;
+}
+
+.bulk-table select {
+    width: 100%;
+    min-width: 165px;
+    border: none;
+    border-bottom: 1px solid var(--primary);
+    background: transparent;
+    padding: 6px 0;
+    outline: none;
+}
+
+.row-error { background: #fdf0ef !important; }
+.row-warn { background: #fff8e1 !important; }
+
+.row-status { font-size: 13px; }
+.row-status.ok { color: var(--primary); }
+.row-status.error { color: #c44b48; font-weight: 600; }
+.row-status.warn { color: #9b770c; }
+.row-status.info { color: #888; }
+
+.mini {
+    white-space: nowrap;
+    padding: 5px 10px;
+    font-weight: 400;
+    font-size: 13px;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.remove-row {
+    background: transparent;
+    font-size: 20px;
+    color: #888;
+    padding: 2px 8px;
+}
+
+.bulk-hint {
+    margin-left: 12px;
+    font-size: 14px;
+    color: #888;
+}
+
+.bulk-hint.bad { color: #c44b48; }
+
+/* APPLICATION FORM */
+
+.app-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.app-header-grid .field {
+    grid-template-columns: 190px 1fr;
+    min-height: 36px;
+}
+
+.pipeline {
+    display: flex;
+    align-items: center;
+    overflow: auto;
+}
+
+.stage {
+    background: #e7e8eb;
+    color: #64686f;
+    padding: 11px 19px;
+    margin-left: -7px;
+    white-space: nowrap;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 10px) 0,
+        100% 50%,
+        calc(100% - 10px) 100%,
+        0 100%,
+        10px 50%
+    );
+}
+
+.stage:first-child {
+    margin-left: 0;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 10px) 0,
+        100% 50%,
+        calc(100% - 10px) 100%,
+        0 100%
+    );
+}
+
+.stage.active {
+    background: #dcece7;
+    color: #005440;
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-block;
+    background: #dedfe1;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+}
+
+.app-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.app-info-grid .group { min-height: 100px; }
+.app-info-grid .field { grid-template-columns: 180px 1fr; }
+.full-width { grid-column: 1 / -1; }
+.app-link { color: var(--primary); cursor: pointer; }
+
+@media(max-width: 900px) {
+    .form-grid,
+    .app-header-grid,
+    .app-info-grid,
+    .bulk-default-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-container { padding: 8px; }
+    .navbar { gap: 12px; }
+    .nav-right { display: none; }
+    .search { width: 180px; }
+    .table-wrapper { overflow: auto; }
+    .table-wrapper table { min-width: 1100px; }
+    .tabs { overflow: auto; }
+    .modal-body .field { grid-template-columns: 150px 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        <div class="logo"></div>
+        Tuyển dụng
+    </div>
+
+    <span>Yêu cầu tuyển dụng</span>
+    <span onclick="showList()">Ứng viên</span>
+    <span onclick="showAllApplications()">Quá trình ứng tuyển</span>
+    <span>Báo cáo</span>
+    <span>Cấu hình</span>
+
+    <div class="nav-right">
+        <span>⚙</span>
+        <span>☏</span>
+        <span>◷</span>
+        <span>K&G Corp</span>
+
+        <div class="user">
+            Mitchell Admin<br>
+            <span class="database">▤ kg_dev</span>
+        </div>
+    </div>
+</nav>
+
+<!-- LIST VIEW HỒ SƠ ỨNG VIÊN -->
+
+<section id="listView">
+
+    <div class="control-panel">
+
+        <button class="primary" onclick="newCandidate()">Mới</button>
+
+        <span style="font-size:17px">Hồ sơ ứng viên</span>
+
+        <div class="spacer"></div>
+
+        <input id="search" class="search"
+               placeholder="Tìm kiếm..."
+               oninput="renderTable()">
+
+        <div id="bulkActions" class="action-wrapper hidden">
+
+            <button id="selectedCount"
+                    onclick="clearSelection()"></button>
+
+            <button onclick="toggleActions()">⚙ Tác vụ</button>
+
+            <div id="actionMenu" class="action-menu hidden">
+
+                <div onclick="exportCSV()">↥ Xuất</div>
+                <div onclick="notify('Chức năng demo')">▤ Chèn vào bảng tính</div>
+                <div onclick="duplicateSelected()">▢ Nhân bản</div>
+                <div onclick="archiveSelected()">▣ Lưu trữ</div>
+                <div onclick="restoreAll()">↥ Bỏ lưu trữ</div>
+                <div class="danger" onclick="deleteSelected()">♜ Xóa</div>
+
+                <div class="separator"></div>
+
+                <div onclick="openBulkWizard()">▦ Tạo ứng tuyển</div>
+
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="pager">
+            <span id="listCount"></span>
+            <button>‹</button>
+            <button>›</button>
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        <input type="checkbox" id="checkAll"
+                               onchange="selectAll(this.checked)">
+                    </th>
+                    <th>#</th>
+                    <th>Mã ứng viên</th>
+                    <th>Họ và tên</th>
+                    <th>Email</th>
+                    <th>Điện thoại</th>
+                    <th>Số CCCD / Hộ chiếu</th>
+                    <th class="center">Số lần ứng tuyển</th>
+                    <th>Blacklist</th>
+                    <th>Có thể trùng</th>
+                </tr>
+            </thead>
+
+            <tbody id="candidateRows"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- FORM VIEW HỒ SƠ ỨNG VIÊN -->
+
+<section id="formView" class="hidden">
+
+    <div class="control-panel">
+
+        <button onclick="newCandidate()"
+                style="background:white;border:1px solid #005440;color:#005440">
+            Mới
+        </button>
+
+        <div>
+            <div class="breadcrumb" onclick="showList()">Hồ sơ ứng viên</div>
+            <div class="record-name" id="breadcrumbName"></div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button class="smart-button" onclick="openCandidateApplications()">
+            ▣ Quá trình ứng tuyển<br>
+            <span id="applicationCount"></span>
+        </button>
+
+        <div class="spacer"></div>
+
+        <div class="pager">
+            <span id="recordPosition"></span>
+            <button onclick="navigate(-1)">‹</button>
+            <button onclick="navigate(1)">›</button>
+        </div>
+
+    </div>
+
+    <div class="form-container">
+
+        <div class="toolbar">
+
+            <button class="primary" onclick="openModal()">
+                Tạo ứng tuyển
+            </button>
+
+            <button id="blacklistButton" onclick="toggleBlacklist()">
+                Đưa vào blacklist
+            </button>
+
+            <button onclick="notify('Gộp hồ sơ: chức năng demo')">
+                Gộp hồ sơ
+            </button>
+
+        </div>
+
+        <div class="sheet">
+
+            <div class="candidate-code" id="candidateCode"></div>
+            <h1 id="candidateName"></h1>
+
+            <div class="tabs">
+                <div class="tab active" onclick="openTab(0)">Thông tin cá nhân</div>
+                <div class="tab" onclick="openTab(1)">Đào tạo</div>
+                <div class="tab" onclick="openTab(2)">Kinh nghiệm làm việc</div>
+                <div class="tab" onclick="openTab(3)">Thông tin khác</div>
+                <div class="tab" onclick="openTab(4)">Quá trình ứng tuyển</div>
+            </div>
+
+            <div id="tabContent"></div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LIST VIEW QUÁ TRÌNH ỨNG TUYỂN -->
+
+<section id="applicationListView" class="hidden">
+
+    <div class="control-panel">
+
+        <button class="primary" onclick="showList()">Mới</button>
+
+        <span style="font-size:17px">Quá trình ứng tuyển</span>
+
+        <div class="spacer"></div>
+
+        <span id="applicationFilter"
+              style="background:#e7e8eb;padding:7px 12px;border-radius:4px">
+        </span>
+
+        <input id="applicationSearch" class="search"
+               placeholder="Tìm kiếm..."
+               oninput="renderApplicationList()">
+
+        <div class="spacer"></div>
+
+        <div class="pager">
+            <span id="appListCount"></span>
+            <button>‹</button>
+            <button>›</button>
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th><input type="checkbox"></th>
+                    <th>Mã ứng tuyển</th>
+                    <th>Ứng viên</th>
+                    <th>Email</th>
+                    <th>Điện thoại</th>
+                    <th>Yêu cầu tuyển dụng</th>
+                    <th>Vị trí công việc</th>
+                    <th>Nguồn</th>
+                    <th>Trạng thái ứng viên</th>
+                    <th>Giai đoạn</th>
+                </tr>
+            </thead>
+
+            <tbody id="applicationRows"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- FORM VIEW QUÁ TRÌNH ỨNG TUYỂN -->
+
+<section id="applicationFormView" class="hidden">
+
+    <div class="control-panel">
+
+        <button onclick="showList()"
+                style="background:white;border:1px solid #005440;color:#005440">
+            Mới
+        </button>
+
+        <div>
+            <div class="breadcrumb" onclick="showApplicationList()">
+                Quá trình ứng tuyển
+            </div>
+            <div id="appBreadcrumb" class="record-name"></div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button class="smart-button" onclick="openRelatedCandidate()">
+            ▣ Ứng viên<br>1
+        </button>
+
+        <button class="smart-button">
+            ▦ Không có cuộc gặp
+        </button>
+
+        <div class="spacer"></div>
+
+        <div class="pager">
+            <span id="appPosition"></span>
+            <button onclick="navigateApplication(-1)">‹</button>
+            <button onclick="navigateApplication(1)">›</button>
+        </div>
+
+    </div>
+
+    <div class="form-container">
+
+        <div class="toolbar">
+
+            <button class="primary" onclick="advanceApplication()">
+                Đạt sàng lọc CV
+            </button>
+
+            <button onclick="resetApplication()">Rút về dự thảo</button>
+
+            <button onclick="openRelatedCandidate()">Mở hồ sơ ứng viên</button>
+
+            <button onclick="rejectApplication()">Từ chối</button>
+
+            <div class="spacer"></div>
+
+            <div id="pipeline" class="pipeline"></div>
+
+        </div>
+
+        <div class="sheet">
+
+            <div style="color:#888;margin-bottom:12px">
+                Ứng viên <span class="help">?</span>
+            </div>
+
+            <h1 id="appCandidateName"></h1>
+
+            <div class="app-header-grid">
+                <div id="appPersonalFields"></div>
+                <div id="appRecruitmentFields"></div>
+            </div>
+
+            <div class="tabs" style="margin-top:20px">
+                <div class="tab" onclick="openApplicationTab(0)">Ghi chú</div>
+                <div class="tab active" onclick="openApplicationTab(1)">Thông tin ứng tuyển</div>
+                <div class="tab" onclick="openApplicationTab(2)">Sơ vấn</div>
+                <div class="tab" onclick="openApplicationTab(3)">Hồ sơ ứng viên</div>
+            </div>
+
+            <div id="applicationTabContent"></div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WIZARD TẠO ỨNG TUYỂN ĐƠN LẺ -->
+
+<div class="overlay hidden" id="wizard">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            Tạo ứng tuyển
+            <button class="close" onclick="closeModal()">×</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="field">
+                <label>Yêu cầu tuyển dụng<span class="help">?</span></label>
+                <select id="recruitmentRequest" onchange="updatePosition()"></select>
+            </div>
+
+            <div class="field">
+                <label>Vị trí công việc<span class="help">?</span></label>
+                <span class="readonly" id="jobPosition"></span>
+            </div>
+
+            <div class="field">
+                <label>Nguồn<span class="help">?</span></label>
+                <select id="source"></select>
+            </div>
+
+            <div class="field">
+                <label>CV lần này<span class="help">?</span></label>
+
+                <div>
+                    <button onclick="$('cv').click()">📎 CV lần này</button>
+
+                    <input type="file" id="cv" hidden
+                           accept=".pdf,.doc,.docx"
+                           onchange="showFileName()">
+
+                    <span id="fileName"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="primary" onclick="createApplication()">Tạo ứng tuyển</button>
+            <button onclick="closeModal()">Hủy bỏ</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- BULK WIZARD -->
+
+<div class="overlay hidden" id="bulkWizard">
+
+    <div class="modal bulk-modal">
+
+        <div class="modal-header">
+            <span id="bulkTitle">Tạo ứng tuyển</span>
+            <button class="close" onclick="closeBulk()">×</button>
+        </div>
+
+        <div class="modal-body bulk-body">
+
+            <div class="bulk-default">
+
+                <div class="bulk-default-title">
+                    THÔNG TIN ÁP DỤNG CHUNG
+                </div>
+
+                <div class="bulk-default-grid">
+
+                    <div class="field">
+                        <label>Yêu cầu tuyển dụng<span class="help">?</span></label>
+                        <select id="bulkRequest"
+                                onchange="applyAll('requestId',this.value)">
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Nguồn<span class="help">?</span></label>
+                        <select id="bulkSource"
+                                onchange="applyAll('source',this.value)">
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bulk-table-wrap">
+
+                <table class="bulk-table">
+
+                    <thead>
+                        <tr>
+                            <th>Ứng viên</th>
+                            <th>Yêu cầu tuyển dụng</th>
+                            <th>Vị trí công việc</th>
+                            <th>Nguồn</th>
+                            <th>CV lần này</th>
+                            <th>Kết quả kiểm tra</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bulkRows"></tbody>
+
+                </table>
+
+            </div>
+
+            <input type="file" id="bulkCvInput" hidden
+                   accept=".pdf,.doc,.docx"
+                   onchange="bulkCvPicked()">
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button class="primary" id="bulkCreate" onclick="createBulk()">
+                Tạo ứng tuyển
+            </button>
+
+            <button onclick="closeBulk()">Hủy bỏ</button>
+
+            <span class="bulk-hint" id="bulkHint"></span>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const REQUESTS = [
+    {
+        value: "1",
+        text: "YCTD-2026-001 — Chuyên viên kế toán",
+        position: "Chuyên viên kế toán",
+        company: "K&G Corp",
+        department: "Phòng Tài chính - Kế toán",
+        recruiter: "Mitchell Admin"
+    },
+    {
+        value: "2",
+        text: "YCTD-2026-002 — Nhân viên bán hàng",
+        position: "Nhân viên bán hàng",
+        company: "K&G Corp",
+        department: "Khối Kinh doanh",
+        recruiter: "Mitchell Admin"
+    },
+    {
+        value: "3",
+        text: "YCTD-2026-003 — Chuyên viên tuyển dụng",
+        position: "Chuyên viên tuyển dụng",
+        company: "K&G Corp",
+        department: "Phòng Nhân sự",
+        recruiter: "Mitchell Admin"
+    },
+    {
+        value: "4",
+        text: "YCTD-2026-004 — Chuyên viên kế toán",
+        position: "Chuyên viên kế toán",
+        company: "K&G Corp",
+        department: "Phòng Tài chính - Kế toán",
+        recruiter: "Mitchell Admin"
+    }
+];
+
+const SOURCES = [
+    "Website tuyển dụng",
+    "Facebook",
+    "TopCV",
+    "Giới thiệu nội bộ"
+];
+
+const names = [
+    "Lý Thị Hồng Nhung",
+    "Trịnh Quốc Toàn",
+    "Bùi Thị Kim Ngân",
+    "Đỗ Văn Hùng",
+    "Ngô Thị Phương Thảo",
+    "Hoàng Thị Mỹ Linh",
+    "Lê Minh Quang",
+    "Phạm Thị Ngọc Anh",
+    "Trần Văn Khải",
+    "Nguyễn Thị Thu Hiền",
+    "Vũ Thị Thanh Tâm",
+    "Đặng Thu Trang",
+    "Vũ Minh Tuấn",
+    "Đỗ Khánh Linh",
+    "Phạm Đức Anh",
+    "Nguyễn Thu Hà"
+];
+
+const STAGES = [
+    "Mới",
+    "Sơ tuyển",
+    "Phỏng vấn",
+    "Offer",
+    "Onboard",
+    "Loại/Hủy"
+];
+
+function slug(name) {
+    return name.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .replace(/đ/g,"d")
+        .replaceAll(" ",".");
+}
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g,c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
+let candidates = names.map((name,i) => ({
+    id:57-i,
+    name,
+    email:slug(name)+"@kg.test",
+    phone:"09"+String(48132750+i*321),
+    identity:"",
+    birth:i===0?"17 thg 5, 1997":"",
+    gender:i===0?"Nữ":"",
+    blacklist:i===12,
+    duplicate:i===11,
+    archived:false,
+    applications:[],
+    education:[],
+    experience:[]
+}));
+
+let selected = new Set();
+let current = 0;
+let bulkRows = [];
+let bulkCvTarget = -1;
+let applicationScope = [];
+let currentApplicationIndex = 0;
+let applicationFilter = "Tất cả ứng tuyển";
+let nextApplicationId = 1;
+
+function code(c) {
+    return "UV-2026-"+String(c.id).padStart(5,"0");
+}
+
+function getRequest(id) {
+    return REQUESTS.find(r=>r.value===String(id));
+}
+
+function getCandidate(id) {
+    return candidates.find(c=>c.id===id);
+}
+
+function optionsHTML(items,value,placeholder="") {
+    return `<option value="">${esc(placeholder)}</option>`+
+        items.map(item=>{
+            const v=typeof item==="string"?item:item.value;
+            const t=typeof item==="string"?item:item.text;
+
+            return `<option value="${esc(v)}"
+                ${v===value?"selected":""}>${esc(t)}</option>`;
+        }).join("");
+}
+
+function hideAllViews() {
+    [
+        "listView",
+        "formView",
+        "applicationListView",
+        "applicationFormView"
+    ].forEach(id=>$(id).classList.add("hidden"));
+}
+
+function notify(message) {
+    const toast=document.createElement("div");
+    toast.className="toast";
+    toast.textContent=message;
+    document.body.appendChild(toast);
+    setTimeout(()=>toast.remove(),3500);
+}
+
+function filtered() {
+    const q=$("search").value.toLowerCase();
+
+    return candidates.filter(c=>
+        !c.archived &&
+        [c.name,c.email,c.phone,code(c)]
+            .join(" ").toLowerCase().includes(q)
+    );
+}
+
+/* LIST VIEW */
+
+function renderTable() {
+    const rows=filtered();
+
+    $("candidateRows").innerHTML=rows.map((c,i)=>`
+        <tr class="${selected.has(c.id)?"selected":""}
+                   ${c.blacklist?"danger":c.duplicate?"warning":""}"
+            onclick="openCandidate(${c.id})">
+
+            <td onclick="event.stopPropagation()">
+                <input type="checkbox"
+                    ${selected.has(c.id)?"checked":""}
+                    onchange="selectRow(${c.id},this.checked)">
+            </td>
+
+            <td>${i+1}</td>
+            <td>${code(c)}</td>
+            <td>${esc(c.name)}</td>
+            <td>${esc(c.email)}</td>
+            <td>${esc(c.phone)}</td>
+            <td>${esc(c.identity)}</td>
+            <td class="center">${c.applications.length}</td>
+
+            <td>
+                <input type="checkbox" disabled
+                       ${c.blacklist?"checked":""}>
+            </td>
+
+            <td>
+                <input type="checkbox" disabled
+                       ${c.duplicate?"checked":""}>
+            </td>
+
+        </tr>
+    `).join("");
+
+    $("listCount").textContent=rows.length
+        ?`1-${rows.length} / ${rows.length}`:"0 / 0";
+
+    $("bulkActions").classList.toggle("hidden",!selected.size);
+    $("search").classList.toggle("hidden",!!selected.size);
+    $("selectedCount").textContent=selected.size+" đã chọn　×";
+
+    $("checkAll").checked=
+        rows.length>0 && rows.every(c=>selected.has(c.id));
+}
+
+function selectRow(id,checked) {
+    checked?selected.add(id):selected.delete(id);
+    renderTable();
+}
+
+function selectAll(checked) {
+    filtered().forEach(c=>
+        checked?selected.add(c.id):selected.delete(c.id)
+    );
+    renderTable();
+}
+
+function clearSelection() {
+    selected.clear();
+    $("actionMenu").classList.add("hidden");
+    renderTable();
+}
+
+function toggleActions() {
+    $("actionMenu").classList.toggle("hidden");
+}
+
+function showList() {
+    hideAllViews();
+    $("listView").classList.remove("hidden");
+    renderTable();
+}
+
+/* CANDIDATE FORM */
+
+function openCandidate(id) {
+    current=candidates.findIndex(c=>c.id===id);
+    if(current<0)return;
+
+    hideAllViews();
+    $("formView").classList.remove("hidden");
+
+    renderForm();
+    openTab(0);
+}
+
+function renderForm() {
+    const c=candidates[current];
+
+    $("candidateCode").textContent=code(c);
+    $("candidateName").textContent=c.name;
+    $("breadcrumbName").textContent=`[${code(c)}] ${c.name} ⚙`;
+    $("applicationCount").textContent=c.applications.length;
+    $("recordPosition").textContent=`${current+1} / ${candidates.length}`;
+
+    $("blacklistButton").textContent=c.blacklist
+        ?"Bỏ blacklist":"Đưa vào blacklist";
+}
+
+function field(label,value="",key="") {
+    return `
+        <div class="field">
+            <label>${label}<span class="help">?</span></label>
+
+            <input value="${esc(value)}"
+                ${key?`onchange="saveField('${key}',this.value)"`:""}>
+        </div>
+    `;
+}
+
+function appField(label,value="",link=false) {
+    return `
+        <div class="field">
+            <label>${label}<span class="help">?</span></label>
+            <div class="${link?"app-link":""}">${esc(value)}</div>
+        </div>
+    `;
+}
+
+function group(title,content) {
+    return `
+        <div class="group">
+            <div class="group-title">${title}</div>
+            ${content}
+        </div>
+    `;
+}
+
+function saveField(key,value) {
+    candidates[current][key]=value;
+}
+
+function openTab(index) {
+    document.querySelectorAll("#formView .tab")
+        .forEach((tab,i)=>tab.classList.toggle("active",i===index));
+
+    const c=candidates[current];
+    let html="";
+
+    if(index===0) {
+        html=`<div class="form-grid">
+
+        ${group("LIÊN HỆ",
+            field("Email",c.email,"email")+
+            field("Điện thoại",c.phone,"phone")+
+            field("Facebook",c.facebook,"facebook")+
+            field("LinkedIn",c.linkedin,"linkedin")
+        )}
+
+        ${group("NHÂN THÂN",
+            field("Ngày sinh",c.birth,"birth")+
+            field("Giới tính",c.gender,"gender")+
+            field("Số CCCD / Hộ chiếu",c.identity,"identity")+
+            field("Ngày cấp CCCD",c.issueDate,"issueDate")+
+            field("Nơi cấp CCCD",c.issuePlace,"issuePlace")
+        )}
+
+        ${group("THÔNG TIN CÁ NHÂN",
+            field("Nơi sinh",c.birthplace,"birthplace")+
+            field("Quê quán",c.hometown,"hometown")+
+            field("Dân tộc",c.ethnicity,"ethnicity")+
+            field("Tôn giáo",c.religion,"religion")+
+            field("Tình trạng hôn nhân",c.marital,"marital")
+        )}
+
+        ${group("ĐỊA CHỈ",
+            field("Địa chỉ thường trú: Số nhà, đường",c.address,"address")+
+            field("Địa chỉ thường trú: Tỉnh/Thành phố",c.city,"city")+
+            field("Địa chỉ thường trú: Xã/Phường",c.ward,"ward")+
+            field("Địa chỉ hiện tại: Số nhà, đường",c.currentAddress,"currentAddress")+
+            field("Địa chỉ hiện tại: Tỉnh/Thành phố",c.currentCity,"currentCity")
+        )}
+
+        </div>`;
+    }
+
+    if(index===1 || index===2) {
+
+        const key=index===1?"education":"experience";
+
+        const columns=index===1
+            ?["Trường đào tạo","Chuyên ngành","Trình độ","Từ năm","Đến năm"]
+            :["Công ty","Vị trí công việc","Từ ngày","Đến ngày","Mô tả"];
+
+        html=`
+            <table style="margin-top:16px">
+                <thead>
+                    <tr>${columns.map(x=>`<th>${x}</th>`).join("")}</tr>
+                </thead>
+
+                <tbody>
+                    ${c[key].map((row,r)=>`
+                        <tr>
+                            ${row.map((value,col)=>`
+                                <td>
+                                    <input value="${esc(value)}"
+                                           style="width:100%;border:0;background:transparent"
+                                           onchange="saveLine('${key}',${r},${col},this.value)">
+                                </td>
+                            `).join("")}
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+
+            <p class="app-link"
+               onclick="addLine('${key}',${index},${columns.length})">
+                Thêm một dòng
+            </p>
+        `;
+    }
+
+    if(index===3) {
+        html=`<div class="form-grid">
+            ${group("THÔNG TIN KHÁC",
+                field("Mức lương mong muốn",c.salary,"salary")+
+                field("Ghi chú",c.notes,"notes")
+            )}
+        </div>`;
+    }
+
+    if(index===4) {
+        html=`
+            <table style="margin-top:16px">
+                <thead>
+                    <tr>
+                        <th>Mã ứng tuyển</th>
+                        <th>Yêu cầu tuyển dụng</th>
+                        <th>Vị trí công việc</th>
+                        <th>Nguồn</th>
+                        <th>CV</th>
+                        <th>Giai đoạn</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${c.applications.map((a,i)=>`
+                        <tr onclick="openCandidateApplication(${i})">
+                            <td>${esc(a.code)}</td>
+                            <td>${esc(a.request)}</td>
+                            <td>${esc(a.position)}</td>
+                            <td>${esc(a.source)}</td>
+                            <td>${esc(a.cv)}</td>
+                            <td>${esc(a.stage)}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+
+            <p class="app-link" onclick="openModal()">
+                Tạo ứng tuyển
+            </p>
+        `;
+    }
+
+    $("tabContent").innerHTML=html;
+}
+
+function addLine(key,index,count) {
+    candidates[current][key].push(Array(count).fill(""));
+    openTab(index);
+}
+
+function saveLine(key,row,col,value) {
+    candidates[current][key][row][col]=value;
+}
+
+function navigate(direction) {
+    const next=current+direction;
+
+    if(next>=0 && next<candidates.length) {
+        openCandidate(candidates[next].id);
+    }
+}
+
+function newCandidate() {
+    const name=prompt("Họ và tên ứng viên");
+
+    if(!name || !name.trim())return;
+
+    const id=Math.max(0,...candidates.map(c=>c.id))+1;
+
+    candidates.unshift({
+        id,
+        name:name.trim(),
+        email:"",
+        phone:"",
+        identity:"",
+        blacklist:false,
+        duplicate:false,
+        archived:false,
+        applications:[],
+        education:[],
+        experience:[]
+    });
+
+    openCandidate(id);
+}
+
+function toggleBlacklist() {
+    const c=candidates[current];
+    c.blacklist=!c.blacklist;
+    renderForm();
+
+    notify(c.blacklist?"Đã đưa vào blacklist":"Đã bỏ blacklist");
+}
+
+/* VALIDATION DÙNG CHUNG */
+
+function rowStatus(row) {
+    const c=getCandidate(row.id);
+
+    if(!c || c.archived) {
+        return {type:"error",text:"Hồ sơ không còn khả dụng"};
+    }
+
+    if(c.blacklist) {
+        return {type:"error",text:"Ứng viên trong blacklist"};
+    }
+
+    if(!row.requestId) {
+        return {type:"info",text:"Chưa chọn yêu cầu tuyển dụng"};
+    }
+
+    if(!getRequest(row.requestId)) {
+        return {type:"error",text:"Yêu cầu tuyển dụng không hợp lệ"};
+    }
+
+    if(c.applications.some(a=>a.requestId===row.requestId)) {
+        return {type:"error",text:"Đã ứng tuyển YCTD này"};
+    }
+
+    if(c.duplicate) {
+        return {type:"warn",text:"Hồ sơ có thể trùng"};
+    }
+
+    return {type:"ok",text:"Hợp lệ"};
+}
+
+function makeApplication(row) {
+    const c=getCandidate(row.id);
+    const req=getRequest(row.requestId);
+
+    const a={
+        id:nextApplicationId++,
+        candidateId:c.id,
+        code:`UT-2026-${c.id}-${c.applications.length+1}`,
+        requestId:req.value,
+        request:req.text,
+        position:req.position,
+        company:req.company,
+        department:req.department,
+        recruiter:req.recruiter,
+        source:row.source||"",
+        cv:row.cv||"",
+        cvFile:row.cvFile||null,
+        status:"Mới",
+        stage:"Mới",
+        notes:"",
+        salary:"",
+        benefits:"",
+        startDate:"",
+        workType:"",
+        workLocation:"",
+        travel:"",
+        expectation:"",
+        goal:""
+    };
+
+    c.applications.push(a);
+    return a;
+}
+
+/* SINGLE WIZARD */
+
+function openModal() {
+    $("recruitmentRequest").innerHTML=optionsHTML(REQUESTS,"");
+    $("source").innerHTML=optionsHTML(SOURCES,"");
+    $("cv").value="";
+    $("fileName").textContent="";
+    updatePosition();
+    $("wizard").classList.remove("hidden");
+}
+
+function closeModal() {
+    $("wizard").classList.add("hidden");
+}
+
+function updatePosition() {
+    const req=getRequest($("recruitmentRequest").value);
+    $("jobPosition").textContent=req?.position||"";
+}
+
+function showFileName() {
+    $("fileName").textContent=$("cv").files[0]?.name||"";
+}
+
+function createApplication() {
+    const row={
+        id:candidates[current].id,
+        requestId:$("recruitmentRequest").value,
+        source:$("source").value,
+        cv:$("cv").files[0]?.name||"",
+        cvFile:$("cv").files[0]||null
+    };
+
+    const status=rowStatus(row);
+
+    if(status.type==="error" || status.type==="info") {
+        notify(status.text);
+        return;
+    }
+
+    if(status.type==="warn" && !confirm(status.text+". Tiếp tục?")) {
+        return;
+    }
+
+    const app=makeApplication(row);
+
+    closeModal();
+
+    notify("Tạo ứng tuyển thành công.");
+
+    openCreatedApplications([app]);
+}
+
+/* BULK WIZARD */
+
+function openBulkWizard() {
+    $("actionMenu").classList.add("hidden");
+
+    bulkRows=candidates
+        .filter(c=>selected.has(c.id)&&!c.archived)
+        .map(c=>({
+            id:c.id,
+            requestId:"",
+            source:"",
+            cv:"",
+            cvFile:null
+        }));
+
+    if(!bulkRows.length)return;
+
+    $("bulkWizard").classList.remove("hidden");
+    renderBulk();
+}
+
+function closeBulk() {
+    $("bulkWizard").classList.add("hidden");
+}
+
+function commonValue(key) {
+    if(!bulkRows.length)return "";
+
+    const first=bulkRows[0][key]||"";
+
+    return bulkRows.every(row=>(row[key]||"")===first)
+        ?first:"";
+}
+
+function hasMixedValues(key) {
+    return new Set(
+        bulkRows.map(row=>row[key]||"")
+    ).size>1;
+}
+
+function syncCommonFields() {
+
+    $("bulkRequest").innerHTML=optionsHTML(
+        REQUESTS,
+        commonValue("requestId"),
+        hasMixedValues("requestId")?"":""
+    );
+
+    $("bulkSource").innerHTML=optionsHTML(
+        SOURCES,
+        commonValue("source"),
+        hasMixedValues("source")?"":""
+    );
+
+    $("bulkRequest").title=hasMixedValues("requestId")
+        ?"Các dòng có yêu cầu tuyển dụng khác nhau":"";
+
+    $("bulkSource").title=hasMixedValues("source")
+        ?"Các dòng có nguồn khác nhau":"";
+}
+
+function applyAll(key,value) {
+    bulkRows.forEach(row=>row[key]=value);
+    renderBulk();
+}
+
+function setRowRequest(index,value) {
+    bulkRows[index].requestId=value;
+    renderBulk();
+}
+
+function setRowSource(index,value) {
+    bulkRows[index].source=value;
+    renderBulk();
+}
+
+function removeBulkRow(index) {
+    bulkRows.splice(index,1);
+
+    if(!bulkRows.length) {
+        closeBulk();
+        return;
+    }
+
+    renderBulk();
+}
+
+function pickBulkCv(index) {
+    bulkCvTarget=index;
+    $("bulkCvInput").value="";
+    $("bulkCvInput").click();
+}
+
+function bulkCvPicked() {
+    const file=$("bulkCvInput").files[0];
+
+    if(file && bulkRows[bulkCvTarget]) {
+        bulkRows[bulkCvTarget].cv=file.name;
+        bulkRows[bulkCvTarget].cvFile=file;
+    }
+
+    renderBulk();
+}
+
+function removeBulkCv(index) {
+    bulkRows[index].cv="";
+    bulkRows[index].cvFile=null;
+    renderBulk();
+}
+
+function renderBulk() {
+
+    $("bulkTitle").textContent=
+        `Tạo ứng tuyển (${bulkRows.length} ứng viên)`;
+
+    $("bulkRows").innerHTML=bulkRows.map((row,i)=>{
+
+        const c=getCandidate(row.id);
+        const req=getRequest(row.requestId);
+        const status=rowStatus(row);
+
+        const cls=status.type==="error"
+            ?"row-error"
+            :status.type==="warn"?"row-warn":"";
+
+        return `
+            <tr class="${cls}">
+
+                <td style="min-width:155px">
+                    <div>${esc(c.name)}</div>
+                    <div style="color:#888;font-size:12px">
+                        ${code(c)}
+                    </div>
+                </td>
+
+                <td>
+                    <select onchange="setRowRequest(${i},this.value)">
+                        ${optionsHTML(REQUESTS,row.requestId)}
+                    </select>
+                </td>
+
+                <td class="readonly">
+                    ${esc(req?.position||"")}
+                </td>
+
+                <td>
+                    <select onchange="setRowSource(${i},this.value)">
+                        ${optionsHTML(SOURCES,row.source)}
+                    </select>
+                </td>
+
+                <td>
+                    <button class="mini" onclick="pickBulkCv(${i})">
+                        📎 ${row.cv?"Đổi CV":"Đính kèm"}
+                    </button>
+
+                    ${row.cv?`
+                        <div style="font-size:12px;margin-top:4px">
+                            ${esc(row.cv)}
+                            <span class="danger"
+                                  style="cursor:pointer"
+                                  onclick="removeBulkCv(${i})">×</span>
+                        </div>
+                    `:""}
+                </td>
+
+                <td style="min-width:145px">
+                    <span class="row-status ${status.type}">
+                        ${status.text}
+                    </span>
+                </td>
+
+                <td>
+                    <button class="remove-row"
+                            title="Bỏ khỏi danh sách"
+                            onclick="removeBulkRow(${i})">×</button>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+    const statuses=bulkRows.map(rowStatus);
+
+    const errors=statuses.filter(s=>s.type==="error").length;
+    const missing=statuses.filter(s=>s.type==="info").length;
+    const warnings=statuses.filter(s=>s.type==="warn").length;
+
+    const invalid=errors+missing;
+
+    $("bulkCreate").textContent=
+        `Tạo ${bulkRows.length} ứng tuyển`;
+
+    $("bulkCreate").disabled=
+        !bulkRows.length||invalid>0;
+
+    $("bulkHint").classList.toggle("bad",invalid>0);
+
+    $("bulkHint").textContent=invalid
+        ?`${invalid} ứng viên chưa hợp lệ. Vui lòng kiểm tra lại.`
+        :warnings
+            ?`${warnings} ứng viên có cảnh báo.`
+            :"";
+
+    syncCommonFields();
+}
+
+function createBulk() {
+
+    const invalid=bulkRows.filter(row=>{
+        const status=rowStatus(row);
+        return status.type==="error"||status.type==="info";
+    });
+
+    if(invalid.length) {
+        notify("Vui lòng xử lý các dòng chưa hợp lệ.");
+        return;
+    }
+
+    const warnings=bulkRows.filter(
+        row=>rowStatus(row).type==="warn"
+    );
+
+    if(warnings.length && !confirm(
+        "Có hồ sơ có thể trùng. Bạn có muốn tiếp tục?"
+    ))return;
+
+    const created=bulkRows.map(makeApplication);
+
+    closeBulk();
+    selected.clear();
+
+    notify(`Đã tạo ${created.length} ứng tuyển thành công.`);
+
+    openCreatedApplications(created);
+}
+
+/* APPLICATION LIST */
+
+function allApplications() {
+    return candidates.flatMap(c=>c.applications);
+}
+
+function openCreatedApplications(apps) {
+    applicationScope=apps;
+    applicationFilter="Ứng tuyển vừa tạo";
+    $("applicationSearch").value="";
+
+    if(apps.length===1) {
+        openApplication(0);
+    }else{
+        showApplicationList();
+    }
+}
+
+function showAllApplications() {
+    applicationScope=allApplications();
+    applicationFilter="Tất cả ứng tuyển";
+    $("applicationSearch").value="";
+    showApplicationList();
+}
+
+function openCandidateApplications() {
+    const c=candidates[current];
+
+    applicationScope=c.applications;
+    applicationFilter=c.name;
+    $("applicationSearch").value="";
+
+    showApplicationList();
+}
+
+function openCandidateApplication(index) {
+    applicationScope=candidates[current].applications;
+    applicationFilter=candidates[current].name;
+    openApplication(index);
+}
+
+function showApplicationList() {
+    hideAllViews();
+    $("applicationListView").classList.remove("hidden");
+    renderApplicationList();
+}
+
+function renderApplicationList() {
+    const q=$("applicationSearch").value.toLowerCase();
+
+    const rows=applicationScope
+        .map((a,index)=>({a,index}))
+        .filter(({a})=>{
+            const c=getCandidate(a.candidateId);
+
+            return c && [
+                c.name,c.email,a.code,a.request,a.position
+            ].join(" ").toLowerCase().includes(q);
+        });
+
+    $("applicationFilter").textContent=applicationFilter;
+
+    $("appListCount").textContent=rows.length
+        ?`1-${rows.length} / ${rows.length}`:"0 / 0";
+
+    $("applicationRows").innerHTML=rows.map(({a,index})=>{
+
+        const c=getCandidate(a.candidateId);
+
+        return `
+            <tr onclick="openApplication(${index})">
+
+                <td onclick="event.stopPropagation()">
+                    <input type="checkbox">
+                </td>
+
+                <td>${esc(a.code)}</td>
+                <td>${esc(c.name)}</td>
+                <td>${esc(c.email)}</td>
+                <td>${esc(c.phone)}</td>
+                <td>${esc(a.request)}</td>
+                <td>${esc(a.position)}</td>
+                <td>${esc(a.source)}</td>
+
+                <td>
+                    <span class="status-badge">
+                        ${esc(a.status)}
+                    </span>
+                </td>
+
+                <td>${esc(a.stage)}</td>
+
+            </tr>
+        `;
+
+    }).join("");
+}
+
+/* APPLICATION FORM */
+
+function activeApplication() {
+    return applicationScope[currentApplicationIndex];
+}
+
+function openApplication(index) {
+    const a=applicationScope[index];
+
+    if(!a)return;
+
+    currentApplicationIndex=index;
+
+    const c=getCandidate(a.candidateId);
+
+    hideAllViews();
+    $("applicationFormView").classList.remove("hidden");
+
+    $("appCandidateName").textContent=c.name;
+    $("appBreadcrumb").textContent=`[${a.code}] ${c.name} ⚙`;
+
+    $("appPosition").textContent=
+        `${index+1} / ${applicationScope.length}`;
+
+    $("pipeline").innerHTML=STAGES.map(stage=>`
+        <span class="stage ${a.stage===stage?"active":""}">
+            ${stage}
+        </span>
+    `).join("");
+
+    $("appPersonalFields").innerHTML=
+
+        appField("Email",c.email,true)+
+        appField("Điện thoại",c.phone,true)+
+        appField("Ngày sinh",c.birth)+
+        appField("Giới tính",c.gender)+
+
+        `<div class="field">
+            <label>Hồ sơ ứng viên<span class="help">?</span></label>
+            <span class="app-link" onclick="openRelatedCandidate()">
+                [${code(c)}] ${esc(c.name)}
+            </span>
+        </div>`;
+
+    $("appRecruitmentFields").innerHTML=
+
+        appField("Đánh giá","☆☆☆")+
+        appField("Công ty",a.company)+
+        appField("Đơn vị",a.department)+
+        appField("Yêu cầu tuyển dụng",a.request,true)+
+        appField("Vị trí công việc",a.position,true)+
+
+        `<div class="field">
+            <label>Trạng thái ứng viên<span class="help">?</span></label>
+            <div><span class="status-badge">${esc(a.status)}</span></div>
+        </div>`+
+
+        appField("Người phụ trách tuyển dụng",a.recruiter)+
+        appField("Thẻ","");
+
+    openApplicationTab(1);
+}
+
+function applicationField(label,key) {
+    const a=activeApplication();
+
+    return `
+        <div class="field">
+            <label>${label}<span class="help">?</span></label>
+            <input value="${esc(a[key])}"
+                   onchange="saveApplicationField('${key}',this.value)">
+        </div>
+    `;
+}
+
+function saveApplicationField(key,value) {
+    activeApplication()[key]=value;
+}
+
+function openApplicationTab(index) {
+    const a=activeApplication();
+    if(!a)return;
+
+    const c=getCandidate(a.candidateId);
+
+    document.querySelectorAll("#applicationFormView .tab")
+        .forEach((tab,i)=>tab.classList.toggle("active",i===index));
+
+    let html="";
+
+    if(index===0) {
+        html=`
+            <textarea
+                style="width:100%;min-height:160px;border:0;padding:15px"
+                placeholder="Ghi chú..."
+                onchange="saveApplicationField('notes',this.value)"
+            >${esc(a.notes)}</textarea>
+        `;
+    }
+
+    if(index===1) {
+
+        html=`
+        <div class="app-info-grid">
+
+            ${group("ỨNG VIÊN",
+                applicationField("Thời gian bắt đầu làm việc","startDate")
+            )}
+
+            <div></div>
+
+            ${group("GÓI LƯƠNG",
+                applicationField("Dự kiến","salary")+
+                applicationField("Quyền lợi khác","benefits")
+            )}
+
+            ${group("SOURCING",
+                `<div class="field">
+                    <label>Nguồn<span class="help">?</span></label>
+                    <select onchange="saveApplicationField('source',this.value)">
+                        ${optionsHTML(SOURCES,a.source)}
+                    </select>
+                </div>`
+            )}
+
+            <div class="group full-width">
+
+                <div class="group-title">CV CỦA LẦN ỨNG TUYỂN</div>
+
+                <div style="padding:12px 0">
+
+                    <button onclick="$('appCV').click()">
+                        📎 ${esc(a.cv||"Tệp đính kèm")}
+                    </button>
+
+                    <input type="file" id="appCV" hidden
+                           accept=".pdf,.doc,.docx"
+                           onchange="updateApplicationCV(this)">
+
+                    ${a.cvFile?`
+                        <button onclick="downloadApplicationCV()">
+                            Tải xuống
+                        </button>
+                    `:""}
+
+                </div>
+
+            </div>
+
+            ${group("NGUYỆN VỌNG CÔNG VIỆC",
+                applicationField("Hình thức làm việc mong muốn","workType")+
+                applicationField("Nơi làm việc mong muốn","workLocation")+
+                applicationField("Đi công tác","travel")
+            )}
+
+            ${group("MONG MUỐN VÀ MỤC TIÊU",
+                applicationField("Mong muốn khi làm việc tại công ty","expectation")+
+                applicationField("Mục tiêu cá nhân","goal")
+            )}
+
+            ${group("LỊCH SỬ ỨNG TUYỂN",
+                appField("Đã từng ứng tuyển vào K&G",
+                    c.applications.some(x=>x.id<a.id)?"Có":"Không"
+                )+
+                appField("Vị trí đã từng ứng tuyển",
+                    c.applications.filter(x=>x.id<a.id)
+                        .map(x=>x.position).join(", ")
+                )
+            )}
+
+        </div>`;
+    }
+
+    if(index===2) {
+        html=`
+            <div class="form-grid">
+                ${group("THÔNG TIN SƠ VẤN",
+                    applicationField("Người sơ vấn","interviewer")+
+                    applicationField("Ngày sơ vấn","interviewDate")+
+                    applicationField("Kết quả sơ vấn","interviewResult")+
+                    applicationField("Ghi chú","interviewNotes")
+                )}
+            </div>
+        `;
+    }
+
+    if(index===3) {
+        html=`
+            <div class="form-grid">
+
+                ${group("HỒ SƠ ỨNG VIÊN",
+                    appField("Mã ứng viên",code(c))+
+                    appField("Họ và tên",c.name)+
+                    appField("Email",c.email)+
+                    appField("Điện thoại",c.phone)+
+                    `<button onclick="openRelatedCandidate()">
+                        Mở hồ sơ ứng viên
+                    </button>`
+                )}
+
+            </div>
+        `;
+    }
+
+    $("applicationTabContent").innerHTML=html;
+}
+
+function updateApplicationCV(input) {
+    if(!input.files.length)return;
+
+    const a=activeApplication();
+    a.cv=input.files[0].name;
+    a.cvFile=input.files[0];
+
+    openApplicationTab(1);
+}
+
+function downloadApplicationCV() {
+    const a=activeApplication();
+
+    if(!a.cvFile)return;
+
+    const url=URL.createObjectURL(a.cvFile);
+    const link=document.createElement("a");
+
+    link.href=url;
+    link.download=a.cv;
+    link.click();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function openRelatedCandidate() {
+    const a=activeApplication();
+    if(a)openCandidate(a.candidateId);
+}
+
+function navigateApplication(direction) {
+    const next=currentApplicationIndex+direction;
+
+    if(next>=0&&next<applicationScope.length) {
+        openApplication(next);
+    }
+}
+
+function advanceApplication() {
+    const a=activeApplication();
+
+    if(a.stage!=="Mới") {
+        notify("Ứng tuyển không còn ở giai đoạn Mới.");
+        return;
+    }
+
+    a.stage="Sơ tuyển";
+    a.status="Chờ sơ vấn";
+
+    openApplication(currentApplicationIndex);
+}
+
+function resetApplication() {
+    if(!confirm("Rút ứng tuyển về giai đoạn Mới?"))return;
+
+    const a=activeApplication();
+    a.stage="Mới";
+    a.status="Mới";
+
+    openApplication(currentApplicationIndex);
+}
+
+function rejectApplication() {
+    if(!confirm("Xác nhận từ chối ứng viên?"))return;
+
+    const a=activeApplication();
+    a.stage="Loại/Hủy";
+    a.status="Từ chối";
+
+    openApplication(currentApplicationIndex);
+}
+
+/* LIST ACTIONS */
+
+function archiveSelected() {
+    candidates.forEach(c=>{
+        if(selected.has(c.id))c.archived=true;
+    });
+
+    clearSelection();
+}
+
+function restoreAll() {
+    candidates.forEach(c=>c.archived=false);
+    clearSelection();
+}
+
+function deleteSelected() {
+
+    const records=candidates.filter(c=>selected.has(c.id));
+
+    if(records.some(c=>c.applications.length)) {
+        notify("Không thể xóa hồ sơ đã có quá trình ứng tuyển.");
+        return;
+    }
+
+    if(!confirm("Xóa các hồ sơ đã chọn?"))return;
+
+    candidates=candidates.filter(c=>!selected.has(c.id));
+    clearSelection();
+}
+
+function duplicateSelected() {
+    let id=Math.max(0,...candidates.map(c=>c.id));
+
+    const copies=candidates.filter(c=>selected.has(c.id))
+        .map(c=>({
+            ...c,
+            id:++id,
+            name:c.name+" (bản sao)",
+            applications:[],
+            education:c.education.map(row=>[...row]),
+            experience:c.experience.map(row=>[...row])
+        }));
+
+    candidates.unshift(...copies);
+    clearSelection();
+}
+
+function exportCSV() {
+    const rows=candidates.filter(c=>selected.has(c.id));
+
+    const quote=value=>'"'+
+        String(value??"").replaceAll('"','""')+'"';
+
+    const csv="\uFEFF"+[
+        ["Mã ứng viên","Họ và tên","Email","Điện thoại"],
+        ...rows.map(c=>[code(c),c.name,c.email,c.phone])
+    ].map(row=>row.map(quote).join(",")).join("\n");
+
+    const url=URL.createObjectURL(
+        new Blob([csv],{type:"text/csv;charset=utf-8"})
+    );
+
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="Ho_so_ung_vien.csv";
+    link.click();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* SAMPLE APPLICATIONS */
+
+makeApplication({
+    id:57,
+    requestId:"1",
+    source:"TopCV",
+    cv:""
+});
+
+makeApplication({
+    id:56,
+    requestId:"2",
+    source:"Facebook",
+    cv:""
+});
+
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape") {
+        closeModal();
+        closeBulk();
+        $("actionMenu").classList.add("hidden");
+    }
+});
+
+renderTable();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K&G - Quá trình ứng tuyển</title>
+
+<style>
+:root {
+    --primary: #005440;
+    --background: #f6f7f9;
+    --border: #dfe1e4;
+    --text: #212529;
+    --muted: #737780;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, textarea { font: inherit; }
+
+button {
+    background: #e7e8eb;
+    color: var(--text);
+    border: 0;
+    border-radius: 4px;
+    padding: 9px 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { filter: brightness(.96); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.primary { background: var(--primary); color: white; }
+.hidden { display: none !important; }
+.spacer { flex: 1; }
+.link { color: var(--primary); cursor: pointer; }
+
+/* NAVBAR */
+
+.navbar {
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 16px;
+    background: var(--primary);
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.logo {
+    width: 23px;
+    height: 23px;
+    border: 5px solid #37bfb0;
+    border-radius: 50%;
+    position: relative;
+}
+
+.logo:after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    right: -6px;
+    width: 9px;
+    height: 5px;
+    background: #37bfb0;
+    transform: rotate(45deg);
+}
+
+.navbar span { cursor: pointer; white-space: nowrap; }
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.user {
+    font-size: 12px;
+    line-height: 15px;
+}
+
+.database {
+    background: #fff0bf;
+    color: #333;
+    padding: 0 5px;
+}
+
+.notification {
+    background: #d84455;
+    border-radius: 10px;
+    padding: 2px 5px;
+    font-size: 10px;
+}
+
+/* CONTROL PANEL */
+
+.control-panel {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 17px;
+}
+
+.page-title {
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 585px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-icon {
+    padding: 8px 12px;
+    font-size: 19px;
+}
+
+.filter-chip {
+    display: flex;
+    align-items: center;
+    background: #e7e8eb;
+    border-radius: 3px;
+    margin-right: 5px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.filter-icon {
+    padding: 5px 9px;
+    background: var(--primary);
+    color: white;
+}
+
+.filter-label { padding: 5px 8px; }
+
+.search-box input {
+    border: 0;
+    outline: none;
+    padding: 8px;
+    min-width: 70px;
+    width: 100%;
+}
+
+.search-dropdown {
+    border-left: 1px solid var(--border);
+    padding: 10px;
+}
+
+.view-switch { display: flex; }
+
+.view-switch button {
+    border-radius: 0;
+    border: 1px solid transparent;
+    padding: 9px 14px;
+    font-size: 16px;
+}
+
+.view-switch button.active {
+    background: #e3efeb;
+    border-color: var(--primary);
+}
+
+/* KANBAN */
+
+.kanban {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    height: calc(100vh - 105px);
+    overflow: auto;
+    padding: 18px 16px;
+}
+
+.column {
+    flex: 0 0 350px;
+    min-width: 350px;
+    min-height: 100%;
+    border-radius: 4px;
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.column-header button {
+    background: transparent;
+    font-size: 22px;
+    padding: 0 5px;
+    color: #565b62;
+}
+
+.progress-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.progress-bar {
+    height: 13px;
+    width: 75%;
+    background: #d6d7da;
+}
+
+.column-count {
+    margin-left: auto;
+    font-weight: 600;
+}
+
+.card-list {
+    min-height: 160px;
+    padding-bottom: 100px;
+}
+
+/* CARD */
+
+.card {
+    position: relative;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+.card:hover {
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.card[draggable="true"] { cursor: grab; }
+
+.card.dragging {
+    opacity: .35;
+    cursor: grabbing;
+}
+
+.card-title {
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 700;
+    padding-right: 12px;
+    margin-bottom: 5px;
+}
+
+.candidate-code {
+    color: #41474e;
+}
+
+.card-menu {
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    font-size: 18px;
+}
+
+.card-job {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 8px 0 12px;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 75px minmax(0,1fr);
+    align-items: start;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.detail-label {
+    color: #666b72;
+}
+
+.detail-value {
+    color: #252a30;
+    overflow-wrap: anywhere;
+}
+
+.detail-value.contact {
+    color: var(--primary);
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eceef0;
+    font-size: 12px;
+}
+
+.status-label {
+    font-weight: 600;
+    color: #5e636a;
+}
+
+.badge {
+    display: inline-block;
+    background: #d9dadd;
+    color: #222;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 15px;
+    white-space: nowrap;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.stars {
+    font-size: 22px;
+    letter-spacing: -2px;
+    color: #d1d4d7;
+}
+
+.stars.rated { color: #e7b600; }
+
+.activity {
+    font-size: 17px;
+    color: #626872;
+    margin-left: 5px;
+}
+
+.attachment {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 13px;
+    height: 13px;
+    background: #e6e7e9;
+    border: 1px solid #c5c7ca;
+    border-radius: 50%;
+}
+
+.avatar {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: white;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.avatar-H { background: #a75d3a; }
+.avatar-A { background: #7db33e; }
+.avatar-D { background: #27afae; }
+
+.column.drop-valid {
+    background: #e5f1eb;
+    outline: 2px dashed #459c7b;
+    outline-offset: 5px;
+}
+
+.column.drop-invalid {
+    background: #fbe9e9;
+    outline: 2px dashed #d9a0a0;
+    outline-offset: 5px;
+}
+
+/* LIST VIEW */
+
+.list-wrapper {
+    overflow: auto;
+    height: calc(100vh - 105px);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: #f7f8f9;
+    padding: 13px 12px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+tbody tr:hover {
+    background: #edf4f1;
+    cursor: pointer;
+}
+
+input[type=checkbox] {
+    accent-color: var(--primary);
+}
+
+/* FORM VIEW */
+
+.breadcrumb {
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-wrapper {
+    padding: 10px 35px 30px;
+}
+
+.form-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.pipeline {
+    display: flex;
+    align-items: center;
+}
+
+.pipeline-stage {
+    background: #e7e8eb;
+    color: #626872;
+    padding: 11px 19px;
+    margin-left: -6px;
+    white-space: nowrap;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 11px) 0,
+        100% 50%,
+        calc(100% - 11px) 100%,
+        0 100%,
+        11px 50%
+    );
+}
+
+.pipeline-stage:first-child {
+    clip-path: polygon(
+        0 0,
+        calc(100% - 11px) 0,
+        100% 50%,
+        calc(100% - 11px) 100%,
+        0 100%
+    );
+}
+
+.pipeline-stage.active {
+    background: #dcece5;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.sheet {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 18px;
+}
+
+.sheet h1 {
+    font-size: 32px;
+    color: #111;
+    margin: 12px 0 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    align-items: start;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.field label { font-weight: 600; }
+
+.help {
+    font-size: 11px;
+    color: #258b9b;
+    vertical-align: super;
+    margin-left: 3px;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-top: 25px;
+}
+
+.tab {
+    padding: 13px 18px;
+    border: 1px solid var(--border);
+    background: #f7f8fa;
+    margin-right: -1px;
+    margin-bottom: -1px;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+}
+
+.tab.active {
+    border-top: 3px solid var(--primary);
+    border-bottom-color: white;
+    color: var(--primary);
+    background: white;
+    padding-top: 11px;
+}
+
+.tab-content {
+    min-height: 120px;
+    padding: 20px 4px;
+}
+
+.tab-content textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 0;
+    outline: none;
+    resize: vertical;
+}
+
+.smart-button {
+    background: white;
+    border: 1px solid var(--border);
+    font-weight: 400;
+}
+
+/* POPUP */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.46);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    width: 650px;
+    max-width: 94vw;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 10px 40px #0003;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.close {
+    background: transparent;
+    color: #888;
+    font-size: 26px;
+    font-weight: 400;
+    padding: 0;
+}
+
+.modal-body {
+    padding: 24px 22px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding: 16px 22px;
+}
+
+.record-summary {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 12px 8px;
+    margin: 18px 0;
+}
+
+.record-summary label {
+    font-weight: 600;
+}
+
+.transition {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stage-tag {
+    background: #e7e8eb;
+    padding: 3px 12px;
+    border-radius: 4px;
+}
+
+.stage-tag.target {
+    background: #e2f0e9;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.reason-field {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.reason-field label {
+    font-weight: 600;
+}
+
+.reason-field textarea {
+    width: 100%;
+    min-height: 95px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px;
+    outline: none;
+}
+
+.reason-field textarea:focus {
+    border-color: var(--primary);
+}
+
+.required { color: #c44949; }
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    top: 65px;
+    z-index: 200;
+    background: white;
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 3px 20px #0002;
+    border-radius: 4px;
+    padding: 16px 20px;
+    max-width: 440px;
+    line-height: 1.5;
+}
+
+.toast.warning {
+    border-left-color: #e0a12c;
+}
+
+@media(max-width:1000px) {
+    .nav-right { display: none; }
+    .search-box { width: 350px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-toolbar { flex-wrap: wrap; }
+    .pipeline { overflow-x: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="brand">
+        <div class="logo"></div>
+        Tuyển dụng
+    </div>
+
+    <span>Yêu cầu tuyển dụng</span>
+    <span onclick="showView('kanban')">Ứng viên</span>
+    <span>Báo cáo</span>
+    <span>Cấu hình</span>
+
+    <div class="nav-right">
+
+        <span>♟</span>
+        <span>▰ <sup class="notification">103</sup></span>
+        <span>◷ <sup class="notification">48</sup></span>
+        <span>⚒</span>
+        <span>K&G Corp</span>
+
+        <div class="user">
+            Mitchell Admin<br>
+            <span class="database">▤ kg_dev</span>
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- KANBAN + LIST CONTROL PANEL -->
+
+<section id="mainView">
+
+    <div class="control-panel">
+
+        <button class="primary">Mới</button>
+
+        <span class="page-title">
+            Quá trình ứng tuyển ⚙
+        </span>
+
+        <div class="spacer"></div>
+
+        <div class="search-box">
+
+            <span class="search-icon">⌕</span>
+
+            <div class="filter-chip">
+                <span class="filter-icon">▼</span>
+                <span class="filter-label">Các ứng viên ×</span>
+            </div>
+
+            <div class="filter-chip">
+                <span class="filter-icon">▼</span>
+                <span class="filter-label">Đang thực hiện ×</span>
+            </div>
+
+            <input id="search"
+                   placeholder="Tìm kiếm..."
+                   oninput="refreshView()">
+
+            <span class="search-dropdown">▾</span>
+
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="view-switch">
+
+            <button id="listButton"
+                    title="Danh sách"
+                    onclick="showView('list')">
+                ☰
+            </button>
+
+            <button id="kanbanButton"
+                    class="active"
+                    title="Kanban"
+                    onclick="showView('kanban')">
+                ▥
+            </button>
+
+            <button>▦</button>
+            <button>▨</button>
+            <button>▦</button>
+            <button>◷</button>
+
+        </div>
+
+    </div>
+
+    <!-- KANBAN VIEW -->
+
+    <div id="kanbanBoard" class="kanban"></div>
+
+    <!-- LIST VIEW -->
+
+    <div id="listView" class="list-wrapper hidden">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th><input type="checkbox"
+                               onchange="checkAll(this.checked)"></th>
+                    <th>Mã ứng viên</th>
+                    <th>Họ và tên</th>
+                    <th>Điện thoại</th>
+                    <th>Email</th>
+                    <th>Số CCCD/Hộ chiếu</th>
+                    <th>Yêu cầu tuyển dụng</th>
+                    <th>Vị trí công việc</th>
+                    <th>Giai đoạn</th>
+                    <th>Trạng thái ứng viên</th>
+                    <th>Người phụ trách tuyển dụng</th>
+                </tr>
+            </thead>
+
+            <tbody id="listRows"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- FORM VIEW -->
+
+<section id="formView" class="hidden">
+
+    <div class="control-panel">
+
+        <button style="
+            background:white;
+            border:1px solid #005440;
+            color:#005440">
+            Mới
+        </button>
+
+        <div>
+            <div class="breadcrumb" onclick="backToMain()">
+                Quá trình ứng tuyển
+            </div>
+            <div id="breadcrumbName"></div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button class="smart-button">
+            ▦ 1 cuộc họp<br>
+            <span class="link">17 thg 12</span>
+        </button>
+
+        <div class="spacer"></div>
+
+        <span id="recordPosition"></span>
+
+        <button onclick="navigateRecord(-1)">‹</button>
+        <button onclick="navigateRecord(1)">›</button>
+
+    </div>
+
+    <div class="form-wrapper">
+
+        <div class="form-toolbar">
+
+            <button id="screeningButton"
+                    class="primary"
+                    onclick="requestTransition(currentRecordId,'Sơ tuyển')">
+                Đạt sàng lọc CV
+            </button>
+
+            <button id="resetButton"
+                    onclick="requestTransition(currentRecordId,'Mới')">
+                Rút về dự thảo
+            </button>
+
+            <button>Mở hồ sơ ứng viên</button>
+            <button>Từ chối</button>
+
+            <div class="spacer"></div>
+
+            <div id="pipeline" class="pipeline"></div>
+
+        </div>
+
+        <div class="sheet">
+
+            <div style="color:#777">
+                Ứng viên <span class="help">?</span>
+            </div>
+
+            <h1 id="candidateName"></h1>
+
+            <div class="form-grid">
+
+                <div id="personalFields"></div>
+                <div id="recruitmentFields"></div>
+
+            </div>
+
+            <div class="tabs">
+
+                <div class="tab active" onclick="openTab(0)">
+                    Ghi chú
+                </div>
+
+                <div class="tab" onclick="openTab(1)">
+                    Thông tin ứng tuyển
+                </div>
+
+                <div class="tab" onclick="openTab(2)">
+                    Sơ vấn
+                </div>
+
+                <div class="tab" onclick="openTab(3)">
+                    Hồ sơ ứng viên
+                </div>
+
+            </div>
+
+            <div id="tabContent" class="tab-content"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRANSITION POPUP -->
+
+<div id="transitionModal" class="overlay hidden">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <span id="modalTitle"></span>
+
+            <button class="close" onclick="cancelTransition()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div id="modalQuestion"></div>
+
+            <div class="record-summary">
+
+                <label>Ứng viên</label>
+                <div id="modalCandidate"></div>
+
+                <label>Yêu cầu tuyển dụng</label>
+                <div id="modalRequest"></div>
+
+                <label>Vị trí công việc</label>
+                <div id="modalJob"></div>
+
+                <label>Giai đoạn</label>
+
+                <div class="transition">
+
+                    <span id="modalFrom" class="stage-tag"></span>
+
+                    <span>→</span>
+
+                    <span id="modalTo"
+                          class="stage-tag target"></span>
+
+                </div>
+
+                <label>Trạng thái hiện tại</label>
+
+                <div>
+                    <span id="modalOldStatus" class="badge"></span>
+                </div>
+
+                <label>Trạng thái sau khi chuyển</label>
+
+                <div>
+                    <span id="modalNewStatus" class="badge"></span>
+                </div>
+
+            </div>
+
+            <div id="reasonField" class="reason-field hidden">
+
+                <label>
+                    Lý do rút về dự thảo
+                    <span class="required">*</span>
+                </label>
+
+                <textarea id="resetReason"
+                          placeholder="Nhập lý do..."
+                          oninput="validateReason()"></textarea>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button id="confirmButton"
+                    class="primary"
+                    onclick="confirmTransition()">
+            </button>
+
+            <button onclick="cancelTransition()">
+                Hủy bỏ
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const STAGES = [
+    "Mới",
+    "Sơ tuyển",
+    "Phỏng vấn",
+    "Offer",
+    "Onboard",
+    "Loại/Hủy"
+];
+
+/* TRẠNG THÁI ỨNG VIÊN - hr.applicant.kg_state */
+
+const STATES = {
+    draft: "Dự thảo",
+    new: "Mới",
+    cv_pass: "Đạt (vòng hồ sơ)",
+    refused: "Loại/Hủy",
+    wait_interview: "Chờ phỏng vấn",
+    wait_eval: "Chờ đánh giá",
+    itv_pass: "Đạt phỏng vấn",
+    itv_fail: "Không đạt phỏng vấn",
+    offer_approval: "Chờ duyệt Offer",
+    offer_rejected: "Offer bị từ chối",
+    offer_wait: "Chờ xác nhận Offer",
+    offer_nego: "Đàm phán lại",
+    wait_onboard: "Chờ onboard",
+    wait_start: "Chờ đi làm"
+};
+
+/* DỮ LIỆU DEMO */
+
+const seed = [
+
+    [1,40,"Trần Quốc Việt",
+        "HRBP – Phòng Hành chính Nhân sự",
+        "Mới","new","H",0],
+
+    [2,41,"Đào Quang Huy",
+        "Chuyên gia cấp cao chiến lược – Ban Chiến lược",
+        "Mới","new","A",0],
+
+    [3,41,"Đào Quang Huy",
+        "Chuyên gia cấp cao chiến lược – Ban Chiến lược",
+        "Mới","new","A",0],
+
+    [4,42,"Nguyễn Văn Thử Nghiệm",
+        "Nhân viên bán hàng – SR Cầu Giấy",
+        "Mới","new","D",0],
+
+    [5,43,"TEST-CLAUDE RC45 Retest",
+        "Chuyên viên – Bộ phận Tổng hợp kế hoạch",
+        "Mới","new","A",0],
+
+    [6,44,"TEST-CLAUDE Bad Phone",
+        "Giám đốc Nhân sự – Khối Nhân sự",
+        "Mới","new","A",0],
+
+    [7,45,"Lê Thị Bảo Ngọc",
+        "HRBP – Phòng Hành chính Nhân sự",
+        "Sơ tuyển","cv_pass","H",0],
+
+    [8,46,"Lý Thị Kim Chi",
+        "Nhân viên kinh doanh – Kênh Kinh doanh",
+        "Sơ tuyển","cv_pass","D",0],
+
+    [9,47,"Nguyễn Thị Mai Phương",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Sơ tuyển","cv_pass","H",0],
+
+    [10,48,"TEST-CLAUDE Trung SDT",
+        "Chuyên viên Hành chính – Phòng Hành chính Nhân sự",
+        "Sơ tuyển","cv_pass","H",0],
+
+    [11,49,"TEST-CLAUDE Stop Case",
+        "Chuyên viên Hành chính – Phòng Hành chính Nhân sự",
+        "Sơ tuyển","cv_pass","A",0],
+
+    [12,50,"TEST-CLAUDE C2",
+        "Chuyên viên – Bộ phận Tổng hợp kế hoạch",
+        "Sơ tuyển","cv_pass","A",0],
+
+    [13,51,"Nguyễn Minh Anh",
+        "Chuyên viên tuyển dụng – Khối Nhân sự",
+        "Sơ tuyển","cv_pass","H",0],
+
+    [14,52,"Phạm Văn Nam",
+        "Nhân viên kinh doanh – Kênh Kinh doanh",
+        "Sơ tuyển","cv_pass","A",0],
+
+    [15,53,"Trần Thu Hà",
+        "Chuyên viên kế toán – Phòng Tài chính",
+        "Sơ tuyển","cv_pass","H",0],
+
+    [16,54,"Ethan Carter",
+        "Chuyên viên Hành chính – Phòng Hành chính Nhân sự",
+        "Phỏng vấn","wait_interview","A",1],
+
+    [17,55,"Lê Minh Quang",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Phỏng vấn","itv_pass","H",0],
+
+    [18,56,"Phạm Thị Ngọc Anh",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Phỏng vấn","itv_pass","H",0],
+
+    [19,57,"Trần Văn Khải",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Phỏng vấn","itv_pass","H",0],
+
+    [20,58,"Nguyễn Thị Thu Hiền",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Phỏng vấn","itv_pass","H",0],
+
+    [21,45,"Lê Thị Bảo Ngọc",
+        "Giám đốc Nhân sự – Khối Nhân sự",
+        "Phỏng vấn","wait_interview","H",0],
+
+    [22,59,"QA TD 191126 A - DU LIEU TEST",
+        "Chuyên viên – Bộ phận Tổng hợp kế hoạch",
+        "Offer","offer_rejected","A",3],
+
+    [23,60,"Hoàng Thị Mỹ Linh",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Offer","offer_wait","H",0],
+
+    [24,61,"Lý Thị Hồng Nhung",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Onboard","wait_onboard","H",0],
+
+    [25,62,"Trịnh Quốc Toàn",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Onboard","wait_start","A",0],
+
+    [26,63,"Bùi Thị Kim Ngân",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Onboard","wait_onboard","H",0],
+
+    [27,64,"Đỗ Văn Hùng",
+        "Nhân viên Hành chính – Phòng Hành chính Nhân sự",
+        "Onboard","wait_start","A",0]
+
+];
+
+function slug(name) {
+    return name.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .replace(/đ/g,"d")
+        .replace(/[^a-z0-9 ]/g,"")
+        .trim()
+        .replaceAll(" ",".");
+}
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
+let records = seed.map(row => ({
+
+    id: row[0],
+
+    candidateId: row[1],
+
+    candidateCode:
+        "UV-2026-" +
+        String(row[1]).padStart(5,"0"),
+
+    name: row[2],
+
+    job: row[3],
+
+    stage: row[4],
+
+    kg_state: row[5],
+
+    avatar: row[6],
+
+    rating: row[7],
+
+    phone: row[1] === 40
+        ? "0987654021"
+        : "09" + String(81000000 + row[1] * 137),
+
+    email: row[1] === 40
+        ? "quocviet.tran.demo@example.com"
+        : slug(row[2]) + "@example.com",
+
+    identity: "001•••••" +
+        String(row[1] + 1000),
+
+    birth: "",
+
+    gender: "",
+
+    requestCode:
+        "YCTD-2026-" +
+        String(49 + row[0]).padStart(4,"0"),
+
+    company: "K&G Corp",
+
+    department: row[3].split(" – ")[1] || "",
+
+    recruiter: row[6] === "H"
+        ? "Hoàng Mỹ Linh"
+        : row[6] === "D"
+            ? "Đỗ Thu Hà"
+            : "Mitchell Admin",
+
+    previousState: "",
+
+    resetDate: "",
+
+    resetReason: "",
+
+    source: "Website tuyển dụng",
+
+    cvCount: row[0] === 6 ? 1 : 0,
+
+    notes: "",
+
+    history: []
+
+}));
+
+let currentView = "kanban";
+let previousView = "kanban";
+let currentRecordId = null;
+let draggingId = null;
+let pendingTransition = null;
+let currentTab = 0;
+
+function getRecord(id) {
+    return records.find(r => r.id === Number(id));
+}
+
+function stateLabel(state) {
+    return STATES[state] || state;
+}
+
+function candidateDisplay(r) {
+    return `[${r.candidateCode}] ${r.name}`;
+}
+
+function requestDisplay(r) {
+    return `${r.requestCode} - ${r.job}`;
+}
+
+/* NOTIFICATION */
+
+function notify(message,warning=false) {
+
+    const toast = document.createElement("div");
+
+    toast.className =
+        "toast" + (warning ? " warning" : "");
+
+    toast.textContent = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.remove(),4000);
+}
+
+/* SEARCH */
+
+function filteredRecords() {
+
+    const q = $("search").value.toLowerCase().trim();
+
+    return records.filter(r => [
+
+        r.candidateCode,
+        r.name,
+        r.phone,
+        r.email,
+        r.identity,
+        r.requestCode,
+        r.job,
+        r.stage,
+        stateLabel(r.kg_state),
+        r.recruiter
+
+    ].join(" ").toLowerCase().includes(q));
+}
+
+/* VIEW SWITCH */
+
+function showView(view) {
+
+    currentView = view;
+    previousView = view;
+
+    $("mainView").classList.remove("hidden");
+    $("formView").classList.add("hidden");
+
+    $("kanbanBoard").classList.toggle(
+        "hidden",view !== "kanban"
+    );
+
+    $("listView").classList.toggle(
+        "hidden",view !== "list"
+    );
+
+    $("kanbanButton").classList.toggle(
+        "active",view === "kanban"
+    );
+
+    $("listButton").classList.toggle(
+        "active",view === "list"
+    );
+
+    refreshView();
+}
+
+function refreshView() {
+
+    if(currentView === "kanban") {
+        renderKanban();
+    }
+
+    if(currentView === "list") {
+        renderList();
+    }
+
+    if(currentView === "form") {
+        renderForm();
+        openTab(currentTab);
+    }
+}
+
+function backToMain() {
+    showView(previousView);
+}
+
+/* KANBAN */
+
+function renderKanban() {
+
+    const visible = filteredRecords();
+
+    $("kanbanBoard").innerHTML = STAGES.map(
+        (stage,index) => {
+
+        const items = visible.filter(r => r.stage === stage);
+
+        return `
+
+            <div class="column"
+
+                 ondragover="dragOver(event,${index})"
+
+                 ondragleave="dragLeave(event)"
+
+                 ondrop="dropCard(event,${index})">
+
+                <div class="column-header">
+
+                    <span>${stage}</span>
+
+                    <button>+</button>
+
+                </div>
+
+                <div class="progress-row">
+
+                    <div class="progress-bar"></div>
+
+                    <span class="column-count">
+                        ${items.length}
+                    </span>
+
+                </div>
+
+                <div class="card-list">
+                    ${items.map(renderCard).join("")}
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+}
+
+function renderCard(r) {
+
+    const draggable =
+        r.stage === "Mới" ||
+        r.stage === "Sơ tuyển";
+
+    const stars =
+        "★".repeat(r.rating) +
+        "☆".repeat(3-r.rating);
+
+    return `
+
+        <article class="card"
+
+                 draggable="${draggable}"
+
+                 ondragstart="startDrag(event,${r.id})"
+
+                 ondragend="endDrag(event)"
+
+                 onclick="openRecord(${r.id})">
+
+            <div class="card-menu">⋮</div>
+
+            <div class="card-title">
+
+                <span class="candidate-code">
+                    [${esc(r.candidateCode)}]
+                </span>
+
+                ${esc(r.name)}
+
+            </div>
+
+            <div class="card-job">
+                ${esc(r.job)}
+            </div>
+
+            <div class="card-details">
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        YCTD
+                    </span>
+
+                    <span class="detail-value contact"
+                          title="${esc(requestDisplay(r))}">
+                        ${esc(r.requestCode)}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Điện thoại
+                    </span>
+
+                    <span class="detail-value contact">
+                        ${esc(r.phone || "—")}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        Email
+                    </span>
+
+                    <span class="detail-value contact">
+                        ${esc(r.email || "—")}
+                    </span>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span class="detail-label">
+                        CCCD
+                    </span>
+
+                    <span class="detail-value">
+                        ${esc(r.identity || "—")}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="status-row">
+
+                <span class="status-label">
+                    Trạng thái ứng viên:
+                </span>
+
+                <span class="badge">
+                    ${esc(stateLabel(r.kg_state))}
+                </span>
+
+            </div>
+
+            <div class="card-footer">
+
+                <span class="stars ${r.rating?"rated":""}">
+                    ${stars}
+                </span>
+
+                <span class="activity">◷</span>
+
+                <div class="spacer"></div>
+
+                <span class="attachment">
+                    📎 ${r.cvCount}
+                </span>
+
+                <span class="status-dot"></span>
+
+                <span class="avatar avatar-${r.avatar}"
+                      title="${esc(r.recruiter)}">
+                    ${r.avatar}
+                </span>
+
+            </div>
+
+        </article>
+
+    `;
+}
+
+/* LIST VIEW */
+
+function renderList() {
+
+    $("listRows").innerHTML = filteredRecords().map(r => `
+
+        <tr onclick="openRecord(${r.id})">
+
+            <td onclick="event.stopPropagation()">
+                <input type="checkbox" class="row-check">
+            </td>
+
+            <td>${esc(r.candidateCode)}</td>
+
+            <td>${esc(r.name)}</td>
+
+            <td class="link">${esc(r.phone)}</td>
+
+            <td class="link">${esc(r.email)}</td>
+
+            <td>${esc(r.identity)}</td>
+
+            <td title="${esc(requestDisplay(r))}">
+                ${esc(r.requestCode)}
+            </td>
+
+            <td>${esc(r.job)}</td>
+
+            <td>${esc(r.stage)}</td>
+
+            <td>
+
+                <span class="badge">
+                    ${esc(stateLabel(r.kg_state))}
+                </span>
+
+            </td>
+
+            <td>
+
+                <span class="avatar avatar-${r.avatar}">
+                    ${r.avatar}
+                </span>
+
+                ${esc(r.recruiter)}
+
+            </td>
+
+        </tr>
+
+    `).join("");
+}
+
+function checkAll(checked) {
+
+    document.querySelectorAll(".row-check")
+        .forEach(input => input.checked = checked);
+}
+
+/* DRAG AND DROP */
+
+function isAllowedTransition(from,to) {
+
+    return (
+        from === "Mới" && to === "Sơ tuyển"
+    ) || (
+        from === "Sơ tuyển" && to === "Mới"
+    );
+}
+
+function startDrag(event,id) {
+
+    const r = getRecord(id);
+
+    if(!r || !["Mới","Sơ tuyển"].includes(r.stage)) {
+
+        event.preventDefault();
+        return;
+    }
+
+    draggingId = id;
+
+    event.dataTransfer.setData(
+        "text/plain",String(id)
+    );
+
+    event.dataTransfer.effectAllowed = "move";
+
+    event.currentTarget.classList.add("dragging");
+}
+
+function dragOver(event,index) {
+
+    event.preventDefault();
+
+    if(draggingId === null) return;
+
+    const r = getRecord(draggingId);
+    const target = STAGES[index];
+
+    clearDropHighlights();
+
+    if(r.stage === target) return;
+
+    event.currentTarget.classList.add(
+        isAllowedTransition(r.stage,target)
+            ? "drop-valid"
+            : "drop-invalid"
+    );
+
+    event.dataTransfer.dropEffect = "move";
+}
+
+function dragLeave(event) {
+
+    if(!event.currentTarget.contains(event.relatedTarget)) {
+
+        event.currentTarget.classList.remove(
+            "drop-valid","drop-invalid"
+        );
+    }
+}
+
+function clearDropHighlights() {
+
+    document.querySelectorAll(".column")
+        .forEach(column => {
+
+            column.classList.remove(
+                "drop-valid","drop-invalid"
+            );
+
+        });
+}
+
+function endDrag(event) {
+
+    event.currentTarget.classList.remove("dragging");
+
+    draggingId = null;
+
+    clearDropHighlights();
+}
+
+function dropCard(event,index) {
+
+    event.preventDefault();
+
+    clearDropHighlights();
+
+    const id = Number(
+        event.dataTransfer.getData("text/plain")
+    );
+
+    const r = getRecord(id);
+
+    if(!r) return;
+
+    const target = STAGES[index];
+
+    if(r.stage === target) return;
+
+    if(!isAllowedTransition(r.stage,target)) {
+
+        notify(
+            "Chưa hỗ trợ kéo thả giữa hai giai đoạn này.",
+            true
+        );
+
+        return;
+    }
+
+    requestTransition(id,target);
+}
+
+/* SHARED BUSINESS ACTION */
+
+function requestTransition(id,target) {
+
+    const r = getRecord(id);
+
+    if(!r) return;
+
+    if(!isAllowedTransition(r.stage,target)) {
+
+        notify("Chưa hỗ trợ chuyển giai đoạn này.",true);
+        return;
+    }
+
+    const isReset = target === "Mới";
+
+    pendingTransition = {
+
+        id: id,
+
+        from: r.stage,
+
+        to: target,
+
+        oldState: r.kg_state,
+
+        newState: isReset ? "new" : "cv_pass"
+
+    };
+
+    $("modalTitle").textContent = isReset
+        ? "Rút về dự thảo"
+        : "Xác nhận đạt sàng lọc CV";
+
+    $("modalQuestion").textContent = isReset
+        ? "Bạn có muốn rút ứng tuyển này về giai đoạn Mới không?"
+        : "Bạn có xác nhận ứng viên này đã đạt vòng sàng lọc CV không?";
+
+    $("modalCandidate").textContent = candidateDisplay(r);
+
+    $("modalRequest").textContent = r.requestCode;
+
+    $("modalJob").textContent = r.job;
+
+    $("modalFrom").textContent = r.stage;
+
+    $("modalTo").textContent = target;
+
+    $("modalOldStatus").textContent =
+        stateLabel(r.kg_state);
+
+    $("modalNewStatus").textContent =
+        stateLabel(pendingTransition.newState);
+
+    $("reasonField").classList.toggle(
+        "hidden",!isReset
+    );
+
+    $("resetReason").value = "";
+
+    $("confirmButton").textContent = isReset
+        ? "Rút về dự thảo"
+        : "Đạt sàng lọc CV";
+
+    $("confirmButton").disabled = isReset;
+
+    $("transitionModal").classList.remove("hidden");
+
+    if(isReset) {
+        setTimeout(() => $("resetReason").focus(),100);
+    }
+}
+
+function validateReason() {
+
+    if(!pendingTransition) return;
+
+    $("confirmButton").disabled =
+        pendingTransition.to === "Mới" &&
+        !$("resetReason").value.trim();
+}
+
+function confirmTransition() {
+
+    if(!pendingTransition) return;
+
+    const t = pendingTransition;
+
+    const r = getRecord(t.id);
+
+    if(!r ||
+       r.stage !== t.from ||
+       r.kg_state !== t.oldState ||
+       !isAllowedTransition(r.stage,t.to)) {
+
+        cancelTransition();
+
+        notify(
+            "Dữ liệu ứng tuyển đã thay đổi. Vui lòng kiểm tra lại.",
+            true
+        );
+
+        return;
+    }
+
+    const isReset = t.to === "Mới";
+
+    const reason = $("resetReason").value.trim();
+
+    if(isReset && !reason) {
+
+        notify("Vui lòng nhập lý do rút về dự thảo.",true);
+
+        return;
+    }
+
+    const now = new Date().toLocaleString("vi-VN");
+
+    if(isReset) {
+
+        r.previousState = r.kg_state;
+
+        r.resetDate = now;
+
+        r.resetReason = reason;
+
+    }
+
+    r.stage = t.to;
+
+    r.kg_state = t.newState;
+
+    r.history.push({
+
+        action: isReset
+            ? "Rút về dự thảo"
+            : "Đạt sàng lọc CV",
+
+        from: t.from,
+
+        to: t.to,
+
+        oldState: t.oldState,
+
+        newState: t.newState,
+
+        reason: isReset ? reason : "",
+
+        date: now
+
+    });
+
+    closeModal();
+
+    refreshView();
+
+    notify(
+        isReset
+            ? "Đã rút ứng tuyển về dự thảo."
+            : "Đã xác nhận đạt sàng lọc CV."
+    );
+}
+
+function closeModal() {
+
+    $("transitionModal").classList.add("hidden");
+
+    pendingTransition = null;
+
+    draggingId = null;
+
+    clearDropHighlights();
+}
+
+function cancelTransition() {
+
+    closeModal();
+
+    refreshView();
+}
+
+/* FORM VIEW */
+
+function openRecord(id) {
+
+    if(draggingId !== null || pendingTransition) return;
+
+    if(currentView !== "form") {
+        previousView = currentView;
+    }
+
+    currentRecordId = id;
+
+    currentView = "form";
+
+    currentTab = 0;
+
+    $("mainView").classList.add("hidden");
+
+    $("formView").classList.remove("hidden");
+
+    renderForm();
+
+    openTab(0);
+}
+
+function field(label,value,link=false) {
+
+    return `
+
+        <div class="field">
+
+            <label>
+                ${label}<span class="help">?</span>
+            </label>
+
+            <div class="${link?"link":""}">
+                ${esc(value)}
+            </div>
+
+        </div>
+
+    `;
+}
+
+function renderForm() {
+
+    const r = getRecord(currentRecordId);
+
+    if(!r) return;
+
+    $("candidateName").textContent = candidateDisplay(r);
+
+    $("breadcrumbName").textContent =
+        candidateDisplay(r) + " ⚙";
+
+    $("recordPosition").textContent =
+        `${records.indexOf(r)+1} / ${records.length}`;
+
+    $("pipeline").innerHTML = STAGES.map(stage => `
+
+        <span class="pipeline-stage
+            ${r.stage===stage?"active":""}">
+
+            ${stage}
+
+        </span>
+
+    `).join("");
+
+    $("screeningButton").classList.toggle(
+        "hidden",r.stage !== "Mới"
+    );
+
+    $("resetButton").classList.toggle(
+        "hidden",r.stage !== "Sơ tuyển"
+    );
+
+    $("personalFields").innerHTML =
+
+        field("Email",r.email,true) +
+
+        field("Điện thoại",r.phone+"　♧ SMS",true) +
+
+        field("Số CCCD/Hộ chiếu",r.identity) +
+
+        field("Ngày sinh",r.birth) +
+
+        field("Giới tính",r.gender) +
+
+        field("Hồ sơ ứng viên",candidateDisplay(r),true);
+
+    $("recruitmentFields").innerHTML =
+
+        field(
+            "Đánh giá",
+            "★".repeat(r.rating)+"☆".repeat(3-r.rating)
+        ) +
+
+        field("Công ty",r.company) +
+
+        field("Đơn vị",r.department) +
+
+        field("Yêu cầu tuyển dụng",requestDisplay(r)) +
+
+        field("Vị trí công việc",r.job,true) +
+
+        `<div class="field">
+
+            <label>
+                Trạng thái ứng viên
+                <span class="help">?</span>
+            </label>
+
+            <div>
+
+                <span class="badge">
+                    ${esc(stateLabel(r.kg_state))}
+                </span>
+
+            </div>
+
+        </div>` +
+
+        (r.resetReason ?
+
+            field(
+                "Tình trạng trước khi rút về dự thảo",
+                stateLabel(r.previousState)
+            ) +
+
+            field("Ngày rút về dự thảo",r.resetDate) +
+
+            field("Lý do rút về dự thảo",r.resetReason)
+
+        : "") +
+
+        `<div class="field">
+
+            <label>
+                Người phụ trách tuyển dụng
+                <span class="help">?</span>
+            </label>
+
+            <div style="display:flex;align-items:center;gap:7px">
+
+                <span class="avatar avatar-${r.avatar}">
+                    ${r.avatar}
+                </span>
+
+                ${esc(r.recruiter)}
+
+            </div>
+
+        </div>` +
+
+        field("Thẻ","VD: Thực tập sinh");
+}
+
+function navigateRecord(direction) {
+
+    const index = records.findIndex(
+        r => r.id === currentRecordId
+    );
+
+    const next = index + direction;
+
+    if(next >= 0 && next < records.length) {
+
+        openRecord(records[next].id);
+
+    }
+}
+
+function openTab(index) {
+
+    currentTab = index;
+
+    const r = getRecord(currentRecordId);
+
+    if(!r) return;
+
+    document.querySelectorAll(".tab")
+        .forEach((tab,i) => {
+
+            tab.classList.toggle("active",i===index);
+
+        });
+
+    let html = "";
+
+    if(index === 0) {
+
+        html = `
+
+            <textarea
+                placeholder="Add private notes about this applicant..."
+                onchange="saveNotes(this.value)"
+            >${esc(r.notes)}</textarea>
+
+        `;
+    }
+
+    if(index === 1) {
+
+        html = `
+
+            <div class="form-grid">
+
+                <div>
+
+                    <h4>ỨNG VIÊN</h4>
+
+                    ${field("Thời gian bắt đầu làm việc","")}
+
+                    <h4>GÓI LƯƠNG</h4>
+
+                    ${field("Dự kiến","0,00")}
+
+                    ${field("Quyền lợi khác","")}
+
+                </div>
+
+                <div>
+
+                    <h4>SOURCING</h4>
+
+                    ${field("Nguồn",r.source)}
+
+                    <h4>CV CỦA LẦN ỨNG TUYỂN</h4>
+
+                    ${field("Tệp đính kèm",r.cvCount)}
+
+                </div>
+
+            </div>
+
+        `;
+    }
+
+    if(index === 2) {
+
+        html = `
+            <div style="color:#888">
+                Chưa có thông tin sơ vấn.
+            </div>
+        `;
+    }
+
+    if(index === 3) {
+
+        html = `
+
+            <div class="form-grid">
+
+                <div>
+
+                    ${field("Mã ứng viên",r.candidateCode)}
+
+                    ${field("Họ và tên",r.name)}
+
+                    ${field("Điện thoại",r.phone)}
+
+                    ${field("Email",r.email)}
+
+                    ${field("Số CCCD/Hộ chiếu",r.identity)}
+
+                </div>
+
+            </div>
+
+        `;
+    }
+
+    $("tabContent").innerHTML = html;
+}
+
+function saveNotes(value) {
+
+    const r = getRecord(currentRecordId);
+
+    if(r) r.notes = value;
+}
+
+document.addEventListener("keydown",event => {
+
+    if(event.key === "Escape" && pendingTransition) {
+
+        cancelTransition();
+
+    }
+});
+
+showView("kanban");
+
+</script>
+
+</body>
+</html>

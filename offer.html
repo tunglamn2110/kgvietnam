@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KG Mockup – Form Offer V1</title>
+<title>KG Mockup – Form Offer V2</title>
 <style>
 :root{
   --brand:#00574a; --brand2:#0b6b5c; --bg:#f4f5f7; --card:#fff; --line:#d8dadd; --txt:#212529; --mut:#6c757d;
@@ -74,6 +74,11 @@ code{background:#eef1f3;padding:0 4px;border-radius:3px;font-size:12px}
 .sum{display:flex;justify-content:flex-end;padding-top:8px}
 .sum table{width:340px}
 .sum td{border:0;padding:3px 8px}
+.approval{border:1px solid var(--line);border-radius:6px;padding:4px 14px 12px;margin-top:20px}
+.approval h3{margin-top:9px}.approval-grid{gap:4px 36px}.approval .row{grid-template-columns:170px 1fr}
+.money{max-width:100%}.num{font-variant-numeric:tabular-nums}.locked input:disabled,.locked select:disabled{background:transparent;color:var(--txt);opacity:1;border-bottom-color:transparent}
+.btns button:disabled{opacity:.5;cursor:default}.status{flex-wrap:wrap;gap:2px}
+@media(max-width:600px){.row,.approval .row{grid-template-columns:130px minmax(0,1fr)}.sheet{padding:12px}.nav{gap:12px;overflow:auto;white-space:nowrap}.tool{gap:10px}.note{margin-left:0!important}.pane{overflow:auto}.status span{padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -81,11 +86,9 @@ code{background:#eef1f3;padding:0 4px;border-radius:3px;font-size:12px}
 
 <div class="tool">
   <label><input type="checkbox" id="hideNew"> Ẩn đánh dấu trường mới</label>
-  <label>Mô phỏng <b>So sánh với</b>:
+  <label>Mô phỏng cấu hình chức danh:
     <select id="basis"><option value="range">Khung lương (kg_compare_by_step = Không)</option><option value="step">Bậc lương (kg_compare_by_step = Có)</option></select>
   </label>
-  <label>Lương vị trí P1 <input id="inP1" type="number" value="10000000" style="width:120px"></label>
-  <label>Thưởng P2 <input id="inP2" type="number" value="1500000" style="width:110px"></label>
   <span class="legend"><span class="sw"></span> Trường thêm mới</span>
   <span class="legend"><span class="tag chg" style="margin:0">đổi</span> Trường có sẵn nhưng đổi cách dùng</span>
 </div>
@@ -94,8 +97,8 @@ code{background:#eef1f3;padding:0 4px;border-radius:3px;font-size:12px}
   <div class="crumb">Offer <br><span style="color:#212529">OFR-2026-0030</span> <small>⚙</small></div>
 
   <div class="bar">
-    <div class="btns"><button class="hl">Gửi duyệt</button><button>Hủy Offer</button></div>
-    <div class="status"><span class="cur">Dự thảo</span><span>Chờ duyệt</span><span>Đã duyệt</span><span>Chờ xác nhận</span><span>Đồng ý</span></div>
+    <div class="btns" id="actions"></div>
+    <div class="status" id="status"></div>
   </div>
 
   <div class="sheet">
@@ -106,32 +109,48 @@ code{background:#eef1f3;padding:0 4px;border-radius:3px;font-size:12px}
       <div class="grp">
         <h3>Ứng viên</h3>
         <div class="row"><div class="l">Ứng viên</div><div class="v link">Đào Quang Huy</div></div>
-        <div class="row new"><div class="l">Ngày sinh <span class="tag">mới</span></div><div class="v ro">12/05/1998 <span class="note">(đọc từ hồ sơ ứng tuyển, không lưu lại)</span></div></div>
-        <div class="row new"><div class="l">Địa chỉ thường trú <span class="tag">mới</span></div><div class="v ro">Số 12 Nguyễn Trãi, P. Thanh Xuân Trung, Hà Nội <span class="note">(đọc từ hồ sơ ứng tuyển)</span></div></div>
+        <div class="row new"><div class="l">Ngày sinh <span class="tag">mới</span></div><div class="v ro">12/05/1998</div></div>
+        <div class="row new"><div class="l">Địa chỉ thường trú <span class="tag">mới</span></div><div class="v ro">Số 12 Nguyễn Trãi, P. Thanh Xuân Trung, Hà Nội</div></div>
+        <div class="row new"><div class="l">Email ứng viên <span class="tag">mới</span></div><div class="v ro">huy.dao@example.com</div></div>
         <div class="row"><div class="l">Yêu cầu tuyển dụng</div><div class="v link">YCTD-2026-0045</div></div>
         <div class="row"><div class="l">Người phụ trách tuyển dụng</div><div class="v link">Hoàng Mỹ Linh</div></div>
 
-        <h3>Vị trí công việc <span class="note" style="text-transform:none;letter-spacing:0">(đưa lên thư mời mục 1 – 6, 8)</span></h3>
+        <h3>Vị trí công việc</h3>
         <div class="row"><div class="l">Vị trí</div><div class="v link">Chuyên viên Hành chính – Phòng Hành chính Nhân sự</div></div>
-        <div class="row new"><div class="l">Chức danh <span class="tag">hiện</span></div><div class="v ro">Chuyên viên hành chính <span class="note">(đã có <code>job_title_id</code>, đang ẩn trên form)</span></div></div>
+        <div class="row new"><div class="l">Chức danh <span class="tag">hiện</span></div><div class="v ro">Chuyên viên hành chính</div></div>
         <div class="row"><div class="l">Đơn vị</div><div class="v link">Phòng Hành chính Nhân sự</div></div>
         <div class="row"><div class="l">Công ty</div><div class="v link">K&amp;G Corp</div></div>
-        <div class="row new"><div class="l">Ngạch <span class="tag">mới</span></div><div class="v ro" id="gradeTxt">[CNL2.1] Chuyên viên_L2.1 <span class="note">(từ vị trí <code>job_id.grade_id</code>)</span></div></div>
-        <div class="row new"><div class="l">Báo cáo trực tiếp tới <span class="tag">mới</span></div><div class="v"><input type="text" value="Trưởng phòng Hành chính Nhân sự"><div class="note">Mặc định từ <code>hr.job.parent_id</code> (Báo cáo cho); cho sửa khi Dự thảo</div></div></div>
-        <div class="row new"><div class="l">Địa điểm làm việc <span class="tag">mới</span></div><div class="v"><input type="text" value="K&amp;G Vietnam"><div class="note">Mặc định từ YCTD <code>work_location_id</code>; cho sửa khi Dự thảo</div></div></div>
-        <div class="row new"><div class="l">Hình thức làm việc <span class="tag">mới</span></div><div class="v ro">Toàn thời gian <span class="note">(từ YCTD <code>work_type_id</code>, đọc)</span></div></div>
+        <div class="row new"><div class="l">Ngạch <span class="tag">mới</span></div><div class="v ro" id="gradeTxt">[CNL2.1] Chuyên viên_L2.1</div></div>
+        <div class="row new"><div class="l">Bậc vị trí <span class="tag">mới</span></div><div class="v ro">Bậc 2 <span class="note">(theo YCTD)</span></div></div>
+        <div class="row new"><div class="l">Báo cáo trực tiếp tới <span class="tag">mới</span></div><div class="v"><input type="text" value="Trưởng phòng Hành chính Nhân sự"></div></div>
+        <div class="row new"><div class="l">Địa điểm làm việc <span class="tag">mới</span></div><div class="v"><input type="text" value="K&amp;G Vietnam"></div></div>
+        <div class="row new"><div class="l">Hình thức làm việc <span class="tag">mới</span></div><div class="v ro">Toàn thời gian</div></div>
+
       </div>
 
       <div class="grp">
         <h3>Điều khoản</h3>
         <div class="row"><div class="l">Ngày bắt đầu làm việc</div><div class="v"><input type="date" id="dStart" value="2026-12-30"></div></div>
-        <div class="row"><div class="l">Thử việc (tháng) <span class="tag chg">đổi?</span></div><div class="v"><input type="number" id="probM" value="2" min="0" style="width:90px"> <span class="note">Thư mời ghi “60 ngày” – cần chốt đơn vị</span></div></div>
+        <div class="row"><div class="l">Thử việc (ngày) <span class="tag chg">đổi</span></div><div class="v"><input type="number" id="probDays" value="60" min="0" step="1" style="width:90px"></div></div>
         <div class="row new"><div class="l">Thử việc từ ngày <span class="tag">mới</span></div><div class="v ro" id="pFrom">30/12/2026</div></div>
         <div class="row new"><div class="l">Thử việc đến ngày <span class="tag">mới</span></div><div class="v ro" id="pTo">28/02/2027</div></div>
-        <div class="row"><div class="l">Mẫu thư mời nhận việc</div><div class="v link">Thư mời nhận việc - K&amp;G</div></div>
+        <div class="row"><div class="l">Mẫu thư mời nhận việc</div><div class="v"><select class="f" id="template" required><option value="office">Thư mời làm việc – Văn phòng</option><option value="showroom">Thư mời làm việc – Showroom</option></select></div></div>
 
-        <h3>So sánh với khung <span class="note" style="text-transform:none;letter-spacing:0">(luồng so sánh)</span></h3>
-        <div class="row"><div class="l">So sánh với</div><div class="v ro" id="basisTxt">Khung lương <span class="note">(theo chức danh <code>kg_compare_by_step</code>, đọc)</span></div></div>
+        <h3>Chế độ đãi ngộ <span class="note" style="text-transform:none;letter-spacing:0">(VNĐ/tháng)</span></h3>
+        <div class="row new"><div class="l">P1 – Lương vị trí <span class="tag">mới</span></div><div class="v"><input class="num money" title="Số tiền VNĐ/tháng" type="number" id="p1" min="0" step="1" value="10000000"></div></div>
+        <div class="row new"><div class="l">P2 – Thưởng ý thức chất lượng công việc <span class="tag">mới</span></div><div class="v"><input class="num money" title="Số tiền VNĐ/tháng" type="number" id="p2" min="0" step="1" value="1500000"></div></div>
+        <div class="row new"><div class="l">P3 – Thưởng KPIs/Dự án <span class="tag">mới</span></div><div class="v"><input class="num money" title="Số tiền VNĐ/tháng" type="number" id="p3" min="0" step="1" value="0"></div></div>
+        <div class="row"><div class="l">Lương chính thức <span class="tag chg">đổi</span></div><div class="v ro num" id="wage" title="P1 + P2">—</div></div>
+        <div class="row"><div class="l">Tổng phụ cấp</div><div class="v ro num" id="allTot">—</div></div>
+        <div class="row new"><div class="l">Tổng thu nhập (Gross) <span class="tag">mới</span></div><div class="v ro num" id="gross" title="P1 + P2 + P3 + phụ cấp"><b>—</b></div></div>
+        <div class="row"><div class="l">Tỷ lệ lương thử việc (%)</div><div class="v"><input type="number" id="pct" value="90" min="0" max="100" style="width:90px"></div></div>
+        <div class="row"><div class="l">Tổng thu nhập thử việc <span class="tag chg">đổi</span></div><div class="v ro num" id="probW">—</div></div>
+        <div class="note" style="margin:2px 0 0 178px">= Tỷ lệ × (P1 + P2) + 100% phụ cấp</div>
+      </div>
+    </div>
+
+
+    <div class="grid secondary"><div class="approval grp">        <h3>So sánh với khung lương</h3>
         <div id="cmpStep" style="display:none">
           <div class="row"><div class="l">Bậc lương <b style="color:var(--bad)">*</b></div><div class="v"><select class="f" id="stepSel"><option value="1">Chuyên viên_L2.1_Bậc 1</option><option value="2" selected>Chuyên viên_L2.1_Bậc 2</option><option value="3">Chuyên viên_L2.1_Bậc 3</option></select></div></div>
           <div class="row new"><div class="l">Mức của bậc <span class="tag">mới</span></div><div class="v ro" id="stepAmt">—</div></div>
@@ -143,25 +162,28 @@ code{background:#eef1f3;padding:0 4px;border-radius:3px;font-size:12px}
         <div class="row new"><div class="l">Giá trị đem so sánh <span class="tag">mới</span></div><div class="v ro" id="cmpVal">—</div></div>
         <div class="row new"><div class="l">Kết quả so sánh <span class="tag">mới</span></div><div class="v" id="cmpRes">—</div></div>
         <div class="row new"><div class="l">Chênh lệch <span class="tag">mới</span></div><div class="v ro" id="cmpDiff">—</div></div>
-        <div class="row new"><div class="l">Quy trình phê duyệt <span class="tag chg">đổi</span></div><div class="v ro" id="flowTxt">Offer (trong khung lương)</div></div>
-
-        <h3>Chế độ đãi ngộ <span class="note" style="text-transform:none;letter-spacing:0">(thư mời mục 10)</span></h3>
-        <div class="row new"><div class="l">P1 – Lương vị trí <span class="tag">mới</span></div><div class="v"><input class="num" type="text" id="p1" readonly></div></div>
-        <div class="row new"><div class="l">P2 – Thưởng ý thức chất lượng công việc <span class="tag">mới</span></div><div class="v"><input class="num" type="text" id="p2" readonly></div></div>
-        <div class="row new"><div class="l">P3 – Thưởng KPIs/Dự án <span class="tag">mới</span></div><div class="v"><select class="f"><option>Theo chính sách hiện hành</option><option>Không áp dụng</option></select></div></div>
-        <div class="row"><div class="l">Lương chính thức <span class="tag chg">đổi</span></div><div class="v ro num" id="wage">—</div></div>
-        <div class="row"><div class="l">Tổng phụ cấp</div><div class="v ro num" id="allTot">—</div></div>
-        <div class="row new"><div class="l">Tổng thu nhập (Gross) <span class="tag">mới</span></div><div class="v ro num" id="gross"><b>—</b></div></div>
-        <div class="row"><div class="l">Tỷ lệ lương thử việc (%)</div><div class="v"><input type="number" id="pct" value="85" style="width:90px"> <span class="note">Thư mời mẫu ghi 90%</span></div></div>
-        <div class="row"><div class="l">Lương thử việc <span class="tag chg">đổi</span></div><div class="v ro num" id="probW">—</div></div>
-        <div class="note" style="margin:2px 0 0 178px">= Tỷ lệ × (P1 + P2) + 100% phụ cấp (theo chú thích thư mời)</div>
+</div>
+    <div class="approval grp">
+      <h3>Phê duyệt và phản hồi</h3>
+      <div class="approval-grid">
+        <div>
+          <div class="row"><div class="l">Quy trình phê duyệt</div><div class="v link" id="flowTxt">Offer (trong khung lương)</div></div>
+          <div class="row"><div class="l">Vòng phê duyệt</div><div class="v ro" id="roundTxt">—</div></div>
+          <div class="row"><div class="l">Trạng thái gửi</div><div class="v" id="sentStatus">—</div></div>
+          <div class="row"><div class="l">Ngày gửi</div><div class="v ro" id="sentDate">—</div></div>
+        </div>
+        <div>
+          <div class="row"><div class="l">Hạn phản hồi</div><div class="v"><input type="date" id="deadline" value="2026-12-24"></div></div>
+          <div class="row"><div class="l">Số lần gửi thư</div><div class="v ro" id="sentCount">0</div></div>
+          <div class="row"><div class="l">Phản hồi</div><div class="v ro" id="response">—</div></div>
+          <div class="row"><div class="l">Ngày phản hồi</div><div class="v ro" id="responseDate">—</div></div>
+        </div>
       </div>
     </div>
 
+    </div>
     <div class="tabs" id="tabs">
       <button class="on" data-p="p-all">Phụ cấp <span class="tag chg">đổi</span></button>
-      <button data-p="p-ben">Phúc lợi khác <span class="tag">mới</span></button>
-      <button data-p="p-let">Xem trước Thư mời <span class="tag">mới</span></button>
       <button data-p="p-his">Lịch sử phê duyệt</button>
       <button data-p="p-sent">Offer đã gửi</button>
     </div>
@@ -171,139 +193,102 @@ code{background:#eef1f3;padding:0 4px;border-radius:3px;font-size:12px}
         <thead><tr><th style="width:30px">#</th><th>Loại phụ cấp</th><th class="r" style="text-align:right">Số tiền/tháng</th></tr></thead>
         <tbody id="allBody"></tbody>
       </table>
-      <div class="note" style="margin-top:6px">Hiện cột “Phụ cấp” trỏ vào toàn bộ danh mục quy tắc lương (<code>hr.salary.rule</code>: Lương cơ bản, Giảm trừ, Lương thực nhận, Nuôi con… và cả dữ liệu test). Đề xuất lọc domain chỉ còn các khoản phụ cấp mà thư mời có: Ăn trưa, Điện thoại, Đi lại.</div>
+      
       <div class="sum"><table><tr><td>Tổng phụ cấp</td><td class="r" id="allTot2"><b>—</b></td></tr></table></div>
     </div>
 
-    <div class="pane" id="p-ben">
-      <div class="row new" style="grid-template-columns:170px 1fr"><div class="l">Chính sách phúc lợi khác <span class="tag">mới</span></div>
-        <div class="v"><textarea id="ben" rows="6">- Bảo hiểm xã hội và Bảo hiểm 24/24: tham gia đầy đủ theo quy định của Nhà nước khi ký Hợp đồng lao động chính thức.
-- Lương tháng thứ 13, thưởng thành tích theo kết quả kinh doanh và chính sách hiện hành của Công ty.
-- Các chế độ phúc lợi khác theo quy định hiện hành của công ty.
-- Cơ hội tham gia các khóa huấn luyện, đào tạo phát triển/năm.
-- Tham gia các hoạt động gắn kết, phát triển văn hóa doanh nghiệp và các chương trình teambuilding gắn kết theo kế hoạch của công ty.</textarea>
-          <div class="note">Mặc định lấy từ mẫu thư (cấu hình), cho HR sửa theo từng offer khi Dự thảo.</div></div></div>
-      <div class="note" style="margin-top:10px">Các chú thích cố định cuối bảng (hưởng 90%…, thuế TNCN, mức lương thử việc đã gồm bảo hiểm) nên nằm trong mẫu thư, không cần trường riêng.</div>
-    </div>
-
-    <div class="pane" id="p-let">
-      <div class="letter" id="letter"></div>
-    </div>
-
-    <div class="pane" id="p-his"><table><thead><tr><th>Vòng</th><th>Bước</th><th>Người duyệt</th><th>Trạng thái</th><th>Ngày</th><th>Ghi chú</th></tr></thead><tbody><tr><td colspan="6" class="note">Chưa gửi duyệt.</td></tr></tbody></table></div>
-    <div class="pane" id="p-sent"><table><thead><tr><th>Lần</th><th>Ngày gửi</th><th>Vòng</th><th>Lương</th><th>Bậc lương</th><th>Tổng phụ cấp</th><th>Ngày bắt đầu</th></tr></thead><tbody><tr><td colspan="7" class="note">Chưa gửi.</td></tr></tbody></table></div>
+    <div class="pane" id="p-his"><table><thead><tr><th>Vòng</th><th>Bước</th><th>Người duyệt</th><th>Trạng thái</th><th>Ngày</th><th>Ghi chú</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="note">Chưa gửi duyệt.</td></tr></tbody></table></div>
+    <div class="pane" id="p-sent"><table><thead><tr><th>Lần</th><th>Ngày gửi</th><th>Vòng</th><th>Mẫu thư</th><th>Tổng thu nhập (Gross)</th><th>Tổng phụ cấp</th><th>Ngày bắt đầu</th></tr></thead><tbody id="sentBody"><tr><td colspan="7" class="note">Chưa gửi.</td></tr></tbody></table></div>
   </div>
 
-  <div class="sec sheet">
-    <h2>Đối chiếu Thư mời làm việc ↔ Form Offer trên dev</h2>
-    <table>
-      <thead><tr><th>Mục trong thư</th><th>Trường trên dev</th><th>Tình trạng</th><th>Đề xuất</th></tr></thead>
-      <tbody>
-        <tr><td>Kính gửi Anh/Chị</td><td><code>candidate_name</code></td><td class="st-ok">Đã có</td><td>Hiện tên ứng viên (đang hiện qua <code>applicant_id</code>)</td></tr>
-        <tr><td>Ngày sinh; Địa chỉ thường trú</td><td>Có ở hồ sơ ứng tuyển (<code>kg_birthday</code>, <code>kg_permanent_*</code>)</td><td class="st-miss">Thiếu trên form Offer</td><td>Trường related, chỉ đọc, không lưu</td></tr>
-        <tr><td>1. Chức danh</td><td><code>job_title_id</code></td><td class="st-q">Có nhưng đang ẩn</td><td>Hiện trên form</td></tr>
-        <tr><td>2. Phòng ban/Bộ phận</td><td><code>department_id</code></td><td class="st-ok">Đã có</td><td>Mẫu thư ghi “Kênh Showroom Miền Bắc” (đơn vị cha). Cần chốt lấy đơn vị vị trí hay đơn vị cha cấp Phòng/Kênh</td></tr>
-        <tr><td>3. Ngạch</td><td><code>hr.job.grade_id</code>, bậc lương có <code>grade_id</code></td><td class="st-miss">Thiếu trên Offer</td><td>Trường related từ vị trí</td></tr>
-        <tr><td>4. Báo cáo trực tiếp tới</td><td><code>hr.job.parent_id</code> (Báo cáo cho), <code>report_to_employee_id</code></td><td class="st-miss">Thiếu trên Offer</td><td>Mặc định từ vị trí, cho sửa khi Dự thảo</td></tr>
-        <tr><td>5. Ngày bắt đầu làm việc</td><td><code>date_start</code></td><td class="st-ok">Đã có</td><td>—</td></tr>
-        <tr><td>6. Địa điểm làm việc</td><td>YCTD có <code>work_location_id</code></td><td class="st-miss">Thiếu trên Offer</td><td>Mặc định từ YCTD, cho sửa</td></tr>
-        <tr><td>7. Thời gian thử việc: … ngày từ ngày … đến ngày …</td><td><code>probation_months</code> (tháng)</td><td class="st-q">Lệch đơn vị, thiếu ngày từ/đến</td><td>Thêm 2 trường tính tự động; chốt đơn vị tháng hay ngày</td></tr>
-        <tr><td>8. Thời gian làm việc</td><td>YCTD có <code>work_type_id</code></td><td class="st-miss">Thiếu trên Offer</td><td>Chỉ đọc từ YCTD; câu “Theo quy định của công ty” để trong mẫu thư</td></tr>
-        <tr><td>9. Mô tả công việc</td><td>JD ở vị trí/YCTD (xem RC-95)</td><td class="st-q">Câu cố định</td><td>Giữ câu cố định trong mẫu thư, không đưa JD vào Offer</td></tr>
-        <tr><td>10. Tổng thu nhập (Gross)</td><td>Không có</td><td class="st-miss">Thiếu</td><td>Trường tính: P1 + P2 + tổng phụ cấp (cần xác nhận)</td></tr>
-        <tr><td>P1 Lương vị trí; P2 Thưởng ý thức chất lượng</td><td>Chỉ có <code>wage</code> “Lương chính thức”</td><td class="st-miss">Thiếu</td><td>Thêm P1, P2; <code>wage</code> thành P1 + P2</td></tr>
-        <tr><td>P3 Thưởng KPIs/Dự án</td><td>Không có</td><td class="st-miss">Thiếu</td><td>Lựa chọn “Theo chính sách hiện hành” hoặc không áp dụng (không có số tiền)</td></tr>
-        <tr><td>Phụ cấp Ăn trưa / Điện thoại / Đi lại</td><td><code>allowance_ids</code> → <code>hr.salary.rule</code></td><td class="st-q">Có nhưng chọn trong toàn bộ quy tắc lương</td><td>Lọc domain về các khoản phụ cấp</td></tr>
-        <tr><td>Lương thử việc: % × (P1 + P2) + 100% phụ cấp</td><td><code>probation_wage</code>, <code>probation_percent</code></td><td class="st-q">Chưa rõ công thức</td><td>Dev ví dụ: 85% × 11.500.000 = 9.775.000, chưa thấy cộng phụ cấp. Thư mẫu ghi 90%</td></tr>
-        <tr><td>11. Chính sách phúc lợi khác</td><td>Không có</td><td class="st-miss">Thiếu</td><td>Trường văn bản, mặc định từ mẫu thư</td></tr>
-        <tr><td>(Luồng so sánh) So sánh với</td><td><code>compare_basis</code>, <code>salary_step_id</code>, <code>salary_min/max</code>, <code>is_over_range</code>, <code>is_under_range</code></td><td class="st-q">Có, thiếu hiển thị kết quả</td><td>Thêm giá trị đem so sánh, kết quả và chênh lệch</td></tr>
-      </tbody>
-    </table>
-    <h2 style="margin-top:18px">Điểm cần em chốt</h2>
-    <ol>
-      <li><b>So sánh phần nào với khung?</b> Dev đang so sánh <code>wage</code> (lương chính thức). Khi tách P1, P2: so sánh P1, P1 + P2 hay Gross?</li>
-      <li><b>Số tiền của bậc lương.</b> Bậc lương (<code>hr.job.step</code>) trên dev không có trường tiền, chỉ có ngạch có “Thu nhập theo ngạch”. Mức của bậc lấy ở đâu?</li>
-      <li><b>Thử việc:</b> tháng hay ngày? 85% hay 90%? Có cộng 100% phụ cấp không?</li>
-      <li><b>Hai bản thư mời:</b> bản 1 ghi “Phụ cấp”, bản 2 ghi “Trợ cấp” và P2 có chú thích dài hơn. Bản nào là chuẩn?</li>
-      <li><b>Báo cáo trực tiếp tới</b> và <b>Phòng ban/Bộ phận</b>: lấy từ vị trí/đơn vị nào?</li>
-    </ol>
-    <div class="note">Số liệu trong mockup là minh họa; các trường có nhãn “mới” là đề xuất, chưa phải xác nhận dev đã triển khai.</div>
-  </div>
 </div>
-
 <script>
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n))+' ₫';
 const ALLOW=[{n:'Phụ cấp Ăn trưa',a:730000},{n:'Phụ cấp Điện thoại',a:200000},{n:'Phụ cấp Đi lại',a:300000}];
 const KHUNG={min:9000000,max:14000000};
 const STEP={1:9500000,2:11000000,3:12500000};
+let state='Dự thảo',round=0,sent=[],history=[],reply='',replyDate='',values={};
+const timestamp=()=>new Date().toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+const dmy=d=>d?d.split('-').reverse().join('/'):'—';
+const number=id=>Math.max(0,Number($(id).value)||0);
 function renderAllow(){
-  $('allBody').innerHTML=ALLOW.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td class="r"><input class="num" type="number" value="${r.a}" data-i="${i}" style="width:160px"></td></tr>`).join('');
-  document.querySelectorAll('#allBody input').forEach(e=>e.oninput=()=>{ALLOW[+e.dataset.i].a=+e.value||0;calc()});
+ $('allBody').innerHTML=ALLOW.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td class="r"><input class="num" aria-label="${r.n}" type="number" min="0" step="1" value="${r.a}" data-i="${i}" style="width:160px"></td></tr>`).join('');
+ document.querySelectorAll('#allBody input').forEach(e=>e.oninput=()=>{ALLOW[+e.dataset.i].a=Math.max(0,+e.value||0);calc()});
 }
-function dmy(d){return d?d.split('-').reverse().join('/'):''}
 function calc(){
-  const p1=+$('inP1').value||0,p2=+$('inP2').value||0,pct=+$('pct').value||0,m=+$('probM').value||0;
-  const tot=ALLOW.reduce((s,r)=>s+r.a,0),wage=p1+p2,gross=wage+tot,prob=pct/100*wage+tot;
-  $('p1').value=fmt(p1);$('p2').value=fmt(p2);$('wage').textContent=fmt(wage);$('allTot').textContent=fmt(tot);$('allTot2').innerHTML='<b>'+fmt(tot)+'</b>';
-  $('gross').innerHTML='<b>'+fmt(gross)+'</b>';$('probW').textContent=fmt(prob);
-  // thử việc từ/đến
-  const ds=$('dStart').value;let to='';
-  if(ds){const d=new Date(ds+'T00:00:00');d.setMonth(d.getMonth()+m);d.setDate(d.getDate()-1);to=d.toISOString().slice(0,10)}
-  $('pFrom').textContent=dmy(ds);$('pTo').textContent=dmy(to);
-  // so sánh
-  const basis=$('basis').value;let lo,hi,ref;
-  if(basis==='step'){const s=STEP[$('stepSel').value];lo=hi=s;$('stepAmt').textContent=fmt(s)+' (minh họa)';
-    $('cmpStep').style.display='';$('cmpRange').style.display='none';$('basisTxt').innerHTML='Bậc lương <span class="note">(theo chức danh <code>kg_compare_by_step</code>, đọc)</span>';}
-  else{lo=KHUNG.min;hi=KHUNG.max;$('cmpStep').style.display='none';$('cmpRange').style.display='';$('basisTxt').innerHTML='Khung lương <span class="note">(theo chức danh <code>kg_compare_by_step</code>, đọc)</span>';}
-  ref=wage; // đề xuất so sánh P1+P2, chờ chốt
-  $('cmpVal').innerHTML=fmt(ref)+' <span class="note">(đang giả định P1 + P2, chờ chốt)</span>';
-  let cls,txt,flow,al='';
-  if(basis==='step'){
-    if(ref<lo){cls='b-w';txt='Dưới bậc';}else if(ref>hi){cls='b-d';txt='Vượt bậc';}else{cls='b-ok';txt='Đúng bậc';}
-  }else{
-    if(ref<lo){cls='b-w';txt='Dưới khung';}else if(ref>hi){cls='b-d';txt='Vượt khung';}else{cls='b-ok';txt='Trong khung';}
-  }
-  const over=txt.startsWith('Vượt'),under=txt.startsWith('Dưới');
-  flow=over?'Offer (vượt khung lương)':'Offer (trong khung lương)';
-  $('flowTxt').textContent=flow;
-  $('cmpRes').innerHTML=`<span class="badge ${cls}">${txt}</span>`;
-  const diff=over?ref-hi:under?ref-lo:0;
-  $('cmpDiff').textContent=diff===0?'0 ₫':(diff>0?'+':'')+fmt(diff)+' ('+(diff/(over?hi:lo)*100).toFixed(1)+'%)';
-  $('alertBox').innerHTML=over?'<div class="alert al-d">Lương vượt khung: offer đi theo quy trình duyệt vượt khung.</div>':under?'<div class="alert al-w">Lương thấp hơn mức tối thiểu của khung.</div>':'';
-  renderLetter({p1,p2,tot,gross,pct,prob,ds,to,m});
+ const p1=number('p1'),p2=number('p2'),p3=number('p3'),pct=Math.min(100,number('pct')),days=Math.floor(number('probDays'));
+ const tot=ALLOW.reduce((s,r)=>s+r.a,0),wage=p1+p2,gross=wage+p3+tot,prob=pct/100*wage+tot;
+ $('wage').textContent=fmt(wage);$('allTot').textContent=fmt(tot);$('allTot2').innerHTML='<b>'+fmt(tot)+'</b>';
+ $('gross').innerHTML='<b>'+fmt(gross)+'</b>';$('probW').textContent=days?fmt(prob):'—';
+ const ds=$('dStart').value;let to='';
+ if(ds&&days>0){const d=new Date(ds+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days-1);to=d.toISOString().slice(0,10)}
+ $('pFrom').textContent=days?dmy(ds):'—';$('pTo').textContent=dmy(to);
+ const basis=$('basis').value,step=basis==='step';
+ let lo=step?STEP[$('stepSel').value]:KHUNG.min,hi=step?lo:KHUNG.max;
+ $('cmpStep').style.display=step?'':'none';$('cmpRange').style.display=step?'none':'';
+ $('stepAmt').textContent=fmt(lo)+' (minh họa)';
+ $('cmpVal').textContent=fmt(wage)+' (P1 + P2)';
+ const over=wage>hi,under=wage<lo;
+ const txt=over?(step?'Vượt bậc':'Vượt khung'):under?(step?'Dưới bậc':'Dưới khung'):(step?'Đúng bậc':'Trong khung');
+ const cls=over?'b-d':under?'b-w':'b-ok';
+ const flow=over?'Offer (vượt khung lương)':'Offer (trong khung lương)';
+ $('flowTxt').textContent=flow;$('cmpRes').innerHTML=`<span class="badge ${cls}">${txt}</span>`;
+ const diff=over?wage-hi:under?wage-lo:0;
+ $('cmpDiff').textContent=diff?(diff>0?'+':'')+fmt(diff)+' ('+(diff/(over?hi:lo)*100).toFixed(1)+'%)':'0 ₫';
+ $('alertBox').innerHTML=over?'<div class="alert al-d">Lương vượt mức tham chiếu: Offer đi theo quy trình duyệt vượt khung.</div>':under?'<div class="alert al-w">Lương thấp hơn mức tham chiếu tối thiểu.</div>':'';
+ values={p1,p2,p3,pct,days,tot,gross,wage,prob,ds,to,flow};
 }
-function renderLetter(x){
-  const L=(a,b)=>`<p>${a} ${b}</p>`;
-  $('letter').innerHTML=`<div class="ttl">CÔNG TY CỔ PHẦN ĐẦU TƯ K&amp;G VIỆT NAM</div><h2>THƯ MỜI LÀM VIỆC</h2>
-  <p><b>Kính gửi: Anh/Chị Đào Quang Huy</b></p><p><b>Ngày sinh:</b> 12/05/1998</p><p><b>Địa chỉ thường trú:</b> Số 12 Nguyễn Trãi, P. Thanh Xuân Trung, Hà Nội</p>
-  <p>Ban lãnh đạo Công ty Cổ phần Đầu tư K&amp;G Việt Nam trân trọng mời Anh/Chị cùng hợp tác với chúng tôi:</p>
-  <p>1. Chức danh: Chuyên viên hành chính</p><p>2. Phòng ban/Bộ phận: Phòng Hành chính Nhân sự</p><p>3. Ngạch: CNL2.1</p><p>4. Báo cáo trực tiếp tới: Trưởng phòng Hành chính Nhân sự</p>
-  <p>5. Ngày bắt đầu làm việc: ${dmy(x.ds)}</p><p>6. Địa điểm làm việc: K&amp;G Vietnam</p>
-  <p>7. Thời gian thử việc: ${x.m} tháng từ ngày ${dmy(x.ds)} đến ngày ${dmy(x.to)}</p>
-  <p>8. Thời gian làm việc: Toàn thời gian, theo quy định của công ty</p><p>9. Mô tả công việc: Theo bản mô tả trực tiếp khi nhận việc</p>
-  <p>10. Chế độ đãi ngộ đối với vị trí Anh/Chị ứng tuyển:</p>
-  <table><tr><th style="width:50px">Stt</th><th>Khoản mục</th><th style="width:170px">Số tiền (VNĐ)</th></tr>
-  <tr><td></td><td><b>Tổng thu nhập (Gross)</b></td><td style="text-align:right">${fmt(x.gross)}</td></tr>
-  <tr><td colspan="3"><i><b>Trong đó:</b></i></td></tr>
-  <tr><td style="text-align:center">1</td><td><b>P1 = Lương vị trí</b></td><td style="text-align:right">${fmt(x.p1)}</td></tr>
-  <tr><td style="text-align:center">2</td><td><b>P2 = Thưởng Ý thức chất lượng công việc</b></td><td style="text-align:right">${fmt(x.p2)}</td></tr>
-  <tr><td style="text-align:center">3</td><td><b>P3 = Thưởng KPIs/Dự án (theo chính sách nếu có)</b></td><td style="text-align:center"><b>Theo chính sách hiện hành</b></td></tr>
-  <tr><td></td><td><b>Các loại phụ cấp:</b></td><td></td></tr>
-  ${ALLOW.map((r,i)=>`<tr><td style="text-align:center"><i>4.${i+1}</i></td><td><i>${r.n}</i></td><td style="text-align:right">${fmt(r.a)}</td></tr>`).join('')}
-  </table>
-  <p><i>* Thời gian thử việc: Hưởng ${x.pct}% * (P1 + P2) + 100% Phụ cấp = ${fmt(x.prob)}</i></p>
-  <p><i>* P1 được hưởng căn cứ theo ngày công làm việc thực tế trong tháng (theo chính sách hiện hành)</i></p>
-  <p><i>* P3 hưởng theo chính sách hiện hành (nếu có)</i></p><p><i>* Thuế TNCN: Người lao động nộp thuế theo đúng trách nhiệm và quy định của Nhà nước.</i></p><p><i>* Mức lương thử việc đã bao gồm các khoản Bảo hiểm theo quy định</i></p>
-  <p>11. Chính sách phúc lợi khác:</p>${($('ben').value||'').split('\n').map(s=>'<p>'+s.replace(/</g,'&lt;')+'</p>').join('')}`;
+function addHistory(step,status,actor='—',note=''){
+ history.push([round,step,actor,status,timestamp(),note||'—']);
+}
+function renderState(){
+ const stages=['Dự thảo','Chờ duyệt','Đã duyệt','Chờ xác nhận','Đồng ý'];
+ if(['Từ chối','Đã hủy'].includes(state))stages.push(state);
+ $('status').innerHTML=stages.map(x=>`<span class="${x===state?'cur':''}">${x}</span>`).join('');
+ const buttons={
+  'Dự thảo':[['Gửi duyệt','submit',1],['Hủy Offer','cancel',0]],
+  'Chờ duyệt':[['Phê duyệt','approve',1],['Trả về dự thảo','return',0],['Hủy Offer','cancel',0]],
+  'Đã duyệt':[['Gửi thư mời','send',1],['Hủy Offer','cancel',0]],
+  'Chờ xác nhận':[['Ghi nhận đồng ý','accept',1],['Ghi nhận từ chối','reject',0],['Gửi lại thư','send',0]],
+ };
+ $('actions').innerHTML=(buttons[state]||[]).map(([name,key,primary])=>`<button data-key="${key}" class="${primary?'hl':''}">${name}</button>`).join('');
+ $('actions').querySelectorAll('button').forEach(b=>b.onclick=()=>action(b.dataset.key));
+ $('roundTxt').textContent=round||'—';
+ $('sentStatus').innerHTML=sent.length?'<span class="badge b-ok">Đã gửi</span>':'<span class="badge" style="background:#e9ecef">Chưa gửi</span>';
+ $('sentDate').textContent=sent.length?sent.at(-1)[1]:'—';
+ $('sentCount').textContent=sent.length;
+ $('response').textContent=reply||'—';$('responseDate').textContent=replyDate||'—';
+ $('historyBody').innerHTML=history.length?history.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="6" class="note">Chưa gửi duyệt.</td></tr>';
+ $('sentBody').innerHTML=sent.length?sent.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="7" class="note">Chưa gửi.</td></tr>';
+ document.querySelector('.sheet').classList.toggle('locked',state!=='Dự thảo');
+ document.querySelectorAll('.sheet input,.sheet select,#basis').forEach(el=>el.disabled=state!=='Dự thảo');
+}
+function action(key){
+ if(key==='submit'){
+  for(const el of document.querySelectorAll('.sheet input,.sheet select')){
+   if(!el.disabled&&!el.checkValidity()){el.reportValidity();return;}
+  }
+  if(!$('dStart').value||!$('deadline').value){alert('Vui lòng nhập ngày bắt đầu và hạn phản hồi.');return;}
+  if($('deadline').value>$('dStart').value){alert('Hạn phản hồi không được sau ngày bắt đầu làm việc.');return;}
+  round++;state='Chờ duyệt';addHistory('Gửi duyệt','Chờ duyệt','Hoàng Mỹ Linh');
+ }else if(key==='approve'){state='Đã duyệt';addHistory('Phê duyệt','Đã duyệt','Người duyệt (demo)');}
+ else if(key==='return'){state='Dự thảo';addHistory('Trả về','Trả về dự thảo','Người duyệt (demo)');}
+ else if(key==='cancel'){if(!confirm('Xác nhận hủy Offer?'))return;state='Đã hủy';addHistory('Hủy Offer','Đã hủy','Hoàng Mỹ Linh');}
+ else if(key==='send'){
+  if(!confirm('Mô phỏng gửi thư theo mẫu đã chọn đến email ứng viên?'))return;
+  sent.push([sent.length+1,timestamp(),round,$('template').selectedOptions[0].textContent,fmt(values.gross),fmt(values.tot),dmy(values.ds)]);
+  state='Chờ xác nhận';
+ }else if(key==='accept'||key==='reject'){reply=key==='accept'?'Đồng ý':'Từ chối';replyDate=timestamp();state=reply;}
+ renderState();
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));$(b.dataset.p).classList.add('on');
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));$(b.dataset.p).classList.add('on');
 });
 $('hideNew').onchange=e=>document.body.classList.toggle('hideNew',e.target.checked);
-['basis','stepSel','inP1','inP2','pct','probM','dStart','ben'].forEach(id=>$(id).oninput=$(id).onchange=calc);
-renderAllow();calc();
+['basis','stepSel','p1','p2','p3','pct','probDays','dStart'].forEach(id=>{$(id).oninput=calc;$(id).onchange=calc;});
+renderAllow();calc();renderState();
 </script>
 </body>
 </html>

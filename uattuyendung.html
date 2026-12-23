@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn demo UAT Tuyển dụng K&amp;G</title>
+<style>
+:root{
+  --kg:#0a4da2; --kg-dark:#06336d; --kg-mid:#1a6fd1; --kg-soft:#e8f0fb; --kg-line:#cfdcf0;
+  --bg:#f4f7fc; --card:#ffffff; --ink:#14213d; --muted:#5b6b85;
+  --ok:#0f8a4f; --ok-bg:#e6f6ee; --warn:#b26a00; --warn-bg:#fff4dc; --bad:#c0392b; --bad-bg:#fdeceb;
+  --code:#eef3fb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,var(--kg-dark),var(--kg) 55%,var(--kg-mid));color:#fff;padding:44px 0 36px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 12px;border-radius:99px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{margin:14px 0 6px;font-size:32px;line-height:1.2}
+.hero p{margin:0;opacity:.9;max-width:720px}
+.hero .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.12);border-radius:8px;padding:5px 12px;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--kg-line);box-shadow:0 2px 8px rgba(10,77,162,.06)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px}
+nav.toc a{white-space:nowrap;color:var(--kg);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px}
+nav.toc a:hover{background:var(--kg-soft)}
+section{margin:34px 0}
+h2{font-size:23px;color:var(--kg-dark);margin:0 0 14px;padding-left:14px;border-left:5px solid var(--kg)}
+h3{font-size:17px;color:var(--kg);margin:22px 0 8px}
+h4{font-size:15px;margin:16px 0 6px;color:var(--kg-dark)}
+.card{background:var(--card);border:1px solid var(--kg-line);border-radius:14px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 3px rgba(10,77,162,.05)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--kg-soft);color:var(--kg)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)}
+.callout{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid}
+.callout.info{background:var(--kg-soft);border-color:var(--kg-line)}
+.callout.warn{background:var(--warn-bg);border-color:#f0d9a6}
+.callout.bad{background:var(--bad-bg);border-color:#f3c4c0}
+.callout.ok{background:var(--ok-bg);border-color:#bfe5d0}
+.callout b.t{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.tw{overflow-x:auto;border:1px solid var(--kg-line);border-radius:12px;margin:12px 0}
+th{background:var(--kg);color:#fff;text-align:left;padding:10px 12px;font-weight:600;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--kg-line);vertical-align:top}
+tr:nth-child(even) td{background:#f8fbff}
+td.k{font-weight:700;color:var(--kg-dark);white-space:nowrap}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:13px}
+ol.steps{counter-reset:s;list-style:none;margin:10px 0;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:#fff;border:1px solid var(--kg-line);border-radius:12px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--kg);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps .exp{display:block;margin-top:5px;font-size:13.5px;color:var(--ok);background:var(--ok-bg);border-radius:8px;padding:4px 10px}
+ol.steps .exp::before{content:"Kết quả mong đợi: ";font-weight:700}
+ul{padding-left:20px;margin:8px 0} li{margin:3px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.flow .n{background:#fff;border:1.5px solid var(--kg);color:var(--kg-dark);border-radius:10px;padding:6px 11px;font-size:13px;font-weight:600}
+.flow .n.alt{border-style:dashed;border-color:#8aa0c4;color:var(--muted);font-weight:500}
+.flow .a{color:var(--kg-mid);font-weight:700}
+.set{border-left:6px solid var(--kg);}
+.set.b2{border-left-color:#c27a00}.set.b3{border-left-color:#7a3fc4}
+.badge-set{display:inline-block;color:#fff;background:var(--kg);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:8px}
+.b2 .badge-set{background:#c27a00}.b3 .badge-set{background:#7a3fc4}
+details{background:#fff;border:1px solid var(--kg-line);border-radius:12px;margin:10px 0;padding:0}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--kg-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--kg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.in{padding:2px 16px 14px}
+.chk{list-style:none;padding:0}
+.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--kg-line)}
+.chk li::before{content:"";position:absolute;left:4px;top:9px;width:16px;height:16px;border:2px solid var(--kg);border-radius:4px}
+footer{margin:40px 0 30px;color:var(--muted);font-size:13px;text-align:center}
+@media print{nav.toc{display:none}.hero{background:#0a4da2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}details{break-inside:avoid}details>.in{display:block}}
+@media(max-width:600px){.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">VDX × K&amp;G · Odoo 19 · Phân hệ Tuyển dụng</span>
+    <h1>Hướng dẫn demo UAT Tuyển dụng</h1>
+    <p>Kịch bản demo từng bước cho khách hàng, dựa trên bộ test case Tuyển dụng v1.0 (45 TC). Có sẵn dữ liệu mẫu trên môi trường dev, em chỉ việc mở và bấm.</p>
+    <div class="meta">
+      <span>Môi trường: <b>dev-kg.vdx.vn</b> (dev, dữ liệu thử)</span>
+      <span>Ngày chuẩn bị: <b>23/12/2026</b></span>
+      <span>Người chuẩn bị: BA Lâm</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#tong-quan">1. Tổng quan</a>
+  <a href="#chuan-bi">2. Chuẩn bị</a>
+  <a href="#du-lieu">3. Dữ liệu mẫu</a>
+  <a href="#luong">4. Luồng &amp; trạng thái</a>
+  <a href="#bo1">5. Bộ 1</a>
+  <a href="#bo2">6. Bộ 2</a>
+  <a href="#bo3">7. Bộ 3</a>
+  <a href="#offer">8. Offer</a>
+  <a href="#ngoai-luong">9. Ngoài luồng</a>
+  <a href="#luu-y">10. Lệch &amp; lưu ý</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="tong-quan">
+  <h2>1. Tổng quan buổi demo</h2>
+  <div class="card">
+    <p>Buổi demo đi hết luồng tuyển dụng trong 3 tình huống khác nhau về <b>định biên</b>, vì luồng phê duyệt Yêu cầu tuyển dụng (YCTD) thay đổi theo từng tình huống:</p>
+    <div class="tw"><table>
+      <tr><th>Tình huống</th><th>Quy trình phê duyệt YCTD</th><th>Số cấp</th></tr>
+      <tr><td class="k">Trong định biên – nhân viên</td><td>Trưởng bộ phận → HRBP</td><td>2 cấp</td></tr>
+      <tr><td class="k">Trong định biên – quản lý</td><td>Trưởng bộ phận → HRBP → HRD</td><td>3 cấp</td></tr>
+      <tr><td class="k">Ngoài định biên / ngân sách</td><td>Trưởng bộ phận → HRBP → HRD → BOD</td><td>4 cấp</td></tr>
+    </table></div>
+    <p>Sau khi YCTD được duyệt và tiếp nhận, luồng đi tiếp như nhau: ứng viên → phỏng vấn → Offer → nhận việc. Riêng <b>Offer</b> có 2 luồng duyệt tuỳ khung lương (mục 8).</p>
+  </div>
+  <div class="callout warn"><b class="t">Cần nói rõ với khách ngay từ đầu</b>
+    Đây là môi trường <b>dev</b> với dữ liệu thử. Kế hoạch định biên trên dev chỉ có từ tháng 01/2028, nên YCTD có ngày cần năm 2026 luôn ra “ngoài định biên”. Hai bộ “trong định biên” vì vậy dùng ngày cần 01/2028.</div>
+</section>
+
+<section id="chuan-bi">
+  <h2>2. Chuẩn bị trước giờ demo</h2>
+  <div class="card">
+    <ul class="chk">
+      <li>Đăng nhập sẵn các tài khoản cần dùng, mỗi tài khoản một cửa sổ riêng (hoặc cửa sổ ẩn danh): <b>Trưởng bộ phận</b>, <b>HRBP</b>, và tài khoản có quyền Tuyển dụng của em. HRD và BOD đã có sẵn tài khoản Mitchell Admin và Nguyễn Tùng Lâm trong cấu hình duyệt. Tài khoản <code>hrd</code> chưa được kiểm tra.</li>
+      <li>Mở sẵn 3 YCTD Dự thảo (mục 3) và 3 ứng viên mẫu ở các tab trình duyệt.</li>
+      <li>Hẹn giờ phỏng vấn <b>gần giờ demo</b> (ví dụ 5–10 phút nữa) và chọn thời lượng ngắn, vì nút Hoàn thành phỏng vấn trên dev còn chặn theo giờ bắt đầu cộng thời lượng.</li>
+      <li>Biết trước dev <b>chưa có server mail thật</b>: thư mời Offer và các email khác không tới hộp thư ứng viên. Chỉ xem được nhật ký gửi trong hệ thống.</li>
+      <li><b>Không</b> bấm “xác nhận đến làm” ở hồ sơ nhân viên: bước này sinh mã nhân viên thật, thuộc phạm vi chị Mai (phân hệ Hồ sơ nhân viên).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="du-lieu">
+  <h2>3. Dữ liệu mẫu đã có trên dev</h2>
+  <h3>3.1. Ba bộ demo</h3>
+  <div class="tw"><table>
+    <tr><th>Bộ</th><th>Luồng duyệt YCTD</th><th>YCTD Dự thảo<br><small>(demo duyệt từng cấp)</small></th><th>YCTD Đang tuyển + ứng viên<br><small>(demo phỏng vấn, Offer)</small></th></tr>
+    <tr><td class="k">1. Trong định biên – nhân viên</td><td>2 cấp</td>
+      <td><b>YCTD-2026-0094</b><br>Chuyên viên HCNS – Phòng HCNS, ngày cần 01/2028</td>
+      <td><b>YCTD-2026-0092</b> (Chuyên viên QA – Phòng Chất lượng)<br>Ứng viên: <code>Nguyễn Tùng Lâm UAT 23/12/2026 - Trong ĐB (nhân viên)</code></td></tr>
+    <tr><td class="k">2. Ngoài định biên</td><td>4 cấp</td>
+      <td><b>YCTD-2026-0096</b><br>Nhân viên Hành chính – Phòng HCNS, ngày cần 30/12/2026</td>
+      <td><b>YCTD-2026-0091</b> (cùng vị trí, số lượng 3)<br>Ứng viên: <code>Nguyễn Tùng Lâm UAT 23/12/2026</code></td></tr>
+    <tr><td class="k">3. Trong định biên – quản lý</td><td>3 cấp</td>
+      <td><b>YCTD-2026-0095</b><br>Trưởng phòng mua hàng dệt may – Phòng Mua hàng Dệt may, ngày cần 01/2028</td>
+      <td><b>YCTD-2026-0093</b> (Trưởng nhóm Trade Marketing)<br>Ứng viên: <code>Nguyễn Tùng Lâm UAT 23/12/2026 - Trong ĐB (quản lý)</code></td></tr>
+  </table></div>
+  <div class="callout info"><b class="t">Vì sao mỗi bộ dùng 2 vị trí khác nhau?</b>
+    Mỗi vị trí ở bộ 1 và bộ 3 chỉ còn 1 chỗ định biên trống. Nếu YCTD Dự thảo và YCTD Đang tuyển dùng chung vị trí, YCTD thứ hai sẽ bị tính ngoài định biên.</div>
+  <p>Các YCTD <b>0091, 0092, 0093</b> đã được duyệt và tiếp nhận sẵn (người phụ trách tuyển dụng: Mitchell Admin). Cả 3 ứng viên đang ở trạng thái <span class="pill">Mới</span>.</p>
+
+  <h3>3.2. Khoảng thu nhập đề xuất (dùng khi demo Offer)</h3>
+  <div class="tw"><table>
+    <tr><th>Bộ</th><th>Khoảng thu nhập của YCTD</th><th>Offer trong khung</th><th>Offer vượt khung</th></tr>
+    <tr><td class="k">1</td><td>8.000.000 – 8.600.000 ₫</td><td>Giữ lương mặc định</td><td>–</td></tr>
+    <tr><td class="k">2</td><td>9.000.000 – 9.700.000 ₫</td><td>–</td><td>Nhập lương &gt; 9.700.000 ₫</td></tr>
+    <tr><td class="k">3</td><td>12.000.000 – 12.900.000 ₫</td><td>–</td><td>Nhập lương &gt; 12.900.000 ₫</td></tr>
+  </table></div>
+
+  <h3>3.3. Hồ sơ ứng viên mẫu để xem cảnh báo trùng</h3>
+  <p>Vào <b>Tuyển dụng › Ứng viên › Hồ sơ ứng viên</b>, tìm “MẪU TRÙNG”.</p>
+  <div class="tw"><table>
+    <tr><th>Hồ sơ mẫu</th><th>Trùng với</th><th>Hệ thống hiện</th></tr>
+    <tr><td class="k">MẪU TRÙNG EMAIL - UAT 23/12/2026</td><td>Email của ứng viên “Nguyễn Tùng Lâm UAT 23/12/2026”</td><td>Đánh dấu “Có thể trùng”</td></tr>
+    <tr><td class="k">MẪU TRÙNG SĐT - UAT 23/12/2026</td><td>SĐT 0900000180 của ứng viên “Nguyễn Tùng Lâm UAT 23/12/2026”</td><td>Đánh dấu “Có thể trùng”</td></tr>
+    <tr><td class="k">MẪU TRÙNG NHÂN VIÊN ĐANG LÀM (CCCD) - UAT 23/12/2026</td><td>Nhân viên K&amp;G mã 05308 (trùng CCCD)</td><td>“Nhân viên K&amp;G: 05308 (trùng CCCD)”</td></tr>
+    <tr><td class="k">MẪU TRÙNG NHÂN VIÊN ĐÃ NGHỈ (SĐT) - UAT 23/12/2026</td><td>Nhân viên cũ Lý Thị Hồng Nhung (trùng SĐT)</td><td>“Nhân viên cũ K&amp;G: Lý Thị Hồng Nhung (trùng SĐT)” và “Có thể trùng”</td></tr>
+  </table></div>
+  <div class="callout warn"><b class="t">Chưa kiểm tra trên giao diện</b>
+    Phần trên là đọc từ dữ liệu. Dải vàng “Có thể trùng với …” và tab “Quá trình làm việc tại K&amp;G” cần xem trực tiếp để xác nhận khớp TD-03.01.03. Hồ sơ trùng email cũng khiến chính ứng viên Nguyễn Tùng Lâm UAT hiện cảnh báo, đó là đúng.</div>
+</section>
+
+<section id="luong">
+  <h2>4. Luồng chuẩn và trạng thái ứng viên</h2>
+  <h4>Trạng thái YCTD</h4>
+  <div class="flow"><span class="n">Dự thảo</span><span class="a">→</span><span class="n">Chờ duyệt</span><span class="a">→</span><span class="n">Đã duyệt</span><span class="a">→</span><span class="n">Đang tuyển</span><span class="a">→</span><span class="n">Hoàn tất</span>
+  <span class="n alt">Bị từ chối</span><span class="n alt">Dừng/Hủy</span></div>
+  <h4>Trạng thái hồ sơ ứng tuyển</h4>
+  <div class="flow">
+    <span class="n">Mới</span><span class="a">→</span><span class="n">Đạt (vòng hồ sơ)</span><span class="a">→</span><span class="n">Chờ phỏng vấn</span><span class="a">→</span><span class="n">Chờ đánh giá</span><span class="a">→</span><span class="n">Đạt phỏng vấn</span><span class="a">→</span><span class="n">Chờ duyệt Offer</span><span class="a">→</span><span class="n">Chờ xác nhận Offer</span><span class="a">→</span><span class="n">Chờ onboard</span><span class="a">→</span><span class="n">Chờ đi làm</span><span class="a">→</span><span class="n">Đã nhận việc</span>
+  </div>
+  <div class="flow">
+    <span class="n alt">Loại/Hủy (khôi phục được)</span><span class="n alt">Không đạt phỏng vấn</span><span class="n alt">Offer bị từ chối</span><span class="n alt">Đàm phán lại</span>
+  </div>
+  <div class="callout info"><b class="t">Ghi chú</b>
+    “Chờ đánh giá” là trạng thái dev ghi nhận khi buổi phỏng vấn đã diễn ra nhưng còn phiếu đánh giá chưa hoàn thành. Trạng thái “Đã nhận việc” chỉ xuất hiện sau bước sinh mã nhân viên, nên không demo.</div>
+</section>
+
+<section id="bo1">
+  <h2>5. Bộ 1: Trong định biên – nhân viên</h2>
+  <div class="card set">
+    <span class="badge-set">BỘ 1</span><b>YCTD 2 cấp · Offer trong khung lương</b>
+    <h3>Phần A. Duyệt YCTD (dùng YCTD-2026-0094)</h3>
+    <ol class="steps">
+      <li>Mở <b>YCTD-2026-0094</b> (Dự thảo). Vào tab <b>Định biên</b>, đọc thông báo đầu tab.
+        <span class="exp">Hiện số liệu định biên tạm tính; Kết quả định biên = Trong định biên.</span></li>
+      <li>Bấm <b>Trình duyệt</b>, xác nhận “Trình duyệt yêu cầu này?”.
+        <span class="exp">Trạng thái = Chờ duyệt; Quy trình phê duyệt = trong định biên – nhân viên; có Lần trình, Người duyệt hiện tại, Thời điểm kiểm tra định biên; tab Lịch sử phê duyệt có 1 dòng.</span></li>
+      <li>Đăng nhập <b>Trưởng bộ phận</b> → mở YCTD → bấm <b>Phê duyệt</b>.
+        <span class="exp">Người duyệt hiện tại chuyển sang HRBP; vẫn Chờ duyệt.</span></li>
+      <li>Đăng nhập <b>HRBP</b> → bấm <b>Phê duyệt</b>.
+        <span class="exp">Trạng thái = Đã duyệt; xuất hiện nút Tiếp nhận và Dừng/Hủy.</span></li>
+    </ol>
+    <div class="callout warn"><b class="t">Đã biết</b> Thời điểm kiểm tra định biên trên dev đang ghi lại ở mỗi bước duyệt, trong khi đặc tả muốn chốt một lần lúc Gửi duyệt (issue RC-120, chờ chị Hân và chị Mai xác nhận).</div>
+
+    <h3>Phần B. Từ ứng viên đến nhận việc (dùng YCTD-2026-0092)</h3>
+    <ol class="steps">
+      <li>Mở YCTD-2026-0092 (Đang tuyển). Xem tab <b>Phân công tuyển dụng</b> và <b>Định biên</b>.
+        <span class="exp">Đã phân công 1/1; số “Đang tuyển” trong báo cáo Sử dụng định biên đã tính từ lúc Gửi duyệt.</span></li>
+      <li>Mở ứng viên <code>Nguyễn Tùng Lâm UAT 23/12/2026 - Trong ĐB (nhân viên)</code>, bấm <b>Đạt sàng lọc CV</b>.
+        <span class="exp">Trạng thái ứng viên = Đạt.</span></li>
+      <li>Bấm <b>Xếp lịch phỏng vấn</b>: chọn hình thức, ngày giờ (hẹn gần giờ demo), thời lượng ngắn, hội đồng đủ vai trò. Lưu, rồi bấm <b>Gửi thông báo</b>.
+        <span class="exp">Mỗi thành viên hội đồng có một phiếu đánh giá; trạng thái ứng viên = Chờ phỏng vấn; nút Gửi thông báo biến mất.</span></li>
+      <li>Từng người phỏng vấn mở phiếu của mình, chấm điểm và bấm hoàn thành phiếu (kết quả Đạt).
+        <span class="exp">Còn phiếu chưa xong thì ứng viên ở Chờ đánh giá.</span></li>
+      <li>Khi đã đến giờ hẹn, bấm <b>Hoàn thành phỏng vấn</b>.
+        <span class="exp">Trạng thái ứng viên = Đạt phỏng vấn. Nút Tạo offer xuất hiện.</span></li>
+      <li>Bấm <b>Tạo offer</b>. Kiểm tra Công ty, Vị trí, Đơn vị, Ngạch, Lương vị trí (P1), kết quả so sánh với khoảng thu nhập. Nhập Ngày bắt đầu làm việc, Thời gian thử việc, Tỷ lệ lương thử việc, Thưởng, Phụ cấp; chọn <b>Mẫu thư mời</b>. Lưu.
+        <span class="exp">Offer có mã tự sinh, Dự thảo; so sánh = Trong dải.</span></li>
+      <li>Bấm <b>Gửi duyệt</b>. Người duyệt cấp <b>Trưởng phòng Tuyển dụng</b> phê duyệt.
+        <span class="exp">Offer Đã duyệt; Trạng thái gửi = Đã gửi; có Ngày gửi và Hạn phản hồi; ứng viên = Chờ xác nhận Offer.</span></li>
+      <li>Bấm <b>Ghi nhận phản hồi ứng viên</b>, chọn <b>Đồng ý</b>, nhập Ngày onboard.
+        <span class="exp">Ứng viên = Chờ onboard.</span></li>
+      <li>Khai <b>Tình trạng đóng BHXH</b> trong hồ sơ ứng viên, rồi bấm <b>Tạo nhân viên</b>.
+        <span class="exp">Nhân viên được tạo, chưa có mã, trạng thái Chờ onboarding; ứng viên = Chờ đi làm; bấm lần hai không tạo thêm. <b>Dừng tại đây</b>, không xác nhận đến làm.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="bo2">
+  <h2>6. Bộ 2: Ngoài định biên</h2>
+  <div class="card set b2">
+    <span class="badge-set">BỘ 2</span><b>YCTD 4 cấp · Offer vượt khung lương</b>
+    <h3>Phần A. Duyệt YCTD (dùng YCTD-2026-0096)</h3>
+    <ol class="steps">
+      <li>Mở <b>YCTD-2026-0096</b> (Dự thảo), vào tab <b>Định biên</b>.
+        <span class="exp">Thông báo ngoài định biên; Kết quả định biên = Ngoài định biên.</span></li>
+      <li>Bấm <b>Trình duyệt</b>, xác nhận.
+        <span class="exp">Chờ duyệt; Quy trình phê duyệt = luồng ngoài định biên (4 cấp).</span></li>
+      <li>Lần lượt các cấp bấm <b>Phê duyệt</b>: <b>Trưởng bộ phận → HRBP → HRD → BOD</b>. Sau mỗi cấp, đọc ô Người duyệt hiện tại.
+        <span class="exp">Người duyệt hiện tại chuyển cấp kế tiếp; sau BOD, Trạng thái = Đã duyệt.</span></li>
+      <li>Mở lại tab Định biên và báo cáo <b>Sử dụng định biên</b> của vị trí.
+        <span class="exp">Số ngoài định biên tăng theo YCTD.</span></li>
+    </ol>
+    <h4>Thử thêm: Từ chối và Rút về dự thảo (TD-02.03.03)</h4>
+    <ul>
+      <li>Ở cấp đang chờ, người duyệt bấm <b>Từ chối</b>: để trống lý do thì không từ chối được; nhập lý do thì YCTD = Bị từ chối. Người tạo sửa số lượng và Trình duyệt lại: Lần trình tăng thêm 1.</li>
+      <li>Ở một YCTD Chờ duyệt khác, người tạo bấm <b>Rút về dự thảo</b>: bắt buộc lý do.</li>
+    </ul>
+
+    <h3>Phần B. Từ ứng viên đến nhận việc (dùng YCTD-2026-0091)</h3>
+    <p>Các bước giống Bộ 1 – Phần B, với ứng viên <code>Nguyễn Tùng Lâm UAT 23/12/2026</code>. Khác biệt duy nhất ở bước Offer:</p>
+    <ol class="steps">
+      <li>Khi <b>Tạo offer</b>, nhập <b>Lương chính thức cao hơn 9.700.000 ₫</b>, chọn Mẫu thư mời, Lưu.
+        <span class="exp">Kết quả so sánh = Vượt dải; Quy trình phê duyệt = Offer vượt dải lương (3 cấp).</span></li>
+      <li>Bấm <b>Gửi duyệt</b>, rồi phê duyệt lần lượt <b>Trưởng phòng Tuyển dụng → HRBP của đơn vị → Giám đốc nhân sự</b>.
+        <span class="exp">Sau cấp 1 và 2: Offer vẫn Chờ duyệt, ứng viên = Chờ duyệt Offer; menu “Offer đang chờ duyệt” hiện Offer. Sau cấp cuối: Offer Đã duyệt, ứng viên = Chờ xác nhận Offer.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="bo3">
+  <h2>7. Bộ 3: Trong định biên – vị trí quản lý</h2>
+  <div class="card set b3">
+    <span class="badge-set">BỘ 3</span><b>YCTD 3 cấp · Offer vượt khung lương</b>
+    <h3>Phần A. Duyệt YCTD (dùng YCTD-2026-0095)</h3>
+    <ol class="steps">
+      <li>Mở <b>YCTD-2026-0095</b> (Dự thảo). Kiểm tra <b>Vị trí quản lý = có</b> và Kết quả định biên = Trong định biên.</li>
+      <li>Bấm <b>Trình duyệt</b>, xác nhận.
+        <span class="exp">Quy trình phê duyệt = trong định biên – quản lý (3 cấp).</span></li>
+      <li>Lần lượt <b>Trưởng bộ phận → HRBP → HRD</b> bấm <b>Phê duyệt</b>.
+        <span class="exp">Sau HRD, Trạng thái = Đã duyệt (không có cấp BOD).</span></li>
+    </ol>
+    <h3>Phần B. Từ ứng viên đến nhận việc (dùng YCTD-2026-0093)</h3>
+    <p>Giống Bộ 1 – Phần B, với ứng viên <code>Nguyễn Tùng Lâm UAT 23/12/2026 - Trong ĐB (quản lý)</code>. Ở bước Offer, nhập lương <b>cao hơn 12.900.000 ₫</b> để đi luồng vượt khung (3 cấp), giống Bộ 2.</p>
+    <div class="callout info"><b class="t">Lưu ý</b> Trên dev, Offer của vị trí quản lý không có luồng riêng: luồng Offer chỉ phụ thuộc khung lương.</div>
+  </div>
+</section>
+
+<section id="offer">
+  <h2>8. Offer: 2 luồng duyệt và các tình huống đi kèm</h2>
+  <div class="grid">
+    <div class="card"><span class="pill ok">Trong khung lương</span>
+      <p>1 cấp: <b>Trưởng phòng Tuyển dụng</b>. Dùng ở Bộ 1.</p></div>
+    <div class="card"><span class="pill warn">Vượt khung lương</span>
+      <p>3 cấp: <b>Trưởng phòng Tuyển dụng → HRBP → HRD</b>. Dùng ở Bộ 2 và Bộ 3.</p></div>
+  </div>
+  <p>Luồng duyệt Offer chia theo khung lương, không chia theo loại YCTD. Vì vậy chỉ có 2 luồng, không có 3 như YCTD.</p>
+  <h3>Tình huống phụ của Offer</h3>
+  <div class="tw"><table>
+    <tr><th>Tình huống</th><th>Cách làm</th><th>Kết quả mong đợi</th><th>TC</th></tr>
+    <tr><td class="k">Từ chối ở bước duyệt</td><td>Người duyệt bấm Từ chối; thử để trống lý do rồi nhập lý do. Người tạo sửa lương, Gửi duyệt lại.</td><td>Trống lý do: không từ chối được. Có lý do: Offer Bị từ chối, ứng viên = Offer bị từ chối. Gửi lại: Vòng phê duyệt tăng.</td><td>TD-05.01.04</td></tr>
+    <tr><td class="k">Ứng viên từ chối</td><td>Offer Chờ xác nhận → Ghi nhận phản hồi → Từ chối; lý do thuộc bước Offer.</td><td>Offer = Ứng viên từ chối; hồ sơ ứng tuyển bị loại.</td><td>TD-05.01.05</td></tr>
+    <tr><td class="k">Đàm phán lại / Hoàn tác</td><td>Ghi nhận Đàm phán lại kèm ghi chú; sửa Offer, Gửi duyệt. Thử Hoàn tác phản hồi.</td><td>Ứng viên = Đàm phán lại, gửi duyệt lại được; Hoàn tác đưa Offer về Chờ xác nhận.</td><td>TD-05.01.05</td></tr>
+    <tr><td class="k">Hủy Offer</td><td>Offer Dự thảo hoặc Chờ xác nhận → Hủy Offer, bắt buộc lý do.</td><td>Offer Đã hủy, hiện Lý do hủy.</td><td>TD-05.01.06</td></tr>
+    <tr><td class="k">Gửi lại email Offer</td><td>Offer Chờ xác nhận → Gửi lại email Offer.</td><td>Số lần gửi thư phải tăng thêm 1. <span class="pill bad">Dev đang lỗi: RC-121</span> và dev chưa có server mail thật.</td><td>TD-05.01.06</td></tr>
+    <tr><td class="k">Ràng buộc khi Gửi duyệt</td><td>Thử Offer cho vị trí chưa có Ngạch, YCTD chưa có khoảng thu nhập, chưa chọn Mẫu thư mời, ngày bắt đầu ở quá khứ, tạo Offer thứ hai cho cùng ứng viên.</td><td>Mỗi trường hợp đều bị chặn kèm thông báo.</td><td>TD-05.01.02</td></tr>
+  </table></div>
+  <div class="callout info"><b class="t">Công thức Offer để đối chiếu</b>
+    Lương thử việc = (P1 + P2) × Tỷ lệ lương thử việc + Phụ cấp, làm tròn lên nghìn. Tổng thu nhập = P1 + P2 + P3 + Phụ cấp. P1 lấy từ Ngạch của chức danh, P2 là thưởng chất lượng, P3 là thưởng KPI.</div>
+</section>
+
+<section id="ngoai-luong">
+  <h2>9. Các trường hợp ngoài luồng chính</h2>
+
+  <details open><summary>9.1. Trùng ứng viên và trùng nhân viên K&amp;G (TD-03.01.03)</summary><div class="in">
+    <ul>
+      <li>Trùng <b>CCCD</b> với hồ sơ đang hoạt động cùng công ty: <b>chặn</b>, không lưu được, thông báo nêu mã hồ sơ đã tồn tại.</li>
+      <li>Hồ sơ cũ đã lưu trữ, hoặc cùng CCCD nhưng khác công ty: không tính trùng, lưu được.</li>
+      <li>Trùng <b>Email hoặc Điện thoại</b>: dải vàng “Có thể trùng với: …”, vẫn lưu được, có bộ lọc <i>Có thể trùng</i>. Chỉ trùng tên: không cảnh báo.</li>
+      <li>Trùng <b>nhân viên K&amp;G</b> theo CCCD hoặc SĐT: dải cảnh báo kèm mã nhân viên; nhân viên đã nghỉ ghi là “nhân viên cũ K&amp;G”; có tab <i>Quá trình làm việc tại K&amp;G</i> và bộ lọc <i>Trùng nhân viên K&amp;G</i>.</li>
+    </ul>
+    <p>Dùng 4 hồ sơ “MẪU TRÙNG” ở mục 3.3 để mở và xem. Trường hợp trùng CCCD bị chặn nên không có hồ sơ mẫu: em tạo hồ sơ mới trùng CCCD của một hồ sơ có sẵn để xem thông báo chặn.</p>
+  </div></details>
+
+  <details><summary>9.2. Hồ sơ ứng viên: nhập liệu, Blacklist, Gộp hồ sơ (TD-03.01.02, 04, 05)</summary><div class="in">
+    <ul>
+      <li><b>Nhập liệu:</b> thiếu Họ tên hoặc Công ty; trống cả Email và Điện thoại; SĐT sai định dạng; CCCD không đủ 12 số; mã số thuế không đủ 10 hoặc 12 số; ngày sinh trong tương lai; chiều cao ngoài 50–250, cân nặng ngoài 20–200; BHXH Đã đóng thiếu hoặc sai số sổ: mỗi trường hợp bị chặn kèm thông báo. <span class="pill warn">Chưa có kết quả chạy</span></li>
+      <li><b>Blacklist:</b> mở hồ sơ bất kỳ → Đưa vào blacklist (bắt buộc lý do) → xem Lý do, Ngày, Người đưa vào → bộ lọc <i>Trong blacklist</i> → Gỡ blacklist.</li>
+      <li><b>Gộp hồ sơ:</b> hai hồ sơ cùng email → Gộp hồ sơ; hệ thống chặn gộp sai.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>9.3. Ứng viên và phỏng vấn (TD-03.02.03, TD-04.01.02, TD-04.01.03)</summary><div class="in">
+    <ul>
+      <li><b>Loại/Hủy hồ sơ rồi Khôi phục:</b> chọn lý do từ chối; sau đó bấm <b>Khôi phục</b> đưa hồ sơ về Mới. Giữ nút này vì có thể bấm nhầm.</li>
+      <li><b>Trùng lịch:</b> xếp hai lịch chồng giờ cho cùng người trong hội đồng → hiện cảnh báo trùng lịch.</li>
+      <li><b>Ứng viên không đến:</b> ghi nhận trạng thái Không đến.</li>
+      <li><b>Dời lịch, Hủy lịch:</b> Dời lịch rồi Gửi thông báo cập nhật; Hủy lịch bắt buộc lý do, hệ thống gửi email hủy.</li>
+      <li><b>Ứng viên không có email:</b> không gửi được thông báo; nhật ký ghi “Không gửi được: ứng viên chưa có email” và nhắc gọi điện cho ứng viên.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>9.4. Yêu cầu tuyển dụng: phân công, dừng, hủy (TD-02.04.02, TD-02.04.03)</summary><div class="in">
+    <ul>
+      <li>YCTD Đã duyệt chưa có dòng phân công: không Tiếp nhận được.</li>
+      <li>Tab Phân công tuyển dụng: chọn trùng một người, số lượng bằng 0, để trống người phụ trách, hoặc tổng vượt số lượng YCTD: đều không lưu được.</li>
+      <li>YCTD Dự thảo hoặc Dừng/Hủy: tab Phân công chỉ đọc.</li>
+      <li><b>Dừng/Hủy</b> YCTD đang tuyển: bắt buộc lý do; số liệu định biên được trả lại trong báo cáo Sử dụng định biên.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>9.5. Nhận việc (TD-05.02.01, TD-05.02.02)</summary><div class="in">
+    <ul>
+      <li>Hồ sơ Chờ onboard chưa khai BHXH: bấm Tạo nhân viên bị chặn, thông báo có liên kết mở hồ sơ ứng viên.</li>
+      <li><b>Đổi ngày bắt đầu:</b> bắt buộc Ngày mới và Lý do; ngày mới trùng ngày hiện tại bị chặn; ghi một dòng Lịch sử ngày đi làm.</li>
+      <li><b>Hủy nhận việc:</b> chọn lý do thuộc bước Onboard; hồ sơ ứng tuyển bị loại, số Đã nhận Offer của YCTD giảm.</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="luu-y">
+  <h2>10. Điểm lệch giữa TC và dev, và các issue đã log</h2>
+  <div class="callout bad"><b class="t">Nên biết trước để không bị bất ngờ khi khách hỏi</b></div>
+  <div class="tw"><table>
+    <tr><th>Nội dung</th><th>Test case ghi</th><th>Dev đang làm</th><th>Trạng thái</th></tr>
+    <tr><td class="k">Nút Hoàn thành phỏng vấn</td><td>Hẹn 9h thì từ 9h bấm được, 8h59 chưa được</td><td>Phải gửi thông báo trước và phải chờ giờ bắt đầu cộng thời lượng</td><td><span class="pill bad">RC-122</span> CR Khẩn cấp, chưa sửa</td></tr>
+    <tr><td class="k">Chốt số liệu định biên</td><td>Chốt một lần lúc Gửi duyệt</td><td>Ghi lại ở mỗi bước duyệt</td><td><span class="pill warn">RC-120</span> chờ chị Hân, chị Mai</td></tr>
+    <tr><td class="k">Gửi lại email Offer</td><td>Số lần gửi thư tăng thêm 1</td><td>Không tăng</td><td><span class="pill bad">RC-121</span> Bug, Thấp; dev chưa có mail server nên cần kiểm tra lại sau</td></tr>
+    <tr><td class="k">Hội đồng phỏng vấn mặc định</td><td>Chủ tịch = Quản lý trực tiếp, Thành viên HRBP, Thư ký</td><td>Chủ tịch BOD và Thư ký</td><td><span class="pill warn">Chưa log issue</span></td></tr>
+    <tr><td class="k">Ngày bắt đầu mặc định của Offer</td><td>Bằng Ngày cần của YCTD</td><td>Ngày hiện tại cộng 7 ngày</td><td><span class="pill warn">Chưa log issue</span></td></tr>
+    <tr><td class="k">Kế hoạch định biên 2026</td><td>Có kế hoạch được duyệt</td><td>Dev chỉ có kế hoạch từ 01/2028</td><td><span class="pill warn">Cần nạp trước UAT thật</span></td></tr>
+  </table></div>
+
+  <h3>Những việc không làm trên dev</h3>
+  <ul>
+    <li>Không bấm “xác nhận đến làm”: tiêu mã nhân viên thật, thuộc phạm vi chị Mai.</li>
+    <li>Không hoàn thành phiếu đánh giá hoặc duyệt thay người khác ngoài tài khoản đang được dùng cho buổi demo.</li>
+    <li>Không xoá dữ liệu cấu hình đang dùng (tiêu chí, mẫu phỏng vấn).</li>
+  </ul>
+
+  <h3>Kết quả chạy thử TC đến thời điểm này</h3>
+  <div class="grid">
+    <div class="card"><span class="pill ok">Pass</span><p><b>33 / 45</b> TC. Lưu ý: “Pass” là logic phía server đã kiểm tra bằng API; giao diện, tài khoản người duyệt thật, nội dung email chưa kiểm tra.</p></div>
+    <div class="card"><span class="pill bad">Fail</span><p><b>2 TC</b>: TD-02.03.01 (RC-120), TD-05.01.06 (RC-121).</p></div>
+    <div class="card"><span class="pill warn">Blocked</span><p><b>4 TC</b>: TD-01.01.02, TD-01.02.01 (chờ K&amp;G gửi lại form phỏng vấn trước 25/12), TD-05.03.03, TD-05.03.06.</p></div>
+    <div class="card"><span class="pill">Chưa có kết quả</span><p><b>6 TC</b> cần chạy trên giao diện: TD-02.01.01, 02.01.02, 03.01.02, 03.02.01, 05.02.03, 05.03.01.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">VDX × K&amp;G · Hướng dẫn demo UAT Tuyển dụng · Dữ liệu trên dev-kg.vdx.vn là dữ liệu thử, không dùng cho vận hành.</div>
+</footer>
+</body>
+</html>

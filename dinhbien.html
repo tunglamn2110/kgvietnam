@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn demo UAT Định biên K&amp;G</title>
+<style>
+:root{
+  --kg:#0a4da2; --kg-dark:#06336d; --kg-mid:#1a6fd1; --kg-soft:#e8f0fb; --kg-line:#cfdcf0;
+  --bg:#f4f7fc; --card:#ffffff; --ink:#14213d; --muted:#5b6b85;
+  --ok:#0f8a4f; --ok-bg:#e6f6ee; --warn:#b26a00; --warn-bg:#fff4dc; --bad:#c0392b; --bad-bg:#fdeceb;
+  --code:#eef3fb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,var(--kg-dark),var(--kg) 55%,var(--kg-mid));color:#fff;padding:44px 0 36px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 12px;border-radius:99px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{margin:14px 0 6px;font-size:32px;line-height:1.2}
+.hero p{margin:0;opacity:.9;max-width:720px}
+.hero .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.12);border-radius:8px;padding:5px 12px;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--kg-line);box-shadow:0 2px 8px rgba(10,77,162,.06)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px}
+nav.toc a{white-space:nowrap;color:var(--kg);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px}
+nav.toc a:hover{background:var(--kg-soft)}
+section{margin:34px 0}
+h2{font-size:23px;color:var(--kg-dark);margin:0 0 14px;padding-left:14px;border-left:5px solid var(--kg)}
+h3{font-size:17px;color:var(--kg);margin:22px 0 8px}
+h4{font-size:15px;margin:16px 0 6px;color:var(--kg-dark)}
+.card{background:var(--card);border:1px solid var(--kg-line);border-radius:14px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 3px rgba(10,77,162,.05)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--kg-soft);color:var(--kg)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)}
+.callout{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid}
+.callout.info{background:var(--kg-soft);border-color:var(--kg-line)}
+.callout.warn{background:var(--warn-bg);border-color:#f0d9a6}
+.callout.bad{background:var(--bad-bg);border-color:#f3c4c0}
+.callout.ok{background:var(--ok-bg);border-color:#bfe5d0}
+.callout b.t{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.tw{overflow-x:auto;border:1px solid var(--kg-line);border-radius:12px;margin:12px 0}
+th{background:var(--kg);color:#fff;text-align:left;padding:10px 12px;font-weight:600;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--kg-line);vertical-align:top}
+tr:nth-child(even) td{background:#f8fbff}
+td.k{font-weight:700;color:var(--kg-dark);white-space:nowrap}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:13px}
+ol.steps{counter-reset:s;list-style:none;margin:10px 0;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:#fff;border:1px solid var(--kg-line);border-radius:12px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--kg);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps .exp{display:block;margin-top:5px;font-size:13.5px;color:var(--ok);background:var(--ok-bg);border-radius:8px;padding:4px 10px}
+ol.steps .exp::before{content:"Kết quả mong đợi: ";font-weight:700}
+ul{padding-left:20px;margin:8px 0} li{margin:3px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.flow .n{background:#fff;border:1.5px solid var(--kg);color:var(--kg-dark);border-radius:10px;padding:6px 11px;font-size:13px;font-weight:600}
+.flow .n.alt{border-style:dashed;border-color:#8aa0c4;color:var(--muted);font-weight:500}
+.flow .a{color:var(--kg-mid);font-weight:700}
+.set{border-left:6px solid var(--kg);}
+.set.b2{border-left-color:#c27a00}.set.b3{border-left-color:#7a3fc4}
+.badge-set{display:inline-block;color:#fff;background:var(--kg);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:8px}
+.b2 .badge-set{background:#c27a00}.b3 .badge-set{background:#7a3fc4}
+details{background:#fff;border:1px solid var(--kg-line);border-radius:12px;margin:10px 0;padding:0}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--kg-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--kg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.in{padding:2px 16px 14px}
+.chk{list-style:none;padding:0}
+.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--kg-line)}
+.chk li::before{content:"";position:absolute;left:4px;top:9px;width:16px;height:16px;border:2px solid var(--kg);border-radius:4px}
+footer{margin:40px 0 30px;color:var(--muted);font-size:13px;text-align:center}
+@media print{nav.toc{display:none}.hero{background:#0a4da2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}details{break-inside:avoid}details>.in{display:block}}
+@media(max-width:600px){.hero h1{font-size:25px}}
+.tcb{border:1px solid var(--kg-line);border-radius:14px;background:#fff;margin:14px 0;overflow:hidden}
+.tcb .hd{background:var(--kg-soft);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tcb .hd b{color:var(--kg-dark)}
+.tcb .bd{padding:6px 18px 14px}
+.tcb .lb{font-size:12px;font-weight:700;color:var(--kg);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+.tcb .dt{background:var(--warn-bg);border-radius:8px;padding:6px 10px;font-size:13.5px}
+.tcb ul.e{margin:0;padding-left:18px;color:#0b5d36}
+.tcb ol.s{margin:0;padding-left:20px}
+</style>
+</head><body>
+<header class="hero"><div class="wrap"><span class="tag">VDX × K&amp;G · Odoo 19 · Phân hệ Định biên</span>
+<h1>Hướng dẫn demo UAT Định biên</h1>
+<p>Bám đúng bộ test case Định biên v1.0 (30 TC). Mỗi TC có sẵn: data dùng trên dev, các bước, kết quả mong đợi.</p>
+<div class="meta"><span>Môi trường: <b>dev-kg.vdx.vn</b></span><span>Ngày chuẩn bị: <b>23/12/2026</b></span><span>Người chuẩn bị: BA Lâm</span></div></div></header>
+<nav class="toc"><div class="wrap"><a href="#tq">Tổng quan</a><a href="#dl">Dữ liệu mẫu</a><a href="#g1">1. Danh mục cấu hình</a><a href="#g2">2. Kế hoạch</a><a href="#g3">3. Phiếu điều chỉnh</a><a href="#g4">4. Hoàn tác</a><a href="#g5">5. Báo cáo</a><a href="#ls">Lưu ý</a></div></nav>
+<main class="wrap">
+<section id="tq"><h2>Tổng quan</h2><div class="card">
+<p>Menu chính: <b>Quản lý tổ chức › Định biên</b> (Kế hoạch định biên, Sử dụng định biên, Tổng hợp theo đơn vị), <b>Báo cáo</b> (Định biên bình quân năm, Định biên so với thực tế), <b>Cấu hình › Định biên</b> (Lý do điều chỉnh) và <b>Cài đặt › Cấu hình phê duyệt</b>.</p>
+<div class="tw"><table><tr><th>Nhóm</th><th>Số TC</th><th>Mã TC</th></tr>
+<tr><td class="k">DB-01 Danh mục cấu hình</td><td>6</td><td>DB-01.01.01 đến DB-01.03.02</td></tr>
+<tr><td class="k">DB-02 Kế hoạch định biên</td><td>9</td><td>DB-02.01.01 đến DB-02.01.09</td></tr>
+<tr><td class="k">DB-03 Phiếu điều chỉnh</td><td>7</td><td>DB-03.01.01 đến DB-03.01.07</td></tr>
+<tr><td class="k">DB-04 Phiếu hoàn tác</td><td>3</td><td>DB-04.01.01 đến DB-04.01.03</td></tr>
+<tr><td class="k">DB-05 Báo cáo định biên</td><td>5</td><td>DB-05.01.01 đến DB-05.01.05</td></tr></table></div>
+<p>Đủ cả 30 TC bên dưới, theo đúng thứ tự file test case. Các TC có thứ tự phụ thuộc (ví dụ DB-03 cần kế hoạch đã duyệt ở DB-02.01.05) nên chạy theo thứ tự.</p></div></section>
+<section id="dl"><h2>Dữ liệu mẫu đã có trên dev</h2>
+<div class="tw"><table><tr><th>Kế hoạch</th><th>Trạng thái</th><th>Người lập</th><th>Dùng cho TC</th></tr>
+<tr><td class="k">DB-1-2026</td><td><span class="pill ok">Đã duyệt, đang hiệu lực</span></td><td>Lâm</td><td>DB-02.01.02 (TH2), 02.01.07 (bước 3), 02.01.08, 02.01.09, toàn bộ DB-03, 04, 05</td></tr>
+<tr><td class="k">DB-1-2027</td><td><span class="pill">Dự thảo</span></td><td>HRBP</td><td>DB-02.01.02 (TH3), DB-02.01.03</td></tr>
+<tr><td class="k">DB-1-2030-02</td><td><span class="pill">Dự thảo, Level ≤ 4</span></td><td>HRBP</td><td>DB-02.01.04, 02.01.05 TH1</td></tr>
+<tr><td class="k">DB-1-2031-03</td><td><span class="pill">Dự thảo, có Level 6</span></td><td>HRBP</td><td>DB-02.01.04, 02.01.05 TH2</td></tr>
+<tr><td class="k">DB-1-2036-02</td><td><span class="pill">Dự thảo, chưa có số liệu</span></td><td>HRBP</td><td>DB-02.01.04 bước 1 (không cho gửi duyệt)</td></tr>
+<tr><td class="k">DB-1-2037</td><td><span class="pill">Dự thảo, Level ≤ 4</span></td><td>HRBP</td><td>DB-02.01.06 (từ chối, gửi lại)</td></tr>
+<tr><td class="k">DB-1-2038</td><td><span class="pill">Dự thảo</span></td><td>HRBP</td><td>DB-02.01.07 bước 1 (hủy)</td></tr>
+<tr><td class="k">DB-1-2039</td><td><span class="pill">Dự thảo</span></td><td>HRBP</td><td>DB-02.01.08 (xóa)</td></tr>
+<tr><td class="k">DB-1-2063</td><td><span class="pill warn">Đã duyệt, chưa hiệu lực</span></td><td>–</td><td>DB-02.01.07 bước 2 (hủy kế hoạch đã duyệt chưa hiệu lực); dữ liệu cũ của lần test trước</td></tr></table></div>
+<h3>Số liệu 6 vị trí trong DB-1-2026 và DB-1-2027</h3>
+<div class="tw"><table><tr><th>Vị trí</th><th>Level</th><th>2026</th><th>2027</th></tr>
+<tr><td class="k">Chuyên viên QA – Phòng Chất lượng</td><td>L2</td><td>2</td><td>1 từ T1, 3 từ T7</td></tr>
+<tr><td class="k">Chuyên viên HCNS – Phòng HCNS</td><td>L2</td><td>1</td><td>2</td></tr>
+<tr><td class="k">Trưởng nhóm Trade Marketing</td><td>L3</td><td>1</td><td>1</td></tr>
+<tr><td class="k">Trưởng phòng mua hàng dệt may</td><td>L4</td><td>1</td><td>1</td></tr>
+<tr><td class="k">Trưởng phòng thương mại – Kênh MT Miền Nam</td><td>L4</td><td>1</td><td>2</td></tr>
+<tr><td class="k">Phó tổng giám đốc – Ban Giám đốc</td><td>L6</td><td>1</td><td>1</td></tr></table></div>
+<div class="callout warn"><b class="t">Cần biết trước</b><ul>
+<li>Người lập của các kế hoạch Dự thảo là nhân viên HRBP, theo điều kiện TC (HRBP lập, gửi duyệt thì chuyển đến HRD). Kế hoạch <b>DB-1-2026</b> do Lâm lập và đã duyệt bằng người duyệt tạm.</li>
+<li>DB-02.01.09 cần kế hoạch năm sau <b>chưa tồn tại</b>. Hiện <b>DB-1-2027</b> đang chiếm chỗ nên phải hủy nó trước. Cách làm gọn: chạy DB-02.01.03 trên DB-1-2027 xong, hủy nó (nhập lý do), rồi Kế thừa từ DB-1-2026.</li>
+<li>DB-02.01.01 tạo kế hoạch mới ở năm chưa có kế hoạch (ví dụ 2040).</li>
+<li>Không hủy, sửa <b>DB-1-2028</b>, <b>DB-1-2034</b> và <b>DB-1-2065</b>: là data của bộ demo Tuyển dụng và các lần test trước.</li>
+<li>Phiếu điều chỉnh và phiếu hoàn tác chưa tạo sẵn: là phần cần thao tác trong DB-03 và DB-04.</li></ul></div>
+<div class="callout info"><b class="t">Tài khoản cần đăng nhập</b>HRBP (<code>hrbp</code>), HRD (Nguyễn Thu Hà hoặc Mitchell Admin), BOD (Nguyễn Tùng Lâm hoặc Mitchell Admin). Anh không nhập mật khẩu được nên em tự đăng nhập.</div>
+</section>
+<section id="g1"><h2>1. Danh mục cấu hình</h2><div class="tcb"><div class="hd"><b>DB-01.01.01</b><span class="pill ">Luồng chính</span><span>Tạo mới và cập nhật Lý do điều chỉnh.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Không cần data. Tạo lý do mới (mã dạng ZZ-UAT-…).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Quản lý tổ chức → Cấu hình → Định biên → Lý do điều chỉnh.</li><li>Nhấn Mới, nhập Mã, Tên, chọn Chiều điều chỉnh và lưu. Tạo các lý do cho chiều Tăng, Giảm và Cả hai.</li><li>Mở một lý do vừa tạo, sửa Tên và lưu.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Tạo và cập nhật thành công; Mã, Tên, Chiều điều chỉnh hiển thị đúng.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-01.01.02</b><span class="pill bad">Ngoại lệ</span><span>Kiểm tra nhập liệu Lý do điều chỉnh.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Dùng lý do vừa tạo ở DB-01.01.01.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở màn hình tạo Lý do điều chỉnh.</li><li>Lần lượt để trống Mã, Tên, Chiều điều chỉnh hoặc nhập Mã đã tồn tại; nhấn Lưu sau mỗi trường hợp. Các thông tin còn lại nhập hợp lệ.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Không cho phép lưu khi thiếu thông tin bắt buộc hoặc trùng Mã.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-01.02.01</b><span class="pill ">Luồng chính</span><span>Thiết lập các cấp phê duyệt định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Các cấp HRBP, HRD, BOD đã có sẵn trên dev (tài khoản HRBP, Nguyễn Thu Hà/Mitchell Admin, Nguyễn Tùng Lâm/Mitchell Admin).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Cài đặt → Cấu hình phê duyệt → Các cấp phê duyệt.</li><li>Tạo hoặc cập nhật các cấp HRBP, HRD và BOD.</li><li>Tại tab Chi tiết, chọn Người dùng cố định và Người phê duyệt tương ứng.</li><li>Nhập Số lượt phê duyệt bắt buộc, Số lượt từ chối bắt buộc và nhấn Lưu.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Lưu thành công các cấp phê duyệt.</li><li>Người phê duyệt và số lượt phê duyệt, từ chối hiển thị đúng theo thiết lập.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-01.02.02</b><span class="pill bad">Ngoại lệ</span><span>Kiểm tra nhập liệu Cấp phê duyệt.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Mở form tạo mới.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở màn hình tạo cấp phê duyệt.</li><li>Để trống Tên cấp phê duyệt và nhấn Lưu.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Không cho phép lưu khi chưa nhập Tên cấp phê duyệt.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-01.03.01</b><span class="pill ">Luồng chính</span><span>Thiết lập phê duyệt Kế hoạch định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Dev đã có sẵn mẫu: “Kế hoạch định biên – Level ≤ 4” (HRBP → HRD) và “Kế hoạch định biên – Level ≥ 5” (HRBP → HRD → BOD). Chỉ cần mở ra đối chiếu, không tạo trùng.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Cài đặt → Cấu hình phê duyệt → Cấu hình phê duyệt.</li><li>Nhấn Mới, nhập Tên, chọn Mẫu Kế hoạch định biên và thiết lập Người khởi tạo.</li><li>Tại tab Các cấp phê duyệt, thiết lập các luồng theo Level cao nhất trong kế hoạch:</li><li>TH1: Level ≤ 4: HRBP → HRD.</li><li>TH2: Level ≥ 5: HRBP → HRD → BOD.</li><li>Tích Hoạt động và nhấn Lưu.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Lưu thành công cấu hình phê duyệt.</li><li>Hai luồng có đúng điều kiện Level và thứ tự cấp phê duyệt.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-01.03.02</b><span class="pill ">Luồng chính</span><span>Thiết lập phê duyệt Phiếu điều chỉnh.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Dev đã có sẵn mẫu: “Phiếu điều chỉnh định biên – Level ≤ 4” và “– Level ≥ 5”. Mở ra đối chiếu, không tạo trùng.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Cài đặt → Cấu hình phê duyệt → Cấu hình phê duyệt.</li><li>Nhấn Mới, nhập Tên, chọn Mẫu Phiếu điều chỉnh định biên và thiết lập Người khởi tạo.</li><li>Tại tab Các cấp phê duyệt, thiết lập các luồng theo Level cao nhất trong phiếu:</li><li>TH1: Level ≤ 4: HRBP → HRD.</li><li>TH2: Level ≥ 5: HRBP → HRD → BOD.</li><li>Tích Hoạt động và nhấn Lưu.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Lưu thành công cấu hình phê duyệt.</li><li>Hai luồng có đúng điều kiện Level và thứ tự cấp phê duyệt.</li><li>===== IV. Kế hoạch định biên</li></ul></div></div></section>
+<section id="g2"><h2>2. Kế hoạch định biên</h2><div class="tcb"><div class="hd"><b>DB-02.01.01</b><span class="pill ">Luồng chính</span><span>Tạo mới Kế hoạch định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Dùng năm chưa có kế hoạch, ví dụ <b>2040</b>, công ty K&amp;G Corp, người lập là nhân viên HRBP. Vị trí gợi ý: Chuyên viên QA, Chuyên viên HCNS.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Quản lý tổ chức → Định biên → Kế hoạch định biên.</li><li>Nhấn Mới, chọn Công ty, Năm và Người lập; nhấn Lưu.</li><li>Tại tab Chi tiết định biên, nhấn Thêm một dòng. Chọn Đơn vị cần lập định biên. chọn Vị trí thuộc Đơn vị đó.</li><li>Nhập định biên tại Tháng 1, kiểm tra các tháng tiếp theo và nhấn Lưu.</li><li>Thêm dòng Vị trí khác, bỏ trống các tháng đầu năm, nhập định biên tại một tháng giữa năm và nhấn Lưu.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Kế hoạch được tạo ở trạng thái Dự thảo; Mã, Tên và thời gian hiệu lực được tạo tự động.</li><li>Chỉ chọn được Đơn vị thuộc Công ty của kế hoạch và Vị trí đang hoạt động thuộc Đơn vị đó. Level tự hiển thị theo Vị trí và không cho sửa; thông tin cơ cấu của Đơn vị tự hiển thị.</li><li>Vị trí hiển thị theo dạng [Mã vị trí] Tên vị trí.</li><li>Nếu chưa có kế hoạch năm trước đã duyệt, số định biên mặc định để trống.</li><li>Nhập Tháng 1 thì các tháng sau tự điền cùng số đến Tháng 12; lưu thành công.</li><li>Nhập từ tháng giữa năm: các tháng trước đó vẫn để trống, từ tháng đó đến Tháng 12 tự điền cùng số.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.02</b><span class="pill bad">Ngoại lệ</span><span>Kiểm tra nhập liệu Kế hoạch định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">TH2: chọn K&amp;G Corp + năm <b>2026</b> (đã có <b>DB-1-2026</b>). TH3: thử trên kế hoạch 2027 (Dự thảo).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở màn hình tạo kế hoạch, lần lượt kiểm tra các trường hợp dưới đây; nhấn Lưu sau mỗi trường hợp.</li><li>TH1: Để trống lần lượt Công ty, Năm</li><li>TH2: Chọn Công ty và Năm đã có kế hoạch chưa hủy.</li><li>TH3: Trên kế hoạch Dự thảo, thêm trùng Vị trí hoặc nhập định biên âm.</li><li>Hủy các thay đổi không hợp lệ sau mỗi trường hợp.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>TH1: Không cho phép lưu khi thiếu thông tin bắt buộc.</li><li>TH2: Không cho phép tạo kế hoạch trùng Công ty và Năm.</li><li>TH3: Không cho phép lưu vị trí trùng hoặc định biên âm.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.03</b><span class="pill ">Luồng chính</span><span>Cập nhật định biên và xem Tổng hợp theo đơn vị.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt"><b>DB-1-2027</b> (Dự thảo): Chuyên viên QA đã có T1 = 1 và T7 = 3 (nhập tay) để thử tự điền; Chuyên viên HCNS T1 = 2.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở kế hoạch Dự thảo, sửa định biên tại một tháng giữa năm khi các tháng sau đang tự điền; sau đó sửa Tháng 1.</li><li>Trên dòng khác, nhập tay số tại một tháng giữa năm, rồi sửa một tháng đứng trước tháng đó.</li><li>Xóa số định biên tại một tháng và nhập 0 tại một tháng khác.</li><li>Nhấn Lưu, mở lại và kiểm tra Bình quân, Tổng cộng tại Chi tiết định biên và tab Tổng hợp theo đơn vị.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Sửa một tháng thì các tháng sau tự đổi theo cùng số, dừng trước tháng đã được nhập tay.</li><li>Tháng đã nhập tay giữ nguyên số, các tháng sau nó giữ theo số đó.</li><li>Xóa số tại một tháng chỉ làm tháng đó trống; các tháng sau không bị xóa và không đổi.</li><li>Nhập 0 tại một tháng thì các tháng sau tự điền 0 (dừng trước tháng đã nhập tay); tháng để trống vẫn trống, tháng nhập 0 vẫn bằng 0.</li><li>Bình quân = Tổng định biên các tháng có dữ liệu / Số tháng có dữ liệu (tính cả tháng bằng 0). Cả năm trống thì Bình quân để trống.</li><li>Tổng hợp theo đơn vị khớp Chi tiết định biên; tháng không có dữ liệu ở mọi dòng thì tổng để trống.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.04</b><span class="pill ">Luồng chính</span><span>Gửi duyệt Kế hoạch định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">3 kế hoạch Dự thảo do HRBP lập: <b>DB-1-2030-02</b> (chỉ Level ≤ 4), <b>DB-1-2031-03</b> (có Phó tổng giám đốc L6), <b>DB-1-2036-02</b> (chưa có số liệu).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở kế hoạch chưa có số định biên, nhấn Gửi duyệt.</li><li>Mở lần lượt hai kế hoạch có số liệu hợp lệ, nhấn Gửi duyệt.</li><li>Kiểm tra Trạng thái và Người duyệt hiện tại.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Kế hoạch chưa có số định biên được lưu Dự thảo nhưng không cho gửi duyệt.</li><li>Kế hoạch có số liệu (kể cả 0) chuyển Chờ duyệt và được chuyển đến HRD.</li><li>Ghi nhận lịch sử gửi duyệt; không cho sửa trực tiếp số định biên.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.05</b><span class="pill ">Luồng chính</span><span>Phê duyệt Kế hoạch định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">TH1: <b>DB-1-2030-02</b> (Level ≤ 4). TH2: <b>DB-1-2031-03</b> (có L6). Hai kế hoạch phải ở trạng thái Chờ duyệt sau DB-02.01.04. Tài khoản duyệt: HRBP, HRD, BOD.</div>
+<div class="lb">Các bước</div><ol class="s"><li>TH1: Mở kế hoạch có Level cao nhất ≤ 4, HRBP -&gt; HRD nhấn Phê duyệt.</li><li>TH2: Mở kế hoạch có cả vị trí Level ≤ 4 và Level ≥ 5, lần lượt HRBP, HRD và BOD nhấn Phê duyệt.</li><li>Kiểm tra Trạng thái, Người duyệt tiếp theo và Ngày duyệt.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>TH1: Kế hoạch chuyển Đã duyệt sau khi HRD duyệt.</li><li>TH2: Sau HRD, kế hoạch chuyển Đang duyệt và đến BOD; sau BOD, chuyển Đã duyệt.</li><li>Luồng duyệt được xác định theo Level cao nhất trong kế hoạch.</li><li>Ghi nhận Ngày duyệt và lịch sử phê duyệt. Kế hoạch đã duyệt được khóa số liệu.</li><li>Kế hoạch năm hiện tại ở tình trạng Đang hiệu lực; muốn thay đổi số liệu phải lập Phiếu điều chỉnh.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.06</b><span class="pill warn">Luồng thay thế</span><span>Từ chối và gửi duyệt lại Kế hoạch định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt"><b>DB-1-2037</b> (Dự thảo, Level ≤ 4): Gửi duyệt rồi để HRD từ chối.</div>
+<div class="lb">Các bước</div><ol class="s"><li>HRD mở kế hoạch, nhấn Từ chối; thử xác nhận khi chưa nhập lý do.</li><li>Nhập Lý do từ chối và xác nhận.</li><li>Người lập mở kế hoạch, sửa định biên và nhấn Gửi duyệt lại.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Không cho từ chối khi thiếu lý do.</li><li>Kế hoạch chuyển Bị từ chối, hiển thị lý do; cho phép sửa và gửi duyệt lại.</li><li>Chuyển Chờ duyệt, giữ lịch sử các lần duyệt.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.07</b><span class="pill warn">Luồng thay thế</span><span>Hủy Kế hoạch định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Bước 1: <b>DB-1-2038</b> (Dự thảo) hoặc kế hoạch Bị từ chối. Bước 2: <b>DB-1-2063</b> (Đã duyệt, chưa hiệu lực, dữ liệu cũ của lần test trước). Bước 3: <b>DB-1-2026</b> (Đang hiệu lực, không được có nút Hủy). Không hủy <b>DB-1-2028</b> (data bộ Tuyển dụng).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở kế hoạch Dự thảo hoặc Bị từ chối, nhấn Hủy kế hoạch; thử xác nhận khi chưa nhập lý do, sau đó nhập Lý do hủy và xác nhận.</li><li>Mở kế hoạch Đã duyệt nhưng chưa hiệu lực, nhấn Hủy kế hoạch, nhập Lý do hủy và xác nhận.</li><li>Mở kế hoạch Đang hiệu lực, kiểm tra nút Hủy kế hoạch.</li><li>Tạo lại kế hoạch cùng Công ty và Năm của kế hoạch vừa hủy.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Không cho hủy khi chưa nhập Lý do hủy.</li><li>Kế hoạch Dự thảo, Bị từ chối và Đã duyệt chưa hiệu lực chuyển Đã hủy sau khi xác nhận.</li><li>Kế hoạch Đang hiệu lực không có nút Hủy kế hoạch.</li><li>Sau khi hủy, tạo lại được kế hoạch cùng Công ty và Năm; Mã kế hoạch mới có hậu tố phân biệt.</li><li>Cần đối chiếu khi chạy: điều kiện chặn hủy kế hoạch Đã duyệt khi còn Phiếu điều chỉnh chưa hủy hoặc Yêu cầu tuyển dụng cần người trong năm đó.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.08</b><span class="pill warn">Luồng thay thế</span><span>Xóa Kế hoạch định biên Dự thảo.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt"><b>DB-1-2039</b> (Dự thảo, chưa gửi duyệt) để xóa; <b>DB-1-2026</b> (Đã duyệt) để kiểm tra không xóa được.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở kế hoạch Dự thảo riêng, chọn Thao tác → Xóa và xác nhận.</li><li>Kiểm tra khả năng xóa trên kế hoạch đã duyệt.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Kế hoạch Dự thảo chưa từng gửi duyệt được xóa khỏi danh sách.</li><li>Không cho xóa kế hoạch đã duyệt.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-02.01.09</b><span class="pill ">Luồng chính</span><span>Kế thừa Kế hoạch định biên sang kỳ sau.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt"><b>DB-1-2026</b> (Đang hiệu lực). Năm 2027 đang có kế hoạch Dự thảo <b>DB-1-2027</b> nên kế thừa sẽ không tạo mới. Hủy DB-1-2027 trước (nhập lý do), rồi mới Kế thừa.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở kế hoạch đang hiệu lực, nhấn Kế thừa sang kỳ sau.</li><li>Mở kế hoạch năm mới, đối chiếu các dòng và số định biên với Tháng 12 của kế hoạch gốc.</li><li>Quay lại kế hoạch gốc và thực hiện kế thừa lần nữa.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Tạo kế hoạch năm tiếp theo của cùng Công ty, trạng thái Dự thảo.</li><li>Kế thừa toàn bộ dòng định biên từ kế hoạch gốc, giữ nguyên Đơn vị và Vị trí trên từng dòng.</li><li>Số định biên Tháng 12 của kế hoạch gốc được điền cho cả 12 tháng năm mới; giá trị 0 giữ nguyên 0, giá trị trống giữ nguyên trống.</li><li>Không sao chép lịch sử phê duyệt và các Phiếu điều chỉnh của kế hoạch cũ.</li><li>Không tạo trùng kế hoạch năm tiếp theo; nếu đã tồn tại thì mở kế hoạch hiện có. Kế hoạch gốc không thay đổi.</li><li>===== V. Phiếu điều chỉnh</li></ul></div></div></section>
+<section id="g3"><h2>3. Phiếu điều chỉnh</h2><div class="tcb"><div class="hd"><b>DB-03.01.01</b><span class="pill ">Luồng chính</span><span>Tạo Phiếu điều chỉnh tăng, giảm và kiểm tra Level cao nhất của phiếu.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Kế hoạch <b>DB-1-2026</b>. TH1: Chuyên viên HCNS hoặc Chuyên viên QA (L2) tăng định biên. TH2: dòng tăng Chuyên viên (L2) + dòng giảm <b>Phó tổng giám đốc</b> (L6). Lý do điều chỉnh: dùng lý do tạo ở DB-01.01.01.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở Kế hoạch định biên, nhấn Phiếu điều chỉnh mới.</li><li>Chọn Người lập và Lý do điều chỉnh.</li><li>Chọn Vị trí, nhập Từ, Đến và Định biên mới. Lập hai phiếu riêng:</li><li>TH1: Phiếu có Level cao nhất ≤ 4.</li><li>TH2: Một phiếu hỗn hợp gồm một dòng tăng định biên tại vị trí Level ≤ 4 và một dòng giảm định biên tại vị trí Level ≥ 5.</li><li>Kiểm tra Chênh lệch, số liệu xem trước và nhấn Lưu.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Công ty, Kế hoạch định biên, Đơn vị và Định biên cũ được tự động điền. Chỉ chọn vị trí thuộc Công ty.</li><li>TH1: Chênh lệch dương nếu tăng định biên.</li><li>TH2: Dòng tăng có Chênh lệch dương; dòng giảm có Chênh lệch âm.</li><li>Số liệu xem trước khớp định biên mới theo tháng; hai phiếu lưu thành công ở trạng thái Dự thảo.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-03.01.02</b><span class="pill bad">Ngoại lệ</span><span>Kiểm tra nhập liệu và cảnh báo Phiếu điều chỉnh.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Tháng đã qua: chọn T1–T11/2026. TH3: chọn vị trí đang dùng định biên, nhập số mới thấp hơn đang dùng. Không duyệt các phiếu thử.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Tạo phiếu riêng, lần lượt kiểm tra các trường hợp sau; giữ các thông tin còn lại hợp lệ.</li><li>TH1: Để trống Người lập hoặc Lý do điều chỉnh; chọn thử Lý do Hoàn tác điều chỉnh; nhập số âm hoặc Từ lớn hơn Đến.</li><li>TH2: Chọn tháng đã qua hoặc tạo hai dòng trùng Vị trí và khoảng tháng; lưu nháp rồi gửi duyệt.</li><li>TH3: Nhập số mới thấp hơn Đang làm + Đã nhận Offer + Điều chuyển đến; kiểm tra cảnh báo, lưu nháp và gửi duyệt.</li><li>Hủy hoặc sửa dữ liệu sai sau khi kiểm tra; không duyệt các phiếu thử.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>TH1: Không cho lưu; không cho chọn Lý do Hoàn tác điều chỉnh trên phiếu thường.</li><li>TH2: Cảnh báo ngay khi nhập và khi mở lại; cho lưu nháp nhưng chặn gửi duyệt.</li><li>TH3: Cảnh báo ngay khi nhập; cho lưu và gửi duyệt nếu không vi phạm quy tắc khác.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-03.01.03</b><span class="pill ">Luồng chính</span><span>Cập nhật và xóa Phiếu điều chỉnh Dự thảo.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Hai phiếu Dự thảo tạo ở DB-03.01.01 + một phiếu Dự thảo riêng để xóa.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở một phiếu Dự thảo, sửa Định biên mới; thêm dòng cho vị trí khác nếu cần và lưu.</li><li>Mở tab So sánh theo tháng, kiểm tra số cũ và số mới.</li><li>Tạo một phiếu Dự thảo riêng, chọn Thao tác → Xóa và xác nhận.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Lưu thành công; Chênh lệch, Xem trước và So sánh theo tháng cập nhật đúng.</li><li>Phiếu Dự thảo riêng được xóa; hai phiếu chính vẫn được giữ.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-03.01.04</b><span class="pill ">Luồng chính</span><span>Gửi duyệt Phiếu điều chỉnh.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Hai phiếu Dự thảo của DB-03.01.01 (không trùng vị trí và tháng với phiếu đang chờ duyệt khác).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở từng phiếu điều chỉnh hợp lệ, nhấn Gửi duyệt.</li><li>Kiểm tra Trạng thái, Người duyệt hiện tại và Lịch sử phê duyệt.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Phiếu chuyển Chờ duyệt và đến HRBP; ghi nhận lịch sử phê duyệt.</li><li>Không cho sửa nội dung trực tiếp; số liệu kế hoạch chưa thay đổi khi chưa duyệt cấp cuối.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-03.01.05</b><span class="pill ">Luồng chính</span><span>Phê duyệt Phiếu điều chỉnh và cập nhật định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Hai phiếu Chờ duyệt của DB-03.01.04: phiếu TH1 (Level ≤ 4) và phiếu hỗn hợp (có Phó TGĐ L6 ở dòng giảm). Tài khoản duyệt: HRBP, HRD, BOD.</div>
+<div class="lb">Các bước</div><ol class="s"><li>TH1: Với phiếu có Level cao nhất ≤ 4, lần lượt HRBP và HRD phê duyệt.</li><li>TH2: Với phiếu hỗn hợp có vị trí Level ≥ 5 ở dòng giảm, lần lượt HRBP, HRD và BOD phê duyệt.</li><li>Sau mỗi cấp, kiểm tra Trạng thái, Người duyệt tiếp theo và số liệu trên kế hoạch.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>TH1: Phiếu chuyển Đã duyệt sau HRD.</li><li>TH2: Phiếu đi đủ ba cấp HRBP → HRD → BOD và chỉ chuyển Đã duyệt sau khi BOD phê duyệt, kể cả khi vị trí Level ≥ 5 nằm ở dòng giảm.</li><li>Luồng duyệt được xác định theo Level cao nhất trong phiếu, không phụ thuộc dòng điều chỉnh là tăng hay giảm.</li><li>Trước khi duyệt cấp cuối, số liệu kế hoạch không thay đổi.</li><li>Sau cấp cuối, định biên các tháng điều chỉnh bằng số mới; các tháng khác giữ nguyên. Ghi nhận lịch sử và Ngày duyệt.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-03.01.06</b><span class="pill warn">Luồng thay thế</span><span>Từ chối và gửi duyệt lại Phiếu điều chỉnh.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Một phiếu Chờ duyệt riêng (tạo thêm ở tháng khác).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Người duyệt mở phiếu, nhấn Từ chối; thử xác nhận khi chưa nhập lý do.</li><li>Nhập Lý do từ chối, xác nhận.</li><li>Người lập sửa số định biên mới và nhấn Gửi duyệt lại.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Không cho từ chối khi thiếu lý do; phiếu chuyển Bị từ chối và hiển thị lý do.</li><li>Cho phép sửa, gửi lại; ghi nhận lần duyệt mới. Số liệu kế hoạch chưa thay đổi.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-03.01.07</b><span class="pill warn">Luồng thay thế</span><span>Hủy Phiếu điều chỉnh.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Một phiếu Dự thảo hoặc Bị từ chối riêng; một phiếu Đã duyệt (từ DB-03.01.05).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở Phiếu điều chỉnh Dự thảo hoặc Bị từ chối, nhấn Hủy; thử xác nhận khi chưa nhập lý do, sau đó nhập Lý do hủy và thực hiện theo luồng hủy.</li><li>Mở Phiếu điều chỉnh Đã duyệt, kiểm tra chức năng Hủy; đối chiếu kế hoạch gốc.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Không cho thực hiện hủy khi thiếu lý do; phiếu chỉ chuyển Đã hủy sau khi luồng hủy hoàn tất.</li><li>Phiếu Đã duyệt không hủy trực tiếp; sử dụng chức năng Lập phiếu hoàn tác để đảo ngược điều chỉnh.</li><li>Hủy phiếu chưa duyệt không làm thay đổi số liệu kế hoạch.</li><li>===== VI. Phiếu hoàn tác</li></ul></div></div></section>
+<section id="g4"><h2>4. Phiếu hoàn tác</h2><div class="tcb"><div class="hd"><b>DB-04.01.01</b><span class="pill ">Luồng chính</span><span>Lập Phiếu hoàn tác.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Phiếu điều chỉnh Đã duyệt có tháng chưa qua (từ DB-03.01.05).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở Phiếu điều chỉnh Đã duyệt, nhấn Lập phiếu hoàn tác.</li><li>Kiểm tra Hoàn tác của, Lý do điều chỉnh và So sánh theo tháng; lưu phiếu.</li><li>Quay lại phiếu gốc, kiểm tra nút Xem phiếu hoàn tác và mở phiếu đã tạo.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Tạo Phiếu hoàn tác Dự thảo, liên kết với phiếu gốc; Lý do Hoàn tác điều chỉnh tự điền và không cho sửa.</li><li>Chỉ đề xuất hoàn tác các tháng chưa qua mà phiếu gốc vẫn là nguồn số liệu; số đề xuất bằng số trước điều chỉnh.</li><li>Không tạo trùng khi đã có Phiếu hoàn tác chưa hủy; phiếu gốc hiển thị Xem phiếu hoàn tác khi có phiếu liên kết.</li><li>Nút Lập phiếu hoàn tác ẩn khi đã có Phiếu hoàn tác chưa hủy hoặc khi không còn tháng đủ điều kiện hoàn tác.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-04.01.02</b><span class="pill ">Luồng chính</span><span>Phê duyệt Phiếu hoàn tác và khôi phục định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Hai phiếu điều chỉnh liên tiếp cùng vị trí và tháng (ví dụ 7 → 9 → 11) và một phiếu có thêm vị trí mới. Cả ba tạo và duyệt trước bằng luồng DB-03.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Mở Phiếu hoàn tác, nhấn Gửi duyệt và phê duyệt theo cấu hình của Phiếu điều chỉnh.</li><li>Mở kế hoạch gốc, đối chiếu số liệu trước và sau hoàn tác.</li><li>Với hai Phiếu điều chỉnh liên tiếp, hoàn tác phiếu sau và duyệt trước; sau đó hoàn tác phiếu trước và duyệt.</li><li>Với phiếu bổ sung Vị trí mới, hoàn tác và duyệt; mở Chi tiết định biên để kiểm tra dòng Vị trí.</li><li>Mở lại phiếu gốc đã hoàn tác hết các tháng đủ điều kiện, kiểm tra nút Lập phiếu hoàn tác và Xem phiếu hoàn tác.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Phiếu hoàn tác được duyệt theo cấu hình phê duyệt của Phiếu điều chỉnh và chuyển Đã duyệt sau cấp cuối.</li><li>Các tháng đủ điều kiện trở về số trước điều chỉnh; các tháng khác giữ nguyên.</li><li>Hoàn tác lần lượt hai phiếu khôi phục đúng số ban đầu (11 → 9 → 7).</li><li>Dòng Vị trí được bổ sung bởi phiếu điều chỉnh được xóa khỏi kế hoạch nếu sau hoàn tác cả 12 tháng đều trống và không còn Phiếu điều chỉnh khác tham chiếu. Dòng có giá trị 0 hoặc đã tồn tại trước điều chỉnh được giữ nguyên.</li><li>Khi các tháng đủ điều kiện đã được hoàn tác hết, nút Lập phiếu hoàn tác không còn hiển thị; nút Xem phiếu hoàn tác vẫn hiển thị.</li><li>Cần đối chiếu khi chạy: Level dùng để xác định nhánh phê duyệt của Phiếu hoàn tác.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-04.01.03</b><span class="pill warn">Luồng thay thế</span><span>Hủy Phiếu hoàn tác và lập lại.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Một phiếu điều chỉnh Đã duyệt khác chưa có phiếu hoàn tác.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Lập Phiếu hoàn tác theo DB-04.01.01, giữ ở trạng thái Dự thảo.</li><li>Nhấn Hủy; thử xác nhận khi chưa nhập lý do, sau đó nhập Lý do hủy và thực hiện theo luồng hủy.</li><li>Quay lại phiếu gốc, kiểm tra khả năng lập lại Phiếu hoàn tác.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Không cho thực hiện hủy khi thiếu lý do; Phiếu hoàn tác chỉ chuyển Đã hủy sau khi luồng hủy hoàn tất.</li><li>Hủy Phiếu hoàn tác không làm thay đổi số liệu kế hoạch.</li><li>Cho lập lại Phiếu hoàn tác nếu phiếu cũ đã hủy và vẫn còn tháng hợp lệ.</li><li>===== VII. Báo cáo định biên</li></ul></div></div></section>
+<section id="g5"><h2>5. Báo cáo định biên</h2><div class="tcb"><div class="hd"><b>DB-05.01.01</b><span class="pill ">Luồng chính</span><span>Xem báo cáo Tổng hợp theo đơn vị.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt"><b>DB-1-2026</b> (Đã duyệt): chọn năm 2026, K&amp;G Corp, đơn vị của các vị trí mẫu (Phòng Hành chính Nhân sự, Phòng Chất lượng, …).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Quản lý tổ chức → Định biên → Tổng hợp theo đơn vị.</li><li>Chọn năm, Công ty và Đơn vị cần kiểm tra; đối chiếu tổng từng tháng với Chi tiết định biên của kế hoạch đã duyệt.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Chỉ lấy kế hoạch Đã duyệt; số liệu theo tháng bằng tổng vị trí trực tiếp thuộc đơn vị.</li><li>Khi xem cả cây, không cộng trùng đơn vị cấp dưới vào dòng của đơn vị cha; không cho chỉnh sửa báo cáo.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-05.01.02</b><span class="pill ">Luồng chính</span><span>Xem báo cáo Định biên bình quân năm.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt"><b>DB-1-2026</b> và <b>DB-1-2027</b> sau khi duyệt. Muốn có tháng 0 và tháng trống: nhập 0 và xóa số trên kế hoạch Dự thảo rồi duyệt.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Quản lý tổ chức → Báo cáo → Định biên bình quân năm.</li><li>Chọn năm, công ty, vị trí; đối chiếu số liệu từng tháng với kế hoạch đã duyệt.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Bình quân = tổng các tháng có dữ liệu / số tháng có dữ liệu, tính cả tháng bằng 0; cả năm trống thì bình quân trống.</li><li>Định biên tháng 12, Cao nhất và Tổng suất-tháng khớp số liệu kế hoạch sau điều chỉnh.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-05.01.03</b><span class="pill ">Luồng chính</span><span>Xem báo cáo Sử dụng định biên.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Tháng 12/2026: Chuyên viên HCNS (còn trống 1), Nhân viên Hành chính – Phòng HCNS (không có định biên), Trưởng nhóm Trade Marketing (đã hết chỗ).</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Quản lý tổ chức → Định biên → Sử dụng định biên.</li><li>Chọn Công ty, Đơn vị và Tháng; đối chiếu Định biên, Đang làm, Đã nhận Offer, Điều chuyển đến, Đang tuyển và Sắp nghỉ với dữ liệu nguồn.</li><li>Kiểm tra một vị trí chưa có kế hoạch đã duyệt và một vị trí có tháng để trống hoặc bằng 0.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Còn trống = Định biên − Đang làm − Đã nhận Offer − Đang tuyển + Sắp nghỉ; Điều chuyển đến hiển thị để đối chiếu, không trừ trực tiếp vào công thức Còn trống.</li><li>Không tính trùng người hoặc nhu cầu tuyển; Đang làm không tính nhân viên đã lưu trữ. Sắp nghỉ lấy nghỉ việc/điều chuyển đã duyệt đủ điều kiện trước tháng cần người.</li><li>Trạng thái hiển thị: Còn trống, Hết suất, Vượt, Chưa có định biên hoặc Chưa có dữ liệu.</li><li>Chưa có kỳ đã duyệt: Định biên và Còn trống để trống, tình trạng Chưa có định biên. Tháng trống: Chưa có dữ liệu; chỉ hiển thị 0 nếu số định biên là 0.</li><li>Cần đối chiếu khi chạy: cách tính điều chuyển đi trong chỉ tiêu Sắp nghỉ.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-05.01.04</b><span class="pill ">Luồng chính</span><span>Xem báo cáo Định biên so với thực tế.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Tháng 12/2026, K&amp;G Corp.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Truy cập Quản lý tổ chức → Báo cáo → Định biên so với thực tế.</li><li>Chọn Công ty, Tháng, Đơn vị; đối chiếu một số vị trí với kế hoạch và dữ liệu nhân sự cùng tháng.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Chênh lệch = Thực tế − Định biên; Tỷ lệ sử dụng = Thực tế / Định biên × 100% khi Định biên &gt; 0.</li><li>Cảnh báo hiển thị theo số liệu: Thiếu khi Thực tế &lt; Định biên; Đủ khi Thực tế = Định biên và lớn hơn 0; Vượt khi Thực tế &gt; Định biên; Không bố trí khi Định biên = 0 và Thực tế = 0; Không đủ dữ liệu khi chưa xác định được Thực tế.</li><li>Không nhầm Chênh lệch thực tế với số suất Còn trống.</li></ul></div></div><div class="tcb"><div class="hd"><b>DB-05.01.05</b><span class="pill ok">Tích hợp</span><span>Đối chiếu sử dụng định biên qua Tuyển dụng và Nhân sự.</span></div><div class="bd">
+<div class="lb">Data dùng trên dev</div><div class="dt">Dùng YCTD và ứng viên của hướng dẫn Tuyển dụng (Bộ 1 hoặc Bộ 3), tháng cần người 12/2026 hoặc 01/2028. Không xác nhận đến làm trên dev.</div>
+<div class="lb">Các bước</div><ol class="s"><li>Ghi nhận số suất của Vị trí tại tháng cần người trên Sử dụng định biên.</li><li>Gửi một Yêu cầu tuyển dụng hợp lệ; kiểm tra lại báo cáo.</li><li>Cho một ứng viên Đồng ý Offer, sau đó tạo mã nhân viên; kiểm tra số liệu sau từng mốc.</li><li>Với nhân viên đã quá ngày đi làm dự kiến nhưng chưa được xác nhận đến làm, kiểm tra cảnh báo; sau đó xác nhận đã đến làm và kiểm tra lại báo cáo.</li></ol>
+<div class="lb">Kết quả mong đợi</div><ul class="e"><li>Khi gửi yêu cầu, Đang tuyển tăng theo số nhu cầu còn thiếu; Còn trống giảm tương ứng.</li><li>Khi Đồng ý Offer, suất chuyển từ Đang tuyển sang Đã nhận Offer; tạo mã nhân viên chưa làm tăng Đang làm.</li><li>Trước khi xác nhận đến làm, nếu đã quá ngày đi làm dự kiến thì hiển thị cảnh báo &quot;Quá ngày đi làm, chưa xác nhận&quot;; sau khi xác nhận, cảnh báo biến mất.</li><li>Khi xác nhận đến làm, suất chuyển từ Đã nhận Offer sang Đang làm; không tính trùng.</li><li>Định biên đã duyệt không đổi; Còn trống khớp công thức tại mỗi mốc.</li></ul></div></div></section>
+
+<section id="ls"><h2>Lưu ý và issue liên quan</h2>
+<div class="tw"><table><tr><th>Mã</th><th>Nội dung</th><th>Ảnh hưởng TC</th><th>Trạng thái</th></tr>
+<tr><td class="k">DB-43</td><td>Vị trí thiếu Level</td><td>DB-02.01.04, 03.01.05</td><td><span class="pill warn">Đã fix – chờ test</span></td></tr>
+<tr><td class="k">DB-44</td><td>Cảnh báo thấp hơn mức đang dùng</td><td>DB-03.01.02 TH3</td><td><span class="pill">Chờ BA</span></td></tr>
+<tr><td class="k">DB-45</td><td>Thông báo chặn trùng phiếu bằng tiếng Anh</td><td>DB-03.01.02 TH2</td><td><span class="pill">Chờ BA</span></td></tr>
+<tr><td class="k">DB-46</td><td>Vị trí Level ≥ 5 đi luồng Level ≤ 4</td><td>DB-02.01.05, 03.01.05, 04.01.02</td><td><span class="pill warn">Đã fix – chờ test</span></td></tr>
+<tr><td class="k">DB-47</td><td>Loại điểm bán: bỏ nút “Áp dụng cho điểm bán” và tab “Định biên mẫu”</td><td>Ngoài bộ TC</td><td><span class="pill bad">Mới, Khẩn cấp</span></td></tr>
+<tr><td class="k">RC-120</td><td>Thời điểm chốt số liệu định biên của YCTD</td><td>DB-05.01.05</td><td><span class="pill warn">Đang xử lý</span></td></tr></table></div>
+<div class="callout bad"><b class="t">Kế hoạch 2026, 2027 là dữ liệu thử</b>Số liệu do BA nhập để có cái xem, không phải số của K&amp;G. Khi demo cho khách, nói rõ điều này.</div></section>
+</main>
+<footer><div class="wrap">VDX × K&amp;G · Hướng dẫn demo UAT Định biên · Dữ liệu trên dev-kg.vdx.vn là dữ liệu thử.</div></footer></body></html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công thức Còn trống Định biên K&amp;G</title>
+<style>
+:root{
+  --kg:#0a4da2; --kg-dark:#06336d; --kg-mid:#1a6fd1; --kg-soft:#e8f0fb; --kg-line:#cfdcf0;
+  --bg:#f4f7fc; --card:#ffffff; --ink:#14213d; --muted:#5b6b85;
+  --ok:#0f8a4f; --ok-bg:#e6f6ee; --warn:#b26a00; --warn-bg:#fff4dc; --bad:#c0392b; --bad-bg:#fdeceb;
+  --code:#eef3fb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,var(--kg-dark),var(--kg) 55%,var(--kg-mid));color:#fff;padding:44px 0 36px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 12px;border-radius:99px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{margin:14px 0 6px;font-size:32px;line-height:1.2}
+.hero p{margin:0;opacity:.9;max-width:720px}
+.hero .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.12);border-radius:8px;padding:5px 12px;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--kg-line);box-shadow:0 2px 8px rgba(10,77,162,.06)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px}
+nav.toc a{white-space:nowrap;color:var(--kg);text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px}
+nav.toc a:hover{background:var(--kg-soft)}
+section{margin:34px 0}
+h2{font-size:23px;color:var(--kg-dark);margin:0 0 14px;padding-left:14px;border-left:5px solid var(--kg)}
+h3{font-size:17px;color:var(--kg);margin:22px 0 8px}
+h4{font-size:15px;margin:16px 0 6px;color:var(--kg-dark)}
+.card{background:var(--card);border:1px solid var(--kg-line);border-radius:14px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 3px rgba(10,77,162,.05)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--kg-soft);color:var(--kg)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)}
+.callout{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid}
+.callout.info{background:var(--kg-soft);border-color:var(--kg-line)}
+.callout.warn{background:var(--warn-bg);border-color:#f0d9a6}
+.callout.bad{background:var(--bad-bg);border-color:#f3c4c0}
+.callout.ok{background:var(--ok-bg);border-color:#bfe5d0}
+.callout b.t{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.tw{overflow-x:auto;border:1px solid var(--kg-line);border-radius:12px;margin:12px 0}
+th{background:var(--kg);color:#fff;text-align:left;padding:10px 12px;font-weight:600;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--kg-line);vertical-align:top}
+tr:nth-child(even) td{background:#f8fbff}
+td.k{font-weight:700;color:var(--kg-dark);white-space:nowrap}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:13px}
+ol.steps{counter-reset:s;list-style:none;margin:10px 0;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:#fff;border:1px solid var(--kg-line);border-radius:12px}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--kg);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps .exp{display:block;margin-top:5px;font-size:13.5px;color:var(--ok);background:var(--ok-bg);border-radius:8px;padding:4px 10px}
+ol.steps .exp::before{content:"Kết quả mong đợi: ";font-weight:700}
+ul{padding-left:20px;margin:8px 0} li{margin:3px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.flow .n{background:#fff;border:1.5px solid var(--kg);color:var(--kg-dark);border-radius:10px;padding:6px 11px;font-size:13px;font-weight:600}
+.flow .n.alt{border-style:dashed;border-color:#8aa0c4;color:var(--muted);font-weight:500}
+.flow .a{color:var(--kg-mid);font-weight:700}
+.set{border-left:6px solid var(--kg);}
+.set.b2{border-left-color:#c27a00}.set.b3{border-left-color:#7a3fc4}
+.badge-set{display:inline-block;color:#fff;background:var(--kg);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:8px}
+.b2 .badge-set{background:#c27a00}.b3 .badge-set{background:#7a3fc4}
+details{background:#fff;border:1px solid var(--kg-line);border-radius:12px;margin:10px 0;padding:0}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--kg-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--kg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.in{padding:2px 16px 14px}
+.chk{list-style:none;padding:0}
+.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--kg-line)}
+.chk li::before{content:"";position:absolute;left:4px;top:9px;width:16px;height:16px;border:2px solid var(--kg);border-radius:4px}
+footer{margin:40px 0 30px;color:var(--muted);font-size:13px;text-align:center}
+@media print{nav.toc{display:none}.hero{background:#0a4da2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}details{break-inside:avoid}details>.in{display:block}}
+@media(max-width:600px){.hero h1{font-size:25px}}
+h4.tc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0 6px;padding-top:14px;border-top:1px dashed var(--kg-line)}
+h4.tc:first-of-type{border-top:0;padding-top:0}
+.goal{color:var(--muted);margin:2px 0 8px}
+.set.b4{border-left-color:#0f8a4f}.b4 .badge-set{background:#0f8a4f}
+.set.b5{border-left-color:#b02a6b}.b5 .badge-set{background:#b02a6b}
+</style>
+</head><body>
+<header class="hero"><div class="wrap"><span class="tag">VDX × K&amp;G · Odoo 19 · Định biên · Báo cáo Sử dụng định biên</span>
+<h1>Công thức “Còn trống” và các rule định biên</h1>
+<p>Một trang để trả lời: còn bao nhiêu suất cho vị trí này, mỗi cột lấy từ đâu, rule nào đã chốt, rule nào còn treo.</p>
+<div class="meta"><span>Môi trường: <b>dev-kg.vdx.vn</b></span><span>Ngày: <b>23/12/2026</b></span><span>Người chuẩn bị: BA Lâm</span></div></div></header>
+<nav class="toc"><div class="wrap"><a href="#ct">1. Công thức</a><a href="#vd">2. Ví dụ số thật</a><a href="#cot">3. Từng cột</a><a href="#tt">4. Trạng thái</a><a href="#nv">5. Nghỉ việc và hủy đơn</a><a href="#ck">6. Đã chốt</a><a href="#pd">7. Còn pending</a></div></nav>
+<main class="wrap">
+
+<section id="ct"><h2>1. Công thức (quan trọng nhất)</h2><div class="card">
+<div class="callout info" style="font-size:1.15em"><b class="t">Còn trống = Định biên + Sắp nghỉ − Đang làm − Đã nhận Offer − Đang tuyển</b>Tính riêng cho <b>từng vị trí, từng tháng</b>.</div>
+<div class="tw"><table><tr><th>Cột</th><th>Cộng hay trừ</th><th>Hiểu đơn giản</th></tr>
+<tr><td class="k">Định biên</td><td><span class="pill ok">+</span></td><td>Số suất kế hoạch đã duyệt cho tháng đó</td></tr>
+<tr><td class="k">Sắp nghỉ</td><td><span class="pill ok">+</span></td><td>Người đã được duyệt nghỉ: suất được trả lại</td></tr>
+<tr><td class="k">Đang làm</td><td><span class="pill bad">−</span></td><td>Người đang làm thật</td></tr>
+<tr><td class="k">Đã nhận Offer</td><td><span class="pill bad">−</span></td><td>Giữ suất mềm cho người đã đồng ý offer, chưa đến làm</td></tr>
+<tr><td class="k">Đang tuyển</td><td><span class="pill bad">−</span></td><td>Suất đang được YCTD giữ để tìm người</td></tr>
+<tr><td class="k">Điều chuyển đến</td><td><span class="pill">không trừ</span></td><td>Chỉ <b>hiển thị để đối chiếu</b>, không đi vào công thức</td></tr></table></div>
+<div class="callout warn"><b class="t">Lưu ý hay nhầm</b>Người sắp nghỉ <b>vẫn nằm trong “Đang làm”</b> (họ còn đi làm). Vì vậy Sắp nghỉ được <b>cộng lại</b> để nhả suất, không phải trừ khỏi Đang làm. Đừng tự trừ hai lần.</div>
+<p>Anh đã kiểm tra công thức này trên dev với <b>2.000 dòng báo cáo</b> có kế hoạch: cả 2.000 dòng đúng công thức, không dòng nào khớp khi trừ thêm Điều chuyển đến.</p></div></section>
+
+<section id="vd"><h2>2. Ví dụ bằng số thật trên dev</h2><div class="card">
+<div class="tw"><table><tr><th>Vị trí – tháng</th><th>Định biên</th><th>Sắp nghỉ</th><th>Đang làm</th><th>Offer</th><th>Đang tuyển</th><th>Điều chuyển đến</th><th>Còn trống</th><th>Trạng thái</th></tr>
+<tr><td class="k">Chuyên viên – Bộ phận Tổng hợp kế hoạch</td><td>20</td><td>1</td><td>1</td><td>0</td><td>5</td><td>0</td><td><b>15</b></td><td><span class="pill ok">Còn trống</span></td></tr>
+<tr><td class="k">Trưởng phòng – Phòng Kế hoạch tổng hợp, 11/2034</td><td>3</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td><td><b>0</b></td><td><span class="pill warn">Hết suất</span></td></tr>
+<tr><td class="k">Trưởng phòng – Phòng Kế hoạch tổng hợp, 12/2034</td><td>2</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td><td><b>−1</b></td><td><span class="pill bad">Vượt</span></td></tr></table></div>
+<p>Dòng 2: 3 + 1 − 2 − 1 − 1 = <b>0</b> (Điều chuyển đến = 1 nhưng <b>không trừ</b>). Dòng 3: 2 + 1 − 2 − 1 − 1 = <b>−1</b>: đã vượt định biên 1 suất.</p>
+<p>Đọc kết quả: <b>dương</b> là còn suất để tuyển, <b>0</b> là hết suất, <b>âm</b> là đã vượt định biên (số âm cho biết vượt bao nhiêu).</p></div></section>
+
+<section id="cot"><h2>3. Mỗi cột lấy từ đâu</h2><div class="card"><div class="tw"><table><tr><th>Cột</th><th>Nguồn và rule</th><th>Chuyển cột khi nào</th></tr>
+<tr><td class="k">Định biên</td><td>Kế hoạch định biên <b>đã duyệt</b> của tháng, đã cộng các phiếu điều chỉnh đã duyệt. Chưa có kỳ duyệt: để trống, hiện “Chưa có định biên”. Tháng chưa có số: “Chưa có dữ liệu”. Chỉ hiện 0 khi kế hoạch ghi đúng 0.</td><td>Đổi khi kế hoạch hoặc phiếu điều chỉnh được duyệt</td></tr>
+<tr><td class="k">Đang làm</td><td>Nhân viên đang làm ở vị trí. Không tính nhân viên đã lưu trữ.</td><td>Tăng khi <b>xác nhận đến làm</b>. Tạo mã nhân viên chưa làm tăng.</td></tr>
+<tr><td class="k">Đã nhận Offer</td><td>Ứng viên đã Đồng ý Offer, chưa xác nhận đến làm. Giữ suất mềm.</td><td>Từ Đang tuyển sang Offer khi <b>Đồng ý Offer</b>; sang Đang làm khi xác nhận đến làm</td></tr>
+<tr><td class="k">Đang tuyển</td><td>Số nhu cầu còn thiếu của YCTD đã gửi và đang tuyển.</td><td>Tăng khi gửi YCTD; giảm khi có người Đồng ý Offer hoặc YCTD bị dừng/hủy</td></tr>
+<tr><td class="k">Sắp nghỉ</td><td>Nghỉ việc đã duyệt (và điều chuyển đi đã duyệt đủ điều kiện, còn pending). Cộng lại vào Còn trống.</td><td><b>Ngay lúc đơn nghỉ việc được duyệt</b> (chị Hân xác nhận, mục 5). Mất đi nếu đơn nghỉ bị hủy.</td></tr>
+<tr><td class="k">Điều chuyển đến</td><td>Người đang được điều chuyển đến vị trí. Chỉ hiển thị, không trừ.</td><td>—</td></tr></table></div>
+<div class="callout info"><b class="t">Cảnh báo kèm theo</b>Nếu đã quá ngày đi làm dự kiến mà chưa xác nhận đến làm, báo cáo hiện cảnh báo “Quá ngày đi làm, chưa xác nhận”; xác nhận xong thì biến mất. Một người hoặc một nhu cầu tuyển <b>không được tính hai lần</b>.</div></section>
+
+<section id="tt"><h2>4. Ba trạng thái và hai trường hợp trống</h2><div class="card"><div class="tw"><table><tr><th>Hiển thị</th><th>Khi nào</th></tr>
+<tr><td class="k"><span class="pill ok">Còn trống</span></td><td>Còn trống &gt; 0</td></tr>
+<tr><td class="k"><span class="pill warn">Hết suất</span></td><td>Còn trống = 0</td></tr>
+<tr><td class="k"><span class="pill bad">Vượt</span></td><td>Còn trống &lt; 0</td></tr>
+<tr><td class="k">Chưa có định biên</td><td>Chưa có kế hoạch đã duyệt cho kỳ đó. Định biên và Còn trống để trống.</td></tr>
+<tr><td class="k">Chưa có dữ liệu</td><td>Kế hoạch đã duyệt nhưng tháng đó chưa nhập số. Khác với 0: 0 là “không bố trí suất nào”.</td></tr></table></div></div></section>
+
+<section id="nv"><h2>5. Nghỉ việc và hủy đơn nghỉ (chị Hân đã trả lời)</h2><div class="card">
+<p>Ví dụ xuyên suốt: HRBP có <b>định biên 2</b>, đang làm 2 người là A và B.</p>
+<div class="tw"><table><tr><th>#</th><th>Tình huống</th><th>Hệ thống làm</th><th>Còn trống</th></tr>
+<tr><td class="k">1</td><td>Đơn nghỉ của A được <b>duyệt</b></td><td>Nhả 1 suất <b>ngay lúc duyệt</b>. Không đợi tháng sau, không đợi ngày làm việc cuối. Định biên kế hoạch vẫn là 2.</td><td><b>1</b></td></tr>
+<tr><td class="k">2</td><td>HR mở YCTD tuyển C, đang tuyển, chưa ai nhận Offer</td><td>YCTD giữ suất</td><td><b>0</b></td></tr>
+<tr><td class="k">3</td><td>A xin <b>hủy</b> đơn nghỉ, YCTD đang tuyển, <b>chưa ai nhận Offer</b></td><td>Vẫn <b>cho duyệt hủy</b>. A ở lại. Hệ thống <b>tự kết thúc YCTD</b>, ghi lý do “Hủy YCTD do nhân sự cũ được hủy đơn xin nghỉ việc”, gửi thông báo cho HRBP, Tuyển dụng, Quản lý trực tiếp.</td><td><b>0</b> (A, B ở lại)</td></tr>
+<tr><td class="k">4</td><td>A xin hủy đơn nghỉ, nhưng <b>C đã nhận (đồng ý) Offer</b></td><td><b>Không cho duyệt hủy.</b> Báo “vị trí đã đủ định biên”. Muốn hủy được, người có thẩm quyền phải làm việc với Tuyển dụng để <b>loại C trước</b>. Không loại C thì không hủy được đơn.</td><td>Không đổi (0)</td></tr>
+<tr><td class="k">5</td><td>Công ty chọn C thay A</td><td>Không đồng ý hủy đơn; A nghỉ theo đúng đơn</td><td>—</td></tr></table></div>
+<div class="callout info"><b class="t">Điều rút ra cho số liệu</b>Định biên đã duyệt <b>không bao giờ bị vượt</b> qua luồng này: hoặc hệ thống tự kết thúc YCTD, hoặc chặn việc hủy. Vì vậy phương án “cho hủy rồi hiện Còn trống = −1 kèm cảnh báo Ngoài định biên” <b>đã bị chị Hân bác</b>. Ba người trên định biên 2 là không được phép.</div>
+<div class="callout warn"><b class="t">Hai chỗ khác với những gì anh nói lúc trước</b>(1) Mốc nhả suất là <b>ngay lúc duyệt</b>, không phải “sau ngày duyệt” như em nghĩ, và cũng không phải “tháng sau”. Báo cáo chia theo tháng, nên tháng có ngày duyệt đã tính nhả. Cách hiểu này trùng với dev (DB-42, từ tháng duyệt). (2) Anh từng đề xuất nhả từ tháng sau ngày duyệt: <b>sai</b>, bỏ.</div></div></section>
+
+<section id="ck"><h2>6. Rule đã chốt</h2><div class="card"><ul class="chk">
+<li><b>Công thức Còn trống</b> như mục 1; <b>Điều chuyển đến không trừ</b>. Khớp 2.000/2.000 dòng trên dev.</li>
+<li><b>Nghỉ việc được duyệt thì nhả suất ngay</b> (chị Hân xác nhận). Dev đã sửa theo hướng này (DB-42), chờ test.</li>
+<li><b>Hủy đơn nghỉ:</b> chưa ai nhận Offer thì cho hủy và hệ thống tự kết thúc YCTD; đã có người nhận Offer thì chặn, phải loại ứng viên trước.</li>
+<li><b>Offer là giữ suất mềm.</b> Đồng ý Offer: Đang tuyển → Đã nhận Offer. Xác nhận đến làm: Offer → Đang làm. Tạo mã nhân viên chưa làm tăng Đang làm.</li>
+<li><b>Người nghỉ vẫn tính Đang làm</b> đến khi rời; suất nhả qua cột Sắp nghỉ.</li>
+<li><b>Chỉ kế hoạch đã duyệt</b> mới có Định biên trên báo cáo; số đã duyệt chỉ đổi bằng phiếu điều chỉnh đã duyệt.</li>
+<li><b>Luồng duyệt theo Level cao nhất:</b> Level ≤ 4 là HRBP → HRD; Level ≥ 5 thêm BOD.</li>
+<li>Hôm nay 23/12/2026 nên kế hoạch 2026 chỉ điều chỉnh được <b>tháng 12/2026</b>.</li>
+<li><b>Hủy kế hoạch</b> bị chặn nếu còn YCTD cần người trong kỳ. <b>Xóa</b> chỉ với kế hoạch Dự thảo.</li>
+<li><b>“Định biên so với thực tế”:</b> Chênh lệch = Thực tế − Định biên; Tỷ lệ = Thực tế / Định biên. Không nhầm với Còn trống.</li></ul></div></section>
+
+<section id="pd"><h2>7. Còn pending</h2>
+<div class="tw"><table><tr><th>#</th><th>Câu hỏi</th><th>Hiện tại</th><th>Ai chốt</th></tr>
+<tr><td class="k">1</td><td><b>YCTD tuyển nhiều người</b> khi A hủy đơn nghỉ. Ví dụ: định biên 3, A và B nghỉ, YCTD tuyển 2 người; A hủy nghỉ.</td><td>BA đề xuất <b>PA2: giảm số lượng từ 2 xuống 1</b>, chỉ kết thúc YCTD khi số lượng về 0, hồ sơ đang phỏng vấn giữ nguyên. PA1 là kết thúc cả YCTD, tạo YCTD mới. <b>Chưa thấy chị Hân trả lời</b> (chị yêu cầu gọi điện).</td><td>Chị Hân</td></tr>
+<tr><td class="k">2</td><td><b>Offer đã gửi nhưng ứng viên chưa trả lời</b> (hoặc Offer nháp, chờ duyệt) khi A hủy đơn nghỉ</td><td>BA đề xuất <b>PA1: tự hủy Offer chưa nhận</b> cùng lúc kết thúc YCTD. PA2 là để nguyên Offer, nếu C đồng ý thì Còn trống = −1. <b>Chưa có trả lời.</b> Quan trọng vì PA2 làm vượt định biên ngược với rule đã chốt.</td><td>Chị Hân</td></tr>
+<tr><td class="k">3</td><td><b>Điều chuyển đi</b> tính vào Sắp nghỉ thế nào</td><td>TC ghi “cần đối chiếu”, chưa có kết luận. Không nằm trong buổi trao đổi với chị Hân.</td><td>BA điều chuyển, chị Hân</td></tr>
+<tr><td class="k">4</td><td><b>Thời điểm chốt số liệu YCTD</b> (RC-120)</td><td>Dev đang xử lý</td><td>Dev</td></tr>
+<tr><td class="k">5</td><td>DB-44: cảnh báo “thấp hơn mức đang dùng” không tính Điều chuyển đến</td><td>Dev nói không phải lỗi; đang Chờ BA</td><td>Em trả lời</td></tr>
+<tr><td class="k">6</td><td><b>Cách đếm từng cột</b> (Đang làm, Offer, Đang tuyển, Sắp nghỉ) từ dữ liệu gốc, và luồng hủy đơn nghỉ đã chạy trên dev chưa</td><td>Anh chỉ kiểm chứng được phép cộng trừ cuối. Luồng hủy đơn nghỉ, chặn khi có Offer, tự kết thúc YCTD: <b>chưa biết dev đã làm chưa</b></td><td>Test DB-05.01.03, 05.01.05; hỏi dev</td></tr></table></div>
+<div class="callout bad"><b class="t">Khi demo</b>Đã nói chắc được: công thức, trạng thái, nhả suất ngay lúc duyệt nghỉ, chặn hủy đơn khi đã có Offer. <b>Chưa nói chắc:</b> YCTD nhiều người, Offer chưa nhận, điều chuyển đi, RC-120.</div></section>
+</main>
+<footer><div class="wrap">VDX × K&amp;G · Công thức Còn trống Định biên · Dữ liệu trên dev-kg.vdx.vn là dữ liệu thử.</div></footer></body></html>

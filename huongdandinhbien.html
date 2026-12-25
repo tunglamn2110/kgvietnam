@@ -256,7 +256,7 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
     <div class="card hl"><div class="tag">Có vị trí Level ≥ 5</div><h4>3 cấp</h4>
       <div class="lane"><span class="st">HRBP</span><span class="ar">→</span><span class="st">HRD</span><span class="ar">→</span><span class="st">BOD</span></div></div>
   </div>
-  <p>Áp dụng chung cho <b>Kế hoạch định biên</b>, <b>Phiếu điều chỉnh</b> và <b>Phiếu hoàn tác</b>. Chỉ cần <b>một</b> vị trí Level ≥ 5 trong chứng từ (kể cả dòng giảm) là chứng từ đi đủ 3 cấp.</p>
+  <p>Áp dụng chung cho <b>Kế hoạch định biên</b>, <b>Phiếu điều chỉnh</b> và <b>Phiếu hoàn tác</b>. Chỉ cần <b>một</b> vị trí Level ≥ 5 trong chứng từ (kể cả dòng giảm) là chứng từ đi đủ 3 cấp. Kế hoạch năm gồm toàn bộ vị trí của công ty, nên công ty có vị trí Level ≥ 5 (ví dụ Giám đốc) thì kế hoạch năm luôn qua BOD; luồng 2 cấp thường gặp ở Phiếu điều chỉnh chỉ chạm vị trí Level ≤ 4.</p>
   <div class="callout warn"><b>Đừng tạo thêm cấu hình trùng</b><p>Hệ thống đã có sẵn 4 cấu hình (Kế hoạch và Phiếu điều chỉnh, mỗi loại 2 mức Level). Tạo thêm cấu hình cùng điều kiện sẽ làm hệ thống chọn sai luồng.</p></div>
 
   <h3>Cấp đơn vị</h3>
@@ -326,7 +326,7 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
   <h3>Hủy và xóa kế hoạch</h3>
   <div class="tbl"><table>
     <tr><th style="width:24%">Thao tác</th><th>Khi nào được làm</th></tr>
-    <tr><td><span class="btn l">Hủy kế hoạch</span></td><td>Kế hoạch Dự thảo, Bị từ chối, hoặc Đã duyệt nhưng Chưa hiệu lực. <b>Bắt buộc lý do.</b> Hủy xong có thể tạo lại kế hoạch cùng công ty, cùng năm (mã mới có hậu tố, ví dụ DB-1-2038-02).</td></tr>
+    <tr><td><span class="btn l">Hủy kế hoạch</span></td><td>Kế hoạch Dự thảo, Bị từ chối, hoặc Đã duyệt nhưng Chưa hiệu lực, và không còn Yêu cầu tuyển dụng nào cần người trong năm của kế hoạch. <b>Bắt buộc lý do.</b> Hủy xong có thể tạo lại kế hoạch cùng công ty, cùng năm (mã mới có hậu tố, ví dụ DB-1-2038-02).</td></tr>
     <tr><td><b>Xóa</b> (menu Thao tác)</td><td>Chỉ Dự thảo chưa từng gửi duyệt. Kế hoạch đã duyệt không xóa được.</td></tr>
   </table></div>
 </section>
@@ -411,7 +411,7 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
   <div class="tbl"><table>
     <tr><th style="width:20%">Cột</th><th style="width:10%">Dấu</th><th>Nghĩa là</th></tr>
     <tr><td><b>Định biên</b></td><td>+</td><td>Số của kế hoạch đã duyệt cho tháng (đã gồm các Phiếu điều chỉnh đã duyệt).</td></tr>
-    <tr><td><b>Sắp nghỉ</b></td><td>+</td><td>Nhân viên có đơn nghỉ việc <b>đã duyệt</b>: suất được trả lại <b>ngay từ tháng duyệt đơn</b>, không chờ ngày nghỉ.</td></tr>
+    <tr><td><b>Sắp nghỉ</b></td><td>+</td><td>Nhân viên có đơn nghỉ việc <b>đã duyệt</b>: suất được trả lại <b>ngay khi đơn được duyệt</b>, không chờ ngày làm việc cuối. Báo cáo xem theo tháng nên tháng chứa ngày duyệt đã được tính (duyệt 16/12 thì tháng 12 đã có).</td></tr>
     <tr><td><b>Đang làm</b></td><td>−</td><td>Nhân viên đang làm ở vị trí (không tính nhân viên đã lưu trữ).</td></tr>
     <tr><td><b>Đã nhận Offer</b></td><td>−</td><td>Ứng viên đã đồng ý Offer, chưa xác nhận đi làm (giữ suất).</td></tr>
     <tr><td><b>Đang tuyển</b></td><td>−</td><td>Số người còn thiếu của các Yêu cầu tuyển dụng đã trình và đang tuyển.</td></tr>
@@ -436,9 +436,22 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
     <tr><td>Ứng viên đồng ý Offer</td><td>Suất chuyển từ Đang tuyển sang Đã nhận Offer.</td></tr>
     <tr><td>Tuyển dụng bấm Xác nhận đi làm</td><td>Suất chuyển từ Đã nhận Offer sang Đang làm.</td></tr>
     <tr><td>Yêu cầu tuyển dụng bị Dừng/Hủy</td><td>Đang tuyển giảm, suất được trả lại.</td></tr>
-    <tr><td>Đơn nghỉ việc được duyệt</td><td>Sắp nghỉ tăng, Còn trống tăng từ tháng duyệt.</td></tr>
+    <tr><td>Đơn nghỉ việc được duyệt</td><td>Sắp nghỉ tăng, Còn trống tăng ngay lúc duyệt.</td></tr>
+    <tr><td>Đơn nghỉ đã duyệt bị hủy (nhân viên rút đơn)</td><td>Sắp nghỉ giảm, nhân viên giữ lại suất của mình (xem mục bên dưới).</td></tr>
   </table></div>
   <p>Số liệu của Yêu cầu tuyển dụng (Trong / Ngoài định biên) được đọc trực tiếp từ báo cáo này.</p>
+
+  <h3>Khi nhân viên rút đơn nghỉ việc</h3>
+  <p>Ví dụ: vị trí HRBP có <b>định biên 2</b>, đang làm 2 người <b>A</b> và <b>B</b>. Đơn nghỉ của A được duyệt: Còn trống = 1, HR có thể tuyển <b>C</b> vào suất này. Sau đó A xin rút đơn (trong thời gian từ lúc duyệt đến ngày làm việc cuối). Nguyên tắc: <b>định biên là 2 thì không bao giờ được lên 3 người</b>.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:32%">Suất của A lúc rút đơn đang ở đâu</th><th>Hệ thống xử lý khi duyệt hủy đơn nghỉ</th></tr>
+    <tr><td>Chưa dùng (chưa mở YCTD)</td><td><span class="st">Cho hủy</span>. A ở lại, Còn trống về 0.</td></tr>
+    <tr><td>YCTD đang tuyển giữ, <b>chưa có Offer</b></td><td><span class="st">Cho hủy</span>. A ở lại, Còn trống về 0. Hệ thống <b>tự giảm số lượng cần tuyển</b> của YCTD đúng phần vượt; số lượng về 0 thì <b>tự kết thúc YCTD</b>, ghi lý do “Hủy YCTD do nhân sự cũ được hủy đơn xin nghỉ việc” và thông báo HRBP, Tuyển dụng, Quản lý trực tiếp. Hồ sơ đang phỏng vấn giữ nguyên.</td></tr>
+    <tr><td>Đã có Offer nhưng <b>C chưa nhận</b> (đã duyệt, đã gửi chưa trả lời, đàm phán lại)</td><td><span class="st">Cho hủy</span>. Hệ thống <b>không tự hủy Offer</b>, Offer giữ nguyên cho tới khi Tuyển dụng quyết tiếp tục hay hủy. Lúc này vị trí đã hết suất (Còn trống −1), nên Tuyển dụng <b>không ghi nhận Đồng ý được</b> cho C (xem bên dưới).</td></tr>
+    <tr><td><b>C đã nhận Offer</b>, hoặc C đã Chờ onboard / đi làm</td><td><span class="st r">Chặn</span>. Hệ thống báo vị trí đã đủ định biên, không cho duyệt hủy. Trưởng bộ phận, Tuyển dụng và HRBP thống nhất ngoài hệ thống: <b>chọn A</b> thì Tuyển dụng loại C trước rồi mới duyệt hủy được; <b>chọn C</b> thì không hủy đơn, A nghỉ theo đúng đơn.</td></tr>
+  </table></div>
+  <div class="callout stop"><b>Vị trí hết suất thì không nhận Offer được</b><p>Khi Tuyển dụng bấm <b>Ghi nhận phản hồi ứng viên › Đồng ý</b> mà vị trí đã hết suất (Còn trống đang âm, hoặc nhận thêm sẽ âm), hệ thống <b>chặn</b> và báo vị trí đã hết suất định biên. Offer vẫn giữ nguyên trạng thái. Lý do: Offer được tạo khi vị trí còn trong định biên; nay vị trí đã thành ngoài định biên thì phải <b>xin định biên trước</b>.</p>
+    <p>Cách gỡ: (1) <b>Hủy Offer</b>; hoặc (2) HRBP lập <b>Phiếu điều chỉnh định biên</b> tăng cho vị trí, duyệt xong Còn trống ≥ 0 thì Tuyển dụng ghi nhận Đồng ý được. Ví dụ: định biên 2 → 3 sau khi A rút đơn và công ty muốn giữ cả C.</p></div>
 
   <h3>Ba báo cáo khác</h3>
   <div class="grid3">
@@ -487,7 +500,8 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
   <details><summary>Không gửi duyệt được Phiếu điều chỉnh?</summary><div>Có dòng tháng bắt đầu đã qua, hoặc trùng vị trí và khoảng tháng với phiếu khác đang chờ duyệt. Sửa theo cảnh báo trên dòng.</div></details>
   <details><summary>Phiếu đã duyệt nhầm thì làm sao?</summary><div>Dùng <b>Lập phiếu hoàn tác</b> trên phiếu đó. Phiếu đã duyệt không hủy trực tiếp.</div></details>
   <details><summary>Vì sao Yêu cầu tuyển dụng bị tính Ngoài định biên?</summary><div>Mở <b>Sử dụng định biên</b> đúng vị trí và tháng cần người: Còn trống nhỏ hơn số lượng cần tuyển, hoặc tháng đó chưa có kế hoạch đã duyệt.</div></details>
-  <details><summary>Nhân viên vừa được duyệt nghỉ việc, khi nào tôi tuyển thay được?</summary><div>Ngay từ tháng đơn nghỉ được duyệt: Sắp nghỉ tăng và Còn trống tăng tương ứng, không cần chờ ngày nghỉ.</div></details>
+  <details><summary>Nhân viên vừa được duyệt nghỉ việc, khi nào tôi tuyển thay được?</summary><div>Ngay khi đơn nghỉ được duyệt: Sắp nghỉ và Còn trống tăng ngay, không chờ ngày làm việc cuối hay tháng sau.</div></details>
+  <details><summary>Nhân viên rút đơn nghỉ nhưng tôi đã tuyển được người thay?</summary><div>Nếu người thay đã nhận Offer, hệ thống không cho duyệt hủy đơn nghỉ. Các bên thống nhất chọn một trong hai người; chọn người cũ thì Tuyển dụng loại người mới trước. Xem mục “Khi nhân viên rút đơn nghỉ việc”.</div></details>
 </section>
 
 <footer>K&amp;G HRM · Hướng dẫn sử dụng phân hệ Định biên · Dữ liệu trên dev-kg.vdx.vn là dữ liệu thử, không dùng cho vận hành.</footer>

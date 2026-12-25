@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn Tuyển dụng – K&amp;G HRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#06392A; --g800:#0A4A35; --g700:#0F5C42; --g600:#167452; --g500:#1F8A62;
+  --g100:#E3F1EA; --g50:#F2F8F4;
+  --gold:#C9A24B; --gold50:#FBF5E6;
+  --ink:#16231D; --ink2:#43534B; --ink3:#6B7A72; --line:#DCE6E0; --bg:#F7FAF8; --card:#FFFFFF;
+  --red:#B42318; --red50:#FDECEA; --amber:#9A6700; --amber50:#FFF6DB; --blue:#1D5FA8; --blue50:#E8F1FB;
+  --r:14px; --shadow:0 1px 2px rgba(6,57,42,.06),0 6px 20px rgba(6,57,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--g600)}
+b,strong{font-weight:600;color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,rgba(201,162,75,.25),transparent 60%),linear-gradient(135deg,var(--g900),var(--g700) 60%,var(--g600));color:#fff;padding:44px max(20px,env(safe-area-inset-left,0px)) 88px}
+.hero-in{max-width:1180px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase;opacity:.95}
+.brand .dot{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--g800);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:0}
+.hero h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:18px 0 12px;font-weight:800;letter-spacing:-.01em}
+.hero p.lead{max-width:760px;font-size:17px;opacity:.92;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1180px;margin:-56px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.toc{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 10px;max-height:calc(100vh - 32px);overflow:auto}
+nav.toc .t{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;padding:4px 10px 8px}
+nav.toc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink2);padding:7px 10px;border-radius:9px;font-size:14px;font-weight:500}
+nav.toc a .n{width:22px;height:22px;flex:none;border-radius:7px;background:var(--g50);color:var(--g700);display:grid;place-items:center;font-size:11.5px;font-weight:700}
+nav.toc a:hover{background:var(--g50);color:var(--g800)}
+nav.toc a.on{background:var(--g700);color:#fff}
+nav.toc a.on .n{background:rgba(255,255,255,.2);color:#fff}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px 32px;margin-bottom:22px;scroll-margin-top:16px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sec-h .num{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--g700),var(--g500));color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.sec-h h2{margin:0;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--ink3);margin:0 0 20px 56px;font-size:14.5px}
+h3{font-size:17.5px;margin:26px 0 10px;font-weight:700;color:var(--g800)}
+h4{font-size:15.5px;margin:18px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+
+/* ---------- COMPONENTS ---------- */
+.btn{display:inline-block;background:var(--g700);color:#fff;border-radius:6px;padding:1px 8px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn.l{background:#fff;color:var(--g700);border:1px solid var(--g500)}
+.st{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--g100);color:var(--g800);white-space:nowrap}
+.st.y{background:var(--amber50);color:var(--amber)}
+.st.r{background:var(--red50);color:var(--red)}
+.st.b{background:var(--blue50);color:var(--blue)}
+.st.k{background:#EEF1EF;color:var(--ink2)}
+.path{font-family:inherit;background:var(--g50);border:1px solid var(--g100);border-radius:6px;padding:1px 8px;font-size:13.5px;color:var(--g800);font-weight:500;white-space:nowrap}
+
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.flow .s{position:relative;background:var(--g50);border:1px solid var(--g100);border-radius:12px;padding:14px 12px 12px}
+.flow .s .i{width:30px;height:30px;border-radius:9px;background:var(--g700);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-bottom:8px}
+.flow .s b{display:block;font-size:14px;line-height:1.3;margin-bottom:4px}
+.flow .s span{font-size:12.5px;color:var(--ink3);line-height:1.4;display:block}
+.flow .s:not(:last-child)::after{content:"";position:absolute;right:-9px;top:26px;width:8px;height:8px;border-top:2px solid var(--g500);border-right:2px solid var(--g500);transform:rotate(45deg)}
+
+.callout{border-radius:12px;padding:14px 16px 14px 48px;margin:14px 0;position:relative;font-size:14.8px}
+.callout::before{position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.callout b:first-child{display:block;margin-bottom:2px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.tip{background:var(--g50);border:1px solid var(--g100)} .tip::before{content:"✓";background:var(--g600)}
+.warn{background:var(--amber50);border:1px solid #F3DFA2} .warn::before{content:"!";background:#C08A00}
+.stop{background:var(--red50);border:1px solid #F5C2BD} .stop::before{content:"✕";background:var(--red)}
+.info{background:var(--blue50);border:1px solid #C9DCF3} .info::before{content:"i";background:var(--blue)}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px}
+.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:var(--g100);color:var(--g800);font-weight:700;display:grid;place-items:center;font-size:13px}
+.steps .res{display:block;margin-top:6px;font-size:14px;color:var(--g700);background:var(--g50);border-radius:8px;padding:6px 10px}
+.steps .res::before{content:"→ Kết quả: ";font-weight:600}
+
+.tbl{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.3px;min-width:560px}
+th{background:var(--g800);color:#fff;text-align:left;font-weight:600;padding:10px 12px;font-size:13.5px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#FAFCFB}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;min-width:0}
+.card h4{margin-top:0;display:flex;align-items:center;gap:8px}
+.card .tag{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--g600)}
+.card.hl{border-color:var(--g500);background:linear-gradient(180deg,var(--g50),#fff)}
+
+.lane{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.lane .ar{color:var(--g500);font-weight:700}
+.lane-note{font-size:13px;color:var(--ink3);margin:2px 0 14px}
+
+.formula{background:var(--g900);color:#fff;border-radius:12px;padding:16px 18px;font-size:15px;margin:12px 0}
+.formula div{margin:4px 0}
+.formula b{color:#F4D58D}
+
+details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g600);font-weight:700;font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding:0 16px 14px;color:var(--ink2)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--g700);border-color:var(--g700);color:#fff}
+.tabp{display:none}.tabp.on{display:block}
+
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:18px;width:44px;height:44px;border-radius:12px;background:var(--g700);color:#fff;border:0;box-shadow:var(--shadow);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc .t{width:100%}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow .s:nth-child(3)::after{display:none}
+}
+@media (max-width:640px){
+  section{padding:22px 18px}
+  .sec-sub{margin-left:0}
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .s::after{display:none}
+  nav.toc a{font-size:13px;padding:6px 8px}
+}
+@media print{nav.toc,.totop{display:none}.wrap{display:block;margin-top:0}.hero{padding-bottom:30px}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand"><span class="dot">K&amp;G</span> K&amp;G HRM · Phân hệ Tuyển dụng</div>
+    <h1>Hướng dẫn sử dụng Tuyển dụng<br>từ A đến Z</h1>
+    <p class="lead">Từ lúc bộ phận đề xuất tuyển người, qua phê duyệt, tìm ứng viên, phỏng vấn, gửi Offer, cho đến ngày nhân viên mới đi làm. Mỗi bước đều có: ai làm, bấm nút nào, và hệ thống sẽ làm gì tiếp.</p>
+    <div class="chips">
+      <span class="chip">Môi trường: dev-kg.vdx.vn</span>
+      <span class="chip">Cập nhật: 25/12/2026</span>
+      <span class="chip">Dành cho: Trưởng bộ phận · HRBP · Tuyển dụng · Hội đồng phỏng vấn</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">Mục lục</div>
+  <a href="#tong-quan"><span class="n">1</span>Bức tranh tổng thể</a>
+  <a href="#vai-tro"><span class="n">2</span>Ai làm gì</a>
+  <a href="#menu"><span class="n">3</span>Tìm chức năng ở đâu</a>
+  <a href="#yctd"><span class="n">4</span>Yêu cầu tuyển dụng</a>
+  <a href="#phan-cong"><span class="n">5</span>Tiếp nhận &amp; phân công</a>
+  <a href="#ung-vien"><span class="n">6</span>Ứng viên</a>
+  <a href="#phong-van"><span class="n">7</span>Phỏng vấn</a>
+  <a href="#offer"><span class="n">8</span>Offer</a>
+  <a href="#onboard"><span class="n">9</span>Nhận việc</a>
+  <a href="#trang-thai"><span class="n">10</span>Bảng trạng thái</a>
+  <a href="#hoi-dap"><span class="n">11</span>Hỏi đáp nhanh</a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="tong-quan">
+  <div class="sec-h"><div class="num">1</div><h2>Bức tranh tổng thể</h2></div>
+  <p class="sec-sub">Một vị trí cần tuyển đi qua 6 chặng. Nắm được 6 chặng này là nắm được cả phân hệ.</p>
+  <div class="flow">
+    <div class="s"><div class="i">1</div><b>Yêu cầu tuyển dụng</b><span>Bộ phận lập phiếu, trình duyệt</span></div>
+    <div class="s"><div class="i">2</div><b>Tiếp nhận &amp; phân công</b><span>Tuyển dụng nhận phiếu, chia người phụ trách</span></div>
+    <div class="s"><div class="i">3</div><b>Ứng viên</b><span>Nhập hồ sơ, sàng lọc CV</span></div>
+    <div class="s"><div class="i">4</div><b>Phỏng vấn</b><span>Xếp lịch, hội đồng chấm phiếu</span></div>
+    <div class="s"><div class="i">5</div><b>Offer</b><span>Duyệt Offer, gửi thư mời</span></div>
+    <div class="s"><div class="i">6</div><b>Nhận việc</b><span>Xác nhận đi làm, có mã nhân viên</span></div>
+  </div>
+  <div class="callout info"><b>Ba khái niệm dễ nhầm</b>
+    <ul>
+      <li><b>Hồ sơ ứng viên</b> (mã <b>UV-…</b>): thông tin của <i>một con người</i>: họ tên, CCCD, liên hệ, học vấn, kinh nghiệm. Mỗi người chỉ có một hồ sơ.</li>
+      <li><b>Quá trình ứng tuyển</b>: <i>một lần</i> người đó ứng tuyển vào <i>một</i> Yêu cầu tuyển dụng. Một người ứng tuyển 2 vị trí sẽ có 2 quá trình ứng tuyển, dùng chung 1 hồ sơ.</li>
+      <li><b>Hồ sơ nhân sự</b>: chỉ được tạo khi người đó <b>thật sự đi làm</b>, và luôn có mã nhân viên.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="vai-tro">
+  <div class="sec-h"><div class="num">2</div><h2>Ai làm gì</h2></div>
+  <p class="sec-sub">Mỗi người chỉ cần quan tâm đến phần việc của mình.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:24%">Vai trò</th><th>Việc chính trên hệ thống</th></tr>
+    <tr><td><b>Trưởng bộ phận / Quản lý trực tiếp</b></td><td>Lập Yêu cầu tuyển dụng cho bộ phận mình, duyệt cấp đầu tiên, tham gia hội đồng phỏng vấn.</td></tr>
+    <tr><td><b>HRBP</b></td><td>Duyệt Yêu cầu tuyển dụng, duyệt Offer vượt khung lương.</td></tr>
+    <tr><td><b>Giám đốc nhân sự (HRD)</b></td><td>Duyệt Yêu cầu tuyển dụng vị trí quản lý hoặc ngoài định biên, duyệt cấp cuối Offer vượt khung lương.</td></tr>
+    <tr><td><b>Ban Giám đốc (BOD)</b></td><td>Duyệt cấp cuối Yêu cầu tuyển dụng ngoài định biên / ngân sách.</td></tr>
+    <tr><td><b>Trưởng phòng Tuyển dụng</b></td><td>Tiếp nhận và phân công Yêu cầu tuyển dụng, đổi người phụ trách, duyệt Offer.</td></tr>
+    <tr><td><b>Chuyên viên tuyển dụng</b></td><td>Quản lý ứng viên, xếp lịch phỏng vấn, gửi thông báo, lập Offer, ghi nhận phản hồi, xác nhận ứng viên đi làm.</td></tr>
+    <tr><td><b>Hội đồng phỏng vấn</b></td><td>Nhận thông báo, phỏng vấn, chấm và nộp phiếu đánh giá đúng hạn.</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section id="menu">
+  <div class="sec-h"><div class="num">3</div><h2>Tìm chức năng ở đâu</h2></div>
+  <p class="sec-sub">Tất cả nằm trong ứng dụng <b>Tuyển dụng</b> trên thanh menu trên cùng.</p>
+  <div class="grid2">
+    <div class="card"><div class="tag">Dùng hằng ngày</div>
+      <ul>
+        <li><span class="path">Yêu cầu tuyển dụng</span>: lập, duyệt, theo dõi phiếu.</li>
+        <li><span class="path">Ứng viên › Hồ sơ ứng viên</span>: danh bạ ứng viên (mã UV-…).</li>
+        <li><span class="path">Ứng viên › Quá trình ứng tuyển</span>: bảng Kanban theo giai đoạn.</li>
+        <li><span class="path">Ứng viên › Phỏng vấn › Lịch phỏng vấn</span>: các buổi phỏng vấn.</li>
+        <li><span class="path">Ứng viên › Offer</span> và <span class="path">Offer đang chờ duyệt</span>.</li>
+        <li><span class="path">Báo cáo › Phân tích tuyển dụng</span>.</li>
+      </ul></div>
+    <div class="card"><div class="tag">Cấu hình (quản trị)</div>
+      <ul>
+        <li><span class="path">Cấu hình › Yêu cầu tuyển dụng › Cấu hình phê duyệt</span>: luồng duyệt, người khởi tạo.</li>
+        <li><span class="path">Cấu hình › Phỏng vấn › Mẫu phỏng vấn</span>: phiếu BM14, BM14.1, BM14.2 và phạm vi áp dụng.</li>
+        <li><span class="path">Cấu hình › Phỏng vấn › Tiêu chí đánh giá</span>, <span class="path">Hình thức phỏng vấn</span>, <span class="path">Lý do hủy / đổi lịch</span>.</li>
+        <li><span class="path">Cấu hình › Ứng viên › Lý do từ chối</span>, <span class="path">Nguồn</span>.</li>
+        <li><span class="path">Cấu hình › Thông báo › Mẫu email</span>.</li>
+        <li><span class="path">Cấu hình › Cài đặt</span>: hạn và nhắc phiếu đánh giá.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="yctd">
+  <div class="sec-h"><div class="num">4</div><h2>Chặng 1 · Yêu cầu tuyển dụng (YCTD)</h2></div>
+  <p class="sec-sub">Bộ phận cần người thì lập phiếu. Hệ thống tự kiểm tra định biên và chọn luồng duyệt phù hợp.</p>
+
+  <h3>Lập phiếu</h3>
+  <ol class="steps">
+    <li>Vào <span class="path">Yêu cầu tuyển dụng</span>, bấm <span class="btn">Mới</span>.</li>
+    <li>Chọn <b>Cấp đơn vị</b> rồi <b>Đơn vị</b>, sau đó chọn <b>Vị trí</b> cần tuyển.
+      <span class="res">Chức danh, Ngạch, Bậc vị trí, Mô tả công việc và khoảng Thu nhập tối thiểu – tối đa tự điền theo vị trí. Mô tả công việc và khoảng thu nhập vẫn sửa được nếu cần.</span></li>
+    <li>Nhập <b>Số lượng cần tuyển</b>, <b>Ngày cần</b>, lý do tuyển. Nếu tuyển thay người nghỉ, chọn <b>Nhân sự được thay thế</b> (chọn được nhiều người, không quá số lượng cần tuyển).</li>
+    <li>Mở tab <b>Định biên</b> để xem trước kết quả.
+      <span class="res">Hệ thống hiện nhãn màu <span class="st">Trong định biên</span> hoặc <span class="st r">Ngoài định biên</span>.</span></li>
+    <li>Bấm <span class="btn">Trình duyệt</span> và xác nhận.
+      <span class="res">Phiếu sang <span class="st y">Chờ duyệt</span>, ô <b>Người duyệt hiện tại</b> cho biết đang chờ ai.</span></li>
+  </ol>
+
+  <h3>Ba luồng duyệt: hệ thống tự chọn</h3>
+  <div class="grid3">
+    <div class="card"><div class="tag">2 cấp</div><h4>Trong định biên – Nhân viên</h4>
+      <div class="lane"><span class="st">Trưởng bộ phận</span><span class="ar">→</span><span class="st">HRBP</span></div></div>
+    <div class="card"><div class="tag">3 cấp</div><h4>Trong định biên – Quản lý</h4>
+      <div class="lane"><span class="st">Trưởng bộ phận</span><span class="ar">→</span><span class="st">HRBP</span><span class="ar">→</span><span class="st">HRD</span></div></div>
+    <div class="card hl"><div class="tag">4 cấp</div><h4>Ngoài định biên / ngân sách</h4>
+      <div class="lane"><span class="st">Trưởng bộ phận</span><span class="ar">→</span><span class="st">HRBP</span><span class="ar">→</span><span class="st">HRD</span><span class="ar">→</span><span class="st">BOD</span></div></div>
+  </div>
+
+  <h3>Người duyệt làm gì</h3>
+  <ul>
+    <li><span class="btn">Phê duyệt</span>: phiếu chuyển lên cấp tiếp theo. Duyệt xong cấp cuối, phiếu thành <span class="st">Đã duyệt</span>.</li>
+    <li><span class="btn l">Từ chối</span>: <b>bắt buộc nhập lý do</b>. Phiếu thành <span class="st r">Bị từ chối</span>; người lập sửa lại rồi trình duyệt lần nữa (hệ thống tăng <b>Lần trình</b>).</li>
+    <li>Người lập có thể <span class="btn l">Rút về dự thảo</span> khi phiếu đang chờ duyệt, kèm lý do.</li>
+  </ul>
+  <div class="callout tip"><b>Mẹo</b><p>Tab <b>Lịch sử phê duyệt</b> trên phiếu ghi lại ai duyệt, lúc nào, ý kiến gì. Không cần hỏi lại qua tin nhắn.</p></div>
+</section>
+
+<!-- 5 -->
+<section id="phan-cong">
+  <div class="sec-h"><div class="num">5</div><h2>Chặng 2 · Tiếp nhận &amp; phân công</h2></div>
+  <p class="sec-sub">Phiếu đã duyệt được Tuyển dụng nhận về và chia cho người phụ trách.</p>
+  <ol class="steps">
+    <li>Mở YCTD <span class="st">Đã duyệt</span>, vào tab <b>Phân công tuyển dụng</b>, thêm từng người phụ trách và số lượng mỗi người lo.
+      <span class="res">Tổng số lượng phân công không được vượt số cần tuyển; mỗi người chỉ một dòng, số lượng phải lớn hơn 0.</span></li>
+    <li>Bấm <span class="btn">Tiếp nhận</span>.
+      <span class="res">Phiếu sang <span class="st b">Đang tuyển</span>. Từ đây có nút <span class="btn l">Thêm ứng viên</span> và <span class="btn l">Xếp lịch phỏng vấn</span> ngay trên phiếu.</span></li>
+  </ol>
+
+  <h3>Đổi người phụ trách giữa chừng</h3>
+  <p>Khi người phụ trách nghỉ việc hoặc chuyển việc, <b>không cần lập YCTD mới</b>. Thời hạn tuyển vẫn tính từ ngày phiếu được duyệt ban đầu.</p>
+  <ol class="steps">
+    <li>Ở dòng phân công của người cũ, bấm <span class="btn l">⇄ Đổi người phụ trách</span>, chọn người mới.</li>
+    <li>Hệ thống tự chuyển và chia lại:
+      <ul>
+        <li>Ứng viên <b>đang xử lý</b> (chưa chốt) chuyển sang người mới.</li>
+        <li>Ứng viên đã <b>đồng ý Offer / đã nhận việc</b> và ứng viên <b>đã loại</b> vẫn ở lại với người cũ (để thống kê đúng công).</li>
+        <li>Số lượng chia lại: người cũ giữ đúng số đã tuyển được, người mới nhận phần còn lại.</li>
+      </ul>
+      <span class="res">Vẫn là YCTD cũ, không đổi ngày duyệt; mọi thay đổi được ghi vào lịch sử của phiếu.</span></li>
+  </ol>
+  <div class="callout warn"><b>Dừng hoặc hủy tuyển</b><p>Bấm <span class="btn l">Dừng/Hủy</span> trên YCTD đang tuyển, bắt buộc nhập lý do. Suất định biên đang giữ sẽ được trả lại.</p></div>
+  <div class="callout info"><b>Khi nào YCTD hoàn tất?</b><p>Mỗi ứng viên được <b>xác nhận đi làm</b> (có mã nhân viên) tính là đã tuyển được 1 người. Đủ số lượng thì phiếu tự chuyển <span class="st k">Hoàn tất</span>. Không cần chờ ký hợp đồng chính thức.</p></div>
+</section>
+
+<!-- 6 -->
+<section id="ung-vien">
+  <div class="sec-h"><div class="num">6</div><h2>Chặng 3 · Ứng viên</h2></div>
+  <p class="sec-sub">Nhập hồ sơ một lần, dùng lại cho mọi lần ứng tuyển. Hệ thống tự cảnh báo trùng.</p>
+
+  <h3>Nhập hồ sơ ứng viên</h3>
+  <ol class="steps">
+    <li>Vào <span class="path">Ứng viên › Hồ sơ ứng viên</span>, bấm <span class="btn">Mới</span>. Nhập họ tên, CCCD, điện thoại hoặc email (ít nhất một trong hai), và các tab học vấn, kinh nghiệm.</li>
+    <li>Gắn ứng viên vào YCTD: mở hồ sơ và tạo quá trình ứng tuyển, hoặc chọn nhiều hồ sơ trong danh sách › <b>Tác vụ</b> › <b>Tạo ứng tuyển hàng loạt</b>.
+      <span class="res">Mỗi quá trình ứng tuyển chọn <b>Yêu cầu tuyển dụng trước</b>; Công ty ứng tuyển, Đơn vị ứng tuyển và Vị trí tự điền theo YCTD.</span></li>
+  </ol>
+
+  <h3>Hệ thống kiểm tra trùng như thế nào</h3>
+  <div class="tbl"><table>
+    <tr><th>Trường hợp</th><th>Hệ thống làm gì</th></tr>
+    <tr><td>Trùng <b>CCCD</b> với hồ sơ đang hoạt động cùng công ty</td><td><span class="st r">Chặn</span> không lưu được, báo mã hồ sơ đã có.</td></tr>
+    <tr><td>Trùng <b>email</b> hoặc <b>số điện thoại</b></td><td><span class="st y">Cảnh báo vàng</span> “Có thể trùng với…”, vẫn lưu được. Có bộ lọc <b>Có thể trùng</b>.</td></tr>
+    <tr><td>Trùng với <b>nhân viên K&amp;G</b> (đang làm hoặc đã nghỉ)</td><td><span class="st y">Cảnh báo</span> kèm mã nhân viên; có tab <b>Quá trình làm việc tại K&amp;G</b>.</td></tr>
+    <tr><td>Chỉ trùng <b>họ tên</b></td><td>Không cảnh báo.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Blacklist</b>: trên hồ sơ bấm đưa vào blacklist (bắt buộc lý do); gỡ ra khi cần.</li>
+    <li><b>Gộp hồ sơ</b>: hai hồ sơ của cùng một người thì gộp lại làm một.</li>
+  </ul>
+
+  <h3>Theo dõi trên bảng Kanban</h3>
+  <p>Vào <span class="path">Ứng viên › Quá trình ứng tuyển</span>. Mỗi cột là một giai đoạn:</p>
+  <div class="lane"><span class="st k">Mới</span><span class="ar">→</span><span class="st">Sơ tuyển</span><span class="ar">→</span><span class="st">Phỏng vấn</span><span class="ar">→</span><span class="st">Offer</span><span class="ar">→</span><span class="st">Onboard</span><span class="ar">·</span><span class="st r">Loại/Hủy</span></div>
+  <p class="lane-note">Thẻ ứng viên hiện mã UV, điện thoại, email, YCTD và nhãn trạng thái chi tiết (ví dụ <span class="st">Chờ onboard</span>).</p>
+  <ul>
+    <li><span class="btn">Đạt sàng lọc CV</span>: ứng viên Mới qua vòng hồ sơ, sẵn sàng xếp lịch phỏng vấn.</li>
+    <li><span class="btn l">Loại</span>: chọn lý do (đúng với bước hiện tại). Hồ sơ vào cột Loại/Hủy.</li>
+    <li><span class="btn l">Rút về dự thảo</span> / <span class="btn l">Tiếp tục xử lý</span>: tạm dừng một hồ sơ rồi mở lại sau.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section id="phong-van">
+  <div class="sec-h"><div class="num">7</div><h2>Chặng 4 · Phỏng vấn</h2></div>
+  <p class="sec-sub">Xếp lịch, gửi thông báo cho hội đồng, hội đồng chấm phiếu. Kết quả được hệ thống <b>tự tổng hợp</b>.</p>
+
+  <h3>Xếp lịch</h3>
+  <ol class="steps">
+    <li>Trên quá trình ứng tuyển <span class="st">Đạt (vòng hồ sơ)</span> (hoặc từ YCTD), bấm <span class="btn">Xếp lịch phỏng vấn</span>.</li>
+    <li>Chọn hình thức (Trực tiếp cần địa điểm, Online cần đường dẫn), ngày giờ, thời lượng, và <b>Hội đồng phỏng vấn</b> (ít nhất 1 người, thêm bớt thoải mái).
+      <span class="res">Ứng viên đã có buổi khác trùng giờ thì <b>bị chặn</b>. Địa điểm đang có buổi khác cùng giờ thì chỉ <b>cảnh báo đỏ</b>, vẫn lưu được.</span></li>
+  </ol>
+
+  <h3>Gửi thông báo &amp; tạo phiếu: bước không được quên</h3>
+  <ol class="steps">
+    <li>Trên lịch phỏng vấn bấm <span class="btn">Gửi thông báo &amp; tạo phiếu đánh giá</span>.
+      <span class="res">Một lần bấm làm 2 việc: gửi mail/thông báo cho hội đồng <b>và</b> tạo phiếu đánh giá cho từng thành viên.</span></li>
+  </ol>
+  <div class="callout stop"><b>Quên bấm thì sao?</b><p>Lịch sẽ <b>không đi tiếp</b> được và có cảnh báo đỏ “Chưa gửi thông báo”. Nút vẫn bấm được cả sau giờ phỏng vấn để cứu: lúc đó hạn nộp phiếu tính từ lúc bấm, nên hội đồng không bị “quá hạn oan”.</p></div>
+  <div class="callout warn"><b>Vị trí chưa có Mẫu phỏng vấn</b><p>Nếu vị trí ứng tuyển chưa được gắn Mẫu phỏng vấn nào (qua <b>Phạm vi áp dụng</b> của mẫu), hệ thống báo rõ và không cho gửi. Nhờ quản trị khai báo phạm vi cho mẫu phù hợp.</p></div>
+
+  <h3>Hội đồng chấm phiếu</h3>
+  <ol class="steps">
+    <li>Mỗi thành viên mở phiếu của mình (từ thông báo/email hoặc menu), chấm theo từng tiêu chí và bấm hoàn thành phiếu.</li>
+    <li>Hạn nộp mặc định <b>24 giờ sau giờ kết thúc</b> buổi phỏng vấn; hệ thống nhắc định kỳ (mặc định mỗi 12 giờ). Tuyển dụng có thể bấm <span class="btn l">Gửi nhắc phiếu phỏng vấn</span> trên quá trình ứng tuyển.</li>
+  </ol>
+
+  <h3>Hệ thống tự tổng hợp kết quả</h3>
+  <div class="grid2">
+    <div class="card"><h4>Lịch đi qua các trạng thái</h4>
+      <div class="lane"><span class="st b">Đã lên lịch</span><span class="ar">→</span><span class="st y">Chờ đánh giá</span><span class="ar">→</span><span class="st">Đã phỏng vấn</span></div>
+      <ul>
+        <li><b>Chờ đánh giá</b>: tự bật khi đã qua giờ kết thúc <i>và</i> đã gửi thông báo.</li>
+        <li><b>Đã phỏng vấn</b>: tự bật khi mọi phiếu đã nộp hoặc quá hạn, và đủ số phiếu tối thiểu.</li>
+      </ul></div>
+    <div class="card"><h4>Quy tắc tính kết quả</h4>
+      <ul>
+        <li>Phiếu <b>quá hạn</b> hoặc của người <b>vắng mặt</b> không được tính.</li>
+        <li>Chưa đủ <b>Số phiếu tối thiểu</b> (mặc định 1) thì hệ thống chờ và báo người phụ trách tuyển dụng, không tự đưa ra kết quả.</li>
+        <li>Lịch sử của lịch ghi rõ đã tổng hợp bao nhiêu phiếu, phiếu của ai quá hạn.</li>
+      </ul></div>
+  </div>
+  <p>Có kết quả, quá trình ứng tuyển tự chuyển <span class="st">Đạt phỏng vấn</span> (hiện nút <span class="btn">Tạo offer</span>) hoặc <span class="st r">Không đạt phỏng vấn</span> (có nút <span class="btn l">Gửi kết quả không đạt</span>).</p>
+
+  <h3>Nộp muộn: “Mở lại phiếu”</h3>
+  <p>Phiếu quá hạn bị khóa, thành viên không tự nộp được. Nếu cần nhận phiếu muộn:</p>
+  <ol class="steps">
+    <li>Mở lịch phỏng vấn, ở bảng <b>Hội đồng phỏng vấn</b> tìm dòng phiếu <span class="st r">Quá hạn</span>, bấm <span class="btn l">Mở lại phiếu</span>, nhập lý do (bắt buộc).
+      <span class="res">Phiếu về <span class="st y">Chưa hoàn thành</span> với hạn mới; thành viên nhận thông báo và nộp như bình thường. Lịch tạm về Chờ đánh giá rồi tự tổng hợp lại khi phiếu được nộp.</span></li>
+  </ol>
+  <p class="lane-note">Chỉ mở lại được khi ứng viên chưa sang bước sau (ví dụ chưa có Offer).</p>
+
+  <h3>Thay đổi buổi phỏng vấn</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:26%">Nút</th><th>Dùng khi</th></tr>
+    <tr><td><span class="btn l">Dời lịch</span></td><td>Đổi ngày giờ trước khi buổi phỏng vấn kết thúc. Sau đó bấm <b>Gửi thông báo cập nhật</b>.</td></tr>
+    <tr><td><span class="btn l">Ứng viên không đến</span></td><td>Sau giờ hẹn mà ứng viên vắng. Lịch thành <span class="st r">Ứng viên vắng mặt</span>; có thể xếp lại lịch khác.</td></tr>
+    <tr><td><span class="btn l">Hủy phỏng vấn</span></td><td>Không phỏng vấn nữa; chọn lý do. Muốn phỏng vấn lại thì tạo lịch mới.</td></tr>
+  </table></div>
+
+  <div class="callout info"><b>Dành cho quản trị: cấu hình Mẫu phỏng vấn</b>
+    <ul>
+      <li>Ba mẫu: <b>BM14</b> Back Office, <b>BM14.1</b> Showroom, <b>BM14.2</b> Giám sát trở lên.</li>
+      <li>Tab <b>Phạm vi áp dụng</b>: mẫu dùng cho đơn vị / nhóm chức vụ / chức danh / vị trí nào, có thứ tự ưu tiên.</li>
+      <li><b>Hạn hoàn thành phiếu (giờ)</b> và <b>Số phiếu tối thiểu để tổng hợp</b> đặt riêng được cho từng mẫu; để trống thì dùng cài đặt chung (24 giờ, 1 phiếu).</li>
+      <li>Mẫu không xóa được, chỉ <b>Lưu trữ</b> để giữ lịch sử.</li>
+    </ul></div>
+</section>
+
+<!-- 8 -->
+<section id="offer">
+  <div class="sec-h"><div class="num">8</div><h2>Chặng 5 · Offer</h2></div>
+  <p class="sec-sub">Lập Offer từ ứng viên đạt phỏng vấn, duyệt theo khung lương, gửi thư mời và ghi nhận phản hồi.</p>
+
+  <h3>Lập Offer</h3>
+  <ol class="steps">
+    <li>Trên quá trình ứng tuyển <span class="st">Đạt phỏng vấn</span>, bấm <span class="btn">Tạo offer</span>.
+      <span class="res">Thông tin ứng viên, vị trí, đơn vị, Ngạch và <b>P1 – Lương vị trí</b> tự lấy theo Ngạch (chỉ đọc).</span></li>
+    <li>Chọn <b>Loại offer</b>:
+      <ul>
+        <li><b>Offer thử việc</b> (mặc định): nhập số ngày thử việc (mặc định 60) và tỷ lệ lương thử việc (mặc định 90%).</li>
+        <li><b>Offer nhận việc chính thức (không qua thử việc)</b>: các trường thử việc tự ẩn.</li>
+      </ul></li>
+    <li>Nhập <b>Ngày bắt đầu làm việc</b>, P2, P3, phụ cấp, chọn <b>Mẫu thư mời</b> (Văn phòng / Showroom). Lưu.</li>
+  </ol>
+  <div class="formula">
+    <div><b>Lương chính thức</b> = P1 + P2</div>
+    <div><b>Tổng thu nhập (Gross)</b> = P1 + P2 + P3 + Phụ cấp</div>
+    <div><b>Lương thử việc</b> = (P1 + P2) × Tỷ lệ lương thử việc + Phụ cấp</div>
+  </div>
+  <p class="lane-note">P1: lương vị trí theo Ngạch · P2: thưởng ý thức chất lượng công việc · P3: thưởng KPIs/Dự án.</p>
+
+  <h3>Hai luồng duyệt Offer: theo khung lương</h3>
+  <div class="grid2">
+    <div class="card"><div class="tag">1 cấp</div><h4>Trong khung lương</h4>
+      <div class="lane"><span class="st">Trưởng phòng Tuyển dụng</span></div></div>
+    <div class="card hl"><div class="tag">3 cấp</div><h4>Vượt khung lương</h4>
+      <div class="lane"><span class="st">Trưởng phòng Tuyển dụng</span><span class="ar">→</span><span class="st">HRBP</span><span class="ar">→</span><span class="st">HRD</span></div></div>
+  </div>
+  <p>Bấm <span class="btn">Gửi duyệt</span>. Hệ thống chặn kèm thông báo nếu thiếu: Ngạch chưa có lương, chưa chọn mẫu thư, ngày bắt đầu ở quá khứ, hoặc ứng viên đã có Offer khác đang chạy. Người duyệt xem nhanh ở <span class="path">Offer › Offer đang chờ duyệt</span>.</p>
+
+  <h3>Gửi thư mời &amp; ghi nhận phản hồi</h3>
+  <ol class="steps">
+    <li>Duyệt xong, thư mời (kèm file PDF) tự gửi cho ứng viên.
+      <span class="res">Offer sang <span class="st y">Chờ xác nhận</span>, có Ngày gửi và Hạn phản hồi. Gửi lỗi thì bấm <span class="btn l">Gửi lại email Offer</span>.</span></li>
+    <li>Ứng viên trả lời, Tuyển dụng bấm <span class="btn">Ghi nhận phản hồi ứng viên</span> và chọn:
+      <ul>
+        <li><span class="st">Đồng ý</span>: ứng viên sang <span class="st">Chờ onboard</span>.</li>
+        <li><span class="st r">Từ chối</span>: chọn lý do; quá trình ứng tuyển bị loại.</li>
+        <li><span class="st y">Đàm phán lại</span>: ghi chú điều kiện, sửa Offer rồi gửi duyệt lại.</li>
+      </ul></li>
+  </ol>
+  <div class="callout tip"><b>Bấm nhầm phản hồi?</b><p>Dùng <span class="btn l">Hoàn tác phản hồi</span> để đưa Offer về Chờ xác nhận. Muốn bỏ hẳn Offer thì <span class="btn l">Hủy Offer</span> (bắt buộc lý do).</p></div>
+</section>
+
+<!-- 9 -->
+<section id="onboard">
+  <div class="sec-h"><div class="num">9</div><h2>Chặng 6 · Nhận việc</h2></div>
+  <p class="sec-sub">Nguyên tắc: <b>chưa đi làm thì vẫn là ứng viên</b>. Ngày đi làm thật mới tạo hồ sơ nhân sự và cấp mã nhân viên.</p>
+
+  <div class="grid2">
+    <div class="card"><div class="tag">Trước ngày đi làm</div><h4><span class="st">Chờ onboard</span></h4>
+      <ul>
+        <li>Theo dõi ở cột <b>Onboard</b> trên Kanban Quá trình ứng tuyển.</li>
+        <li>Chưa có hồ sơ nhân sự, chưa có mã nhân viên.</li>
+        <li><span class="btn l">Đổi ngày bắt đầu</span>: bắt buộc ngày mới và lý do, hệ thống lưu lịch sử.</li>
+        <li><span class="btn l">Hủy nhận việc</span>: ứng viên không đến, chọn lý do. Không phát sinh mã thừa.</li>
+      </ul></div>
+    <div class="card hl"><div class="tag">Ngày đi làm</div><h4><span class="btn">Xác nhận đi làm</span></h4>
+      <p>Bấm ngay trên quá trình ứng tuyển, nhập <b>ngày đi làm thực tế</b> (mặc định theo Offer, sửa được nếu đến lệch ngày). Một lần bấm, hệ thống:</p>
+      <ul>
+        <li>Tạo <b>hồ sơ nhân sự</b> với thông tin từ ứng viên và Offer.</li>
+        <li><b>Cấp mã nhân viên</b>.</li>
+        <li>Tính người này vào số đã tuyển của YCTD và vào định biên.</li>
+      </ul></div>
+  </div>
+
+  <h3>Tuyển lại người từng làm ở K&amp;G</h3>
+  <p>Khi bấm <b>Xác nhận đi làm</b>, hệ thống so CCCD (hoặc điện thoại, email, ngày sinh) với nhân viên cũ:</p>
+  <ul>
+    <li>Trùng người <b>đã nghỉ</b>: cảnh báo và cho <b>dùng lại hồ sơ cũ</b>. Lịch sử hợp đồng, quá trình làm việc cũ được giữ nguyên; vị trí và ngày đi làm cập nhật theo Offer mới.</li>
+    <li>Trùng người <b>đang làm việc</b>: chặn, báo rõ tên và mã nhân viên bị trùng.</li>
+  </ul>
+  <div class="callout warn"><b>Đi làm 1–2 ngày rồi nghỉ</b><p>Người này đã có mã nhân viên. HR xử lý theo luồng nghỉ việc như bình thường.</p></div>
+</section>
+
+<!-- 10 -->
+<section id="trang-thai">
+  <div class="sec-h"><div class="num">10</div><h2>Bảng trạng thái tra nhanh</h2></div>
+  <p class="sec-sub">Mỗi đối tượng có bộ trạng thái riêng. Chọn tab để xem.</p>
+  <div class="tabs" role="tablist">
+    <button class="on" data-t="t1">Yêu cầu tuyển dụng</button>
+    <button data-t="t2">Quá trình ứng tuyển</button>
+    <button data-t="t3">Lịch phỏng vấn</button>
+    <button data-t="t4">Phiếu đánh giá</button>
+    <button data-t="t5">Offer</button>
+  </div>
+  <div class="tabp on" id="t1"><div class="tbl"><table>
+    <tr><th style="width:30%">Trạng thái</th><th>Nghĩa là</th></tr>
+    <tr><td><span class="st k">Dự thảo</span></td><td>Đang soạn, chưa trình.</td></tr>
+    <tr><td><span class="st y">Chờ duyệt</span></td><td>Đang chờ người duyệt hiện tại.</td></tr>
+    <tr><td><span class="st">Đã duyệt</span></td><td>Duyệt xong, chờ Tuyển dụng tiếp nhận.</td></tr>
+    <tr><td><span class="st b">Đang tuyển</span></td><td>Đã tiếp nhận và phân công, đang tìm người.</td></tr>
+    <tr><td><span class="st k">Hoàn tất</span></td><td>Đã đủ số người xác nhận đi làm.</td></tr>
+    <tr><td><span class="st r">Bị từ chối</span></td><td>Một cấp từ chối; sửa và trình lại được.</td></tr>
+    <tr><td><span class="st r">Dừng/Hủy</span></td><td>Không tuyển nữa, suất định biên được trả lại.</td></tr>
+  </table></div></div>
+  <div class="tabp" id="t2"><div class="tbl"><table>
+    <tr><th style="width:18%">Giai đoạn</th><th>Trạng thái chi tiết</th></tr>
+    <tr><td><b>Mới</b></td><td><span class="st k">Dự thảo</span> <span class="st k">Mới</span></td></tr>
+    <tr><td><b>Sơ tuyển</b></td><td><span class="st">Đạt (vòng hồ sơ)</span></td></tr>
+    <tr><td><b>Phỏng vấn</b></td><td><span class="st b">Chờ phỏng vấn</span> <span class="st y">Chờ đánh giá</span> <span class="st">Đạt phỏng vấn</span> <span class="st r">Không đạt phỏng vấn</span></td></tr>
+    <tr><td><b>Offer</b></td><td><span class="st y">Chờ duyệt Offer</span> <span class="st r">Offer bị từ chối</span> <span class="st b">Chờ xác nhận Offer</span> <span class="st y">Đàm phán lại</span></td></tr>
+    <tr><td><b>Onboard</b></td><td><span class="st">Chờ onboard</span> <span class="st">Đã nhận việc</span></td></tr>
+    <tr><td><b>Loại/Hủy</b></td><td><span class="st r">Loại/Hủy</span></td></tr>
+  </table></div></div>
+  <div class="tabp" id="t3"><div class="tbl"><table>
+    <tr><th style="width:30%">Trạng thái lịch</th><th>Nghĩa là</th></tr>
+    <tr><td><span class="st b">Đã lên lịch</span></td><td>Chưa diễn ra, hoặc đã qua giờ nhưng chưa gửi thông báo (có cảnh báo đỏ).</td></tr>
+    <tr><td><span class="st y">Chờ đánh giá</span></td><td>Đã phỏng vấn xong, đã gửi thông báo, đang chờ hội đồng nộp phiếu.</td></tr>
+    <tr><td><span class="st">Đã phỏng vấn</span></td><td>Hệ thống đã tổng hợp xong kết quả.</td></tr>
+    <tr><td><span class="st r">Ứng viên vắng mặt</span></td><td>Ứng viên không đến.</td></tr>
+    <tr><td><span class="st r">Đã hủy</span></td><td>Buổi phỏng vấn bị hủy.</td></tr>
+  </table></div></div>
+  <div class="tabp" id="t4"><div class="tbl"><table>
+    <tr><th style="width:30%">Trạng thái phiếu</th><th>Nghĩa là</th></tr>
+    <tr><td><span class="st y">Chưa hoàn thành</span></td><td>Thành viên chưa nộp.</td></tr>
+    <tr><td><span class="st b">Đã hoàn thành</span></td><td>Đã nộp, chờ tổng hợp.</td></tr>
+    <tr><td><span class="st">Đã tổng hợp</span></td><td>Đã được tính vào kết quả.</td></tr>
+    <tr><td><span class="st r">Quá hạn</span></td><td>Hết hạn chưa nộp, bị khóa; Tuyển dụng có thể Mở lại phiếu.</td></tr>
+    <tr><td><span class="st k">Vắng mặt</span></td><td>Thành viên không tham gia buổi phỏng vấn.</td></tr>
+  </table></div></div>
+  <div class="tabp" id="t5"><div class="tbl"><table>
+    <tr><th style="width:30%">Trạng thái Offer</th><th>Nghĩa là</th></tr>
+    <tr><td><span class="st k">Dự thảo</span></td><td>Đang soạn.</td></tr>
+    <tr><td><span class="st y">Chờ duyệt</span></td><td>Đang đi luồng duyệt.</td></tr>
+    <tr><td><span class="st">Đã duyệt</span></td><td>Duyệt xong, đang gửi thư.</td></tr>
+    <tr><td><span class="st b">Chờ xác nhận</span></td><td>Đã gửi thư, chờ ứng viên trả lời.</td></tr>
+    <tr><td><span class="st">Đồng ý</span></td><td>Ứng viên nhận Offer.</td></tr>
+    <tr><td><span class="st y">Đàm phán lại</span></td><td>Ứng viên muốn điều chỉnh; sửa và duyệt lại.</td></tr>
+    <tr><td><span class="st r">Bị từ chối</span> / <span class="st r">Ứng viên từ chối</span></td><td>Người duyệt từ chối / ứng viên không nhận.</td></tr>
+    <tr><td><span class="st r">Đã hủy</span></td><td>Offer bị hủy, có lý do.</td></tr>
+  </table></div></div>
+</section>
+
+<!-- 11 -->
+<section id="hoi-dap">
+  <div class="sec-h"><div class="num">11</div><h2>Hỏi đáp nhanh</h2></div>
+  <p class="sec-sub">Những câu hay gặp khi mới dùng.</p>
+  <details><summary>Tôi lập YCTD nhưng không thấy nút Trình duyệt?</summary><div>Tài khoản của bạn cần có tên trong mục <b>Người khởi tạo</b> của luồng duyệt tương ứng. Nhờ quản trị kiểm tra ở <span class="path">Cấu hình › Yêu cầu tuyển dụng › Cấu hình phê duyệt</span>.</div></details>
+  <details><summary>Vì sao YCTD của tôi bị tính “Ngoài định biên”?</summary><div>Đơn vị chưa có kế hoạch định biên cho thời điểm Ngày cần, hoặc vị trí đã hết suất trống (đã có người làm hoặc YCTD khác đang giữ suất). Xem tab <b>Định biên</b> trên phiếu để biết số liệu cụ thể.</div></details>
+  <details><summary>Ứng viên nộp 2 vị trí thì nhập thế nào?</summary><div>Chỉ một <b>Hồ sơ ứng viên</b>, tạo 2 <b>Quá trình ứng tuyển</b> gắn 2 YCTD khác nhau. Hệ thống không cho cùng một ứng viên ứng tuyển trùng cùng một YCTD đang chạy.</div></details>
+  <details><summary>Hội đồng chưa nhận được phiếu đánh giá?</summary><div>Kiểm tra lịch đã bấm <b>Gửi thông báo &amp; tạo phiếu đánh giá</b> chưa. Xem bảng <b>Nhật ký gửi</b> trên lịch; người gửi lỗi thì bấm <b>Gửi lại cho người thất bại</b>.</div></details>
+  <details><summary>Một thành viên hội đồng quên nộp phiếu, có chờ mãi không?</summary><div>Không. Hết hạn, phiếu đó thành <b>Quá hạn</b> và hệ thống tự tổng hợp các phiếu còn lại (nếu đủ số phiếu tối thiểu). Muốn nhận phiếu muộn thì dùng <b>Mở lại phiếu</b>.</div></details>
+  <details><summary>Ứng viên đồng ý Offer nhưng đến ngày không đi làm?</summary><div>Bấm <b>Hủy nhận việc</b> trên quá trình ứng tuyển. Vì chưa có hồ sơ nhân sự nên không có mã nhân viên nào bị thừa.</div></details>
+  <details><summary>Người phụ trách tuyển dụng nghỉ việc, ứng viên của họ đi đâu?</summary><div>Trưởng phòng Tuyển dụng bấm <b>Đổi người phụ trách</b> trên dòng phân công. Ứng viên đang xử lý chuyển sang người mới, YCTD giữ nguyên.</div></details>
+  <details><summary>Nhân viên được tạo trực tiếp ở Hồ sơ nhân sự có theo luồng này không?</summary><div>Không. Hướng dẫn này chỉ áp dụng cho nhân viên đi từ Tuyển dụng. Tạo nhân viên trực tiếp bằng nút Mới ở Hồ sơ nhân sự giữ cách làm hiện tại.</div></details>
+</section>
+
+<footer>K&amp;G HRM · Hướng dẫn sử dụng phân hệ Tuyển dụng · Dữ liệu trên dev-kg.vdx.vn là dữ liệu thử, không dùng cho vận hành.</footer>
+</main>
+</div>
+
+<button class="totop" id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+(function(){
+  // tabs
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var box=b.closest('section');
+      box.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+      box.querySelectorAll('.tabp').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)});
+    });
+  });
+  // toc highlight
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    document.getElementById('totop').classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn Định biên – K&amp;G HRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#06392A; --g800:#0A4A35; --g700:#0F5C42; --g600:#167452; --g500:#1F8A62;
+  --g100:#E3F1EA; --g50:#F2F8F4;
+  --gold:#C9A24B; --gold50:#FBF5E6;
+  --ink:#16231D; --ink2:#43534B; --ink3:#6B7A72; --line:#DCE6E0; --bg:#F7FAF8; --card:#FFFFFF;
+  --red:#B42318; --red50:#FDECEA; --amber:#9A6700; --amber50:#FFF6DB; --blue:#1D5FA8; --blue50:#E8F1FB;
+  --r:14px; --shadow:0 1px 2px rgba(6,57,42,.06),0 6px 20px rgba(6,57,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--g600)}
+b,strong{font-weight:600;color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,rgba(201,162,75,.25),transparent 60%),linear-gradient(135deg,var(--g900),var(--g700) 60%,var(--g600));color:#fff;padding:44px max(20px,env(safe-area-inset-left,0px)) 88px}
+.hero-in{max-width:1180px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase;opacity:.95}
+.brand .dot{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--g800);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:0}
+.hero h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:18px 0 12px;font-weight:800;letter-spacing:-.01em}
+.hero p.lead{max-width:760px;font-size:17px;opacity:.92;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1180px;margin:-56px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.toc{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 10px;max-height:calc(100vh - 32px);overflow:auto}
+nav.toc .t{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;padding:4px 10px 8px}
+nav.toc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink2);padding:7px 10px;border-radius:9px;font-size:14px;font-weight:500}
+nav.toc a .n{width:22px;height:22px;flex:none;border-radius:7px;background:var(--g50);color:var(--g700);display:grid;place-items:center;font-size:11.5px;font-weight:700}
+nav.toc a:hover{background:var(--g50);color:var(--g800)}
+nav.toc a.on{background:var(--g700);color:#fff}
+nav.toc a.on .n{background:rgba(255,255,255,.2);color:#fff}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px 32px;margin-bottom:22px;scroll-margin-top:16px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sec-h .num{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--g700),var(--g500));color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.sec-h h2{margin:0;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--ink3);margin:0 0 20px 56px;font-size:14.5px}
+h3{font-size:17.5px;margin:26px 0 10px;font-weight:700;color:var(--g800)}
+h4{font-size:15.5px;margin:18px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+
+/* ---------- COMPONENTS ---------- */
+.btn{display:inline-block;background:var(--g700);color:#fff;border-radius:6px;padding:1px 8px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn.l{background:#fff;color:var(--g700);border:1px solid var(--g500)}
+.st{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--g100);color:var(--g800);white-space:nowrap}
+.st.y{background:var(--amber50);color:var(--amber)}
+.st.r{background:var(--red50);color:var(--red)}
+.st.b{background:var(--blue50);color:var(--blue)}
+.st.k{background:#EEF1EF;color:var(--ink2)}
+.path{font-family:inherit;background:var(--g50);border:1px solid var(--g100);border-radius:6px;padding:1px 8px;font-size:13.5px;color:var(--g800);font-weight:500;white-space:nowrap}
+
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.flow .s{position:relative;background:var(--g50);border:1px solid var(--g100);border-radius:12px;padding:14px 12px 12px}
+.flow .s .i{width:30px;height:30px;border-radius:9px;background:var(--g700);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-bottom:8px}
+.flow .s b{display:block;font-size:14px;line-height:1.3;margin-bottom:4px}
+.flow .s span{font-size:12.5px;color:var(--ink3);line-height:1.4;display:block}
+.flow .s:not(:last-child)::after{content:"";position:absolute;right:-9px;top:26px;width:8px;height:8px;border-top:2px solid var(--g500);border-right:2px solid var(--g500);transform:rotate(45deg)}
+
+.callout{border-radius:12px;padding:14px 16px 14px 48px;margin:14px 0;position:relative;font-size:14.8px}
+.callout::before{position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.callout b:first-child{display:block;margin-bottom:2px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.tip{background:var(--g50);border:1px solid var(--g100)} .tip::before{content:"✓";background:var(--g600)}
+.warn{background:var(--amber50);border:1px solid #F3DFA2} .warn::before{content:"!";background:#C08A00}
+.stop{background:var(--red50);border:1px solid #F5C2BD} .stop::before{content:"✕";background:var(--red)}
+.info{background:var(--blue50);border:1px solid #C9DCF3} .info::before{content:"i";background:var(--blue)}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px}
+.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:var(--g100);color:var(--g800);font-weight:700;display:grid;place-items:center;font-size:13px}
+.steps .res{display:block;margin-top:6px;font-size:14px;color:var(--g700);background:var(--g50);border-radius:8px;padding:6px 10px}
+.steps .res::before{content:"→ Kết quả: ";font-weight:600}
+
+.tbl{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.3px;min-width:560px}
+th{background:var(--g800);color:#fff;text-align:left;font-weight:600;padding:10px 12px;font-size:13.5px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#FAFCFB}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;min-width:0}
+.card h4{margin-top:0;display:flex;align-items:center;gap:8px}
+.card .tag{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--g600)}
+.card.hl{border-color:var(--g500);background:linear-gradient(180deg,var(--g50),#fff)}
+
+.lane{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.lane .ar{color:var(--g500);font-weight:700}
+.lane-note{font-size:13px;color:var(--ink3);margin:2px 0 14px}
+
+.formula{background:var(--g900);color:#fff;border-radius:12px;padding:16px 18px;font-size:15px;margin:12px 0}
+.formula div{margin:4px 0}
+.formula b{color:#F4D58D}
+
+details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g600);font-weight:700;font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding:0 16px 14px;color:var(--ink2)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--g700);border-color:var(--g700);color:#fff}
+.tabp{display:none}.tabp.on{display:block}
+
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:18px;width:44px;height:44px;border-radius:12px;background:var(--g700);color:#fff;border:0;box-shadow:var(--shadow);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc .t{width:100%}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow .s:nth-child(3)::after{display:none}
+}
+@media (max-width:640px){
+  section{padding:22px 18px}
+  .sec-sub{margin-left:0}
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .s::after{display:none}
+  nav.toc a{font-size:13px;padding:6px 8px}
+}
+@media print{nav.toc,.totop{display:none}.wrap{display:block;margin-top:0}.hero{padding-bottom:30px}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand"><span class="dot">K&amp;G</span> K&amp;G HRM · Phân hệ Định biên</div>
+    <h1>Hướng dẫn sử dụng Định biên<br>từ A đến Z</h1>
+    <p class="lead">Định biên trả lời một câu hỏi: mỗi vị trí, mỗi tháng, công ty được phép có bao nhiêu người. Trang này hướng dẫn từ lúc lập kế hoạch năm, qua phê duyệt, điều chỉnh khi đang chạy, đến cách đọc báo cáo “còn bao nhiêu suất để tuyển”.</p>
+    <div class="chips">
+      <span class="chip">Môi trường: dev-kg.vdx.vn</span>
+      <span class="chip">Cập nhật: 25/12/2026</span>
+      <span class="chip">Dành cho: HRBP · HRD · BOD · Tuyển dụng · Quản lý đơn vị</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">Mục lục</div>
+  <a href="#tong-quan"><span class="n">1</span>Bức tranh tổng thể</a>
+  <a href="#vai-tro"><span class="n">2</span>Ai làm gì</a>
+  <a href="#menu"><span class="n">3</span>Tìm chức năng ở đâu</a>
+  <a href="#cau-hinh"><span class="n">4</span>Cấu hình ban đầu</a>
+  <a href="#ke-hoach"><span class="n">5</span>Lập kế hoạch</a>
+  <a href="#duyet"><span class="n">6</span>Duyệt &amp; hiệu lực</a>
+  <a href="#dieu-chinh"><span class="n">7</span>Phiếu điều chỉnh</a>
+  <a href="#hoan-tac"><span class="n">8</span>Phiếu hoàn tác</a>
+  <a href="#ke-thua"><span class="n">9</span>Kế thừa năm sau</a>
+  <a href="#bao-cao"><span class="n">10</span>Báo cáo</a>
+  <a href="#trang-thai"><span class="n">11</span>Bảng trạng thái</a>
+  <a href="#hoi-dap"><span class="n">12</span>Hỏi đáp nhanh</a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="tong-quan">
+  <div class="sec-h"><div class="num">1</div><h2>Bức tranh tổng thể</h2></div>
+  <p class="sec-sub">Mỗi công ty có một Kế hoạch định biên cho mỗi năm. Kế hoạch đã duyệt là căn cứ để tuyển người.</p>
+  <div class="flow">
+    <div class="s"><div class="i">1</div><b>Lập kế hoạch</b><span>HRBP nhập số người theo vị trí, theo tháng</span></div>
+    <div class="s"><div class="i">2</div><b>Phê duyệt</b><span>HRBP → HRD (→ BOD nếu có Level ≥ 5)</span></div>
+    <div class="s"><div class="i">3</div><b>Hiệu lực</b><span>Số liệu khóa, dùng cho Tuyển dụng</span></div>
+    <div class="s"><div class="i">4</div><b>Điều chỉnh</b><span>Tăng/giảm bằng Phiếu điều chỉnh</span></div>
+    <div class="s"><div class="i">5</div><b>Hoàn tác</b><span>Đảo phiếu đã duyệt bằng Phiếu hoàn tác</span></div>
+    <div class="s"><div class="i">6</div><b>Kế thừa</b><span>Tạo kế hoạch năm sau từ tháng 12</span></div>
+  </div>
+  <div class="callout info"><b>Ba điều cần nhớ</b>
+    <ul>
+      <li><b>Số định biên</b> được nhập theo từng <b>Vị trí</b> (vị trí gắn với một đơn vị) và từng <b>tháng</b>. Ô trống nghĩa là chưa có số; số <b>0</b> nghĩa là không bố trí người.</li>
+      <li>Kế hoạch đã duyệt <b>không sửa trực tiếp được</b>. Muốn thay đổi số thì lập <b>Phiếu điều chỉnh</b>.</li>
+      <li>Số nào cũng có <b>dấu vết</b>: tháng đã điều chỉnh ghi mã phiếu, mọi lần duyệt ghi vào lịch sử phê duyệt.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="vai-tro">
+  <div class="sec-h"><div class="num">2</div><h2>Ai làm gì</h2></div>
+  <p class="sec-sub">Mỗi người chỉ cần nắm phần việc của mình.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:24%">Vai trò</th><th>Việc chính</th></tr>
+    <tr><td><b>HRBP</b></td><td>Lập Kế hoạch định biên, lập Phiếu điều chỉnh và Phiếu hoàn tác, duyệt cấp 1.</td></tr>
+    <tr><td><b>Giám đốc Nhân sự (HRD)</b></td><td>Duyệt cấp 2. Với chứng từ chỉ gồm vị trí Level ≤ 4, HRD là cấp duyệt cuối.</td></tr>
+    <tr><td><b>Ban Giám đốc (BOD)</b></td><td>Duyệt cấp cuối khi chứng từ có vị trí Level ≥ 5.</td></tr>
+    <tr><td><b>Tuyển dụng / Quản lý đơn vị</b></td><td>Xem báo cáo <b>Sử dụng định biên</b> để biết vị trí còn bao nhiêu suất trước khi lập Yêu cầu tuyển dụng.</td></tr>
+    <tr><td><b>Quản trị hệ thống</b></td><td>Khai báo Lý do điều chỉnh, các cấp phê duyệt, cấu hình luồng duyệt, Cấp đơn vị.</td></tr>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section id="menu">
+  <div class="sec-h"><div class="num">3</div><h2>Tìm chức năng ở đâu</h2></div>
+  <p class="sec-sub">Tất cả nằm trong ứng dụng <b>Quản lý tổ chức</b>.</p>
+  <div class="grid2">
+    <div class="card"><div class="tag">Định biên</div>
+      <ul>
+        <li><span class="path">Định biên › Kế hoạch định biên</span>: lập, duyệt, điều chỉnh, kế thừa.</li>
+        <li><span class="path">Định biên › Sử dụng định biên</span>: còn bao nhiêu suất.</li>
+        <li><span class="path">Định biên › Tổng hợp theo đơn vị</span>.</li>
+        <li><span class="path">Định biên › Chi tiết định biên</span>: tra từng dòng của mọi kế hoạch.</li>
+        <li><span class="path">Định biên › Phiếu điều chỉnh định biên</span>.</li>
+      </ul></div>
+    <div class="card"><div class="tag">Báo cáo &amp; Cấu hình</div>
+      <ul>
+        <li><span class="path">Báo cáo › Định biên so với thực tế</span>.</li>
+        <li><span class="path">Báo cáo › Định biên bình quân năm</span>.</li>
+        <li><span class="path">Cấu hình › Định biên › Lý do điều chỉnh định biên</span>.</li>
+        <li><span class="path">Cấu hình › Phân quyền duyệt › Các cấp phê duyệt</span> và <span class="path">Cấu hình phê duyệt</span>.</li>
+        <li><span class="path">Cấu hình › Tổ chức › Cấp đơn vị</span>.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="cau-hinh">
+  <div class="sec-h"><div class="num">4</div><h2>Cấu hình ban đầu</h2></div>
+  <p class="sec-sub">Làm một lần trước khi lập kế hoạch. Người dùng thông thường có thể bỏ qua mục này.</p>
+
+  <h3>Lý do điều chỉnh</h3>
+  <p>Mỗi Phiếu điều chỉnh phải chọn một lý do. Mỗi lý do có <b>Mã</b>, <b>Tên</b> và <b>Chiều điều chỉnh</b> (Tăng, Giảm hoặc Cả hai).</p>
+  <div class="tbl"><table>
+    <tr><th>Lý do có sẵn</th><th style="width:22%">Chiều</th></tr>
+    <tr><td>Mở rộng kinh doanh · Mở cửa hàng/đơn vị mới</td><td><span class="st">Tăng</span></td></tr>
+    <tr><td>Tự động hóa · Đóng cửa hàng/giải thể đơn vị</td><td><span class="st r">Giảm</span></td></tr>
+    <tr><td>Tái cơ cấu · Khác</td><td><span class="st b">Cả hai</span></td></tr>
+    <tr><td>Hoàn tác điều chỉnh</td><td><span class="st k">Hệ thống dùng riêng cho Phiếu hoàn tác</span></td></tr>
+  </table></div>
+  <p class="lane-note">Không lưu được lý do thiếu Mã, Tên, Chiều điều chỉnh, hoặc trùng Mã đã có.</p>
+
+  <h3>Luồng phê duyệt: chọn theo Level cao nhất</h3>
+  <div class="grid2">
+    <div class="card"><div class="tag">Level cao nhất ≤ 4</div><h4>2 cấp</h4>
+      <div class="lane"><span class="st">HRBP</span><span class="ar">→</span><span class="st">HRD</span></div></div>
+    <div class="card hl"><div class="tag">Có vị trí Level ≥ 5</div><h4>3 cấp</h4>
+      <div class="lane"><span class="st">HRBP</span><span class="ar">→</span><span class="st">HRD</span><span class="ar">→</span><span class="st">BOD</span></div></div>
+  </div>
+  <p>Áp dụng chung cho <b>Kế hoạch định biên</b>, <b>Phiếu điều chỉnh</b> và <b>Phiếu hoàn tác</b>. Chỉ cần <b>một</b> vị trí Level ≥ 5 trong chứng từ (kể cả dòng giảm) là chứng từ đi đủ 3 cấp.</p>
+  <div class="callout warn"><b>Đừng tạo thêm cấu hình trùng</b><p>Hệ thống đã có sẵn 4 cấu hình (Kế hoạch và Phiếu điều chỉnh, mỗi loại 2 mức Level). Tạo thêm cấu hình cùng điều kiện sẽ làm hệ thống chọn sai luồng.</p></div>
+
+  <h3>Cấp đơn vị</h3>
+  <p>Cơ cấu K&amp;G có 7 cấp: <b>Hội đồng quản trị · Ban điều hành · Ban điều hành công ty con · Khối/Ban · Phòng ban/Kênh · Bộ phận/Khu vực/Tổ · Nhóm/Điểm bán</b>. Mọi đơn vị phải được gán Cấp đơn vị trước khi lập định biên; đơn vị chưa có cấp sẽ bị chặn khi thêm dòng mới.</p>
+</section>
+
+<!-- 5 -->
+<section id="ke-hoach">
+  <div class="sec-h"><div class="num">5</div><h2>Lập Kế hoạch định biên</h2></div>
+  <p class="sec-sub">Mỗi công ty một kế hoạch mỗi năm. Hệ thống điền sẵn mọi vị trí, người lập chỉ việc nhập số.</p>
+
+  <h3>Tạo kế hoạch</h3>
+  <ol class="steps">
+    <li>Vào <span class="path">Định biên › Kế hoạch định biên</span>, bấm <span class="btn">Mới</span>.</li>
+    <li>Chọn <b>Công ty</b> và <b>Năm</b>. Người lập mặc định là người đang đăng nhập.
+      <span class="res">Tab <b>Chi tiết định biên</b> tự điền sẵn toàn bộ vị trí đang hoạt động của công ty, kèm Cấp đơn vị, các cột cơ cấu, Đơn vị, Nhóm vị trí, Chức danh, Level.</span></li>
+    <li>Bấm <span class="btn">Lưu</span>.
+      <span class="res">Kế hoạch ở <span class="st k">Dự thảo</span>; Mã (ví dụ DB-1-2027), Tên và thời gian hiệu lực 01/01 – 31/12 tự sinh.</span></li>
+  </ol>
+  <div class="callout stop"><b>Hệ thống chặn</b><ul>
+    <li>Thiếu Công ty hoặc Năm.</li>
+    <li>Công ty đã có kế hoạch cùng năm (trừ kế hoạch đã hủy).</li>
+    <li>Một vị trí xuất hiện 2 dòng trong cùng kế hoạch; vị trí không thuộc công ty của kế hoạch.</li>
+    <li>Số định biên âm.</li>
+  </ul></div>
+
+  <h3>Nhập số: quy tắc tự điền</h3>
+  <p>Hệ thống giúp nhập nhanh: <b>nhập một tháng, các tháng sau tự điền theo</b>, và dừng lại trước tháng đã nhập tay.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:34%">Bạn làm gì</th><th>Hệ thống làm gì</th></tr>
+    <tr><td>Nhập Tháng 1 = 2</td><td>Tháng 2 đến Tháng 12 tự điền 2.</td></tr>
+    <tr><td>Bỏ trống đầu năm, nhập Tháng 7 = 1</td><td>Tháng 1–6 vẫn trống; Tháng 7–12 tự điền 1.</td></tr>
+    <tr><td>Đã nhập tay T6 = 4, sau đó sửa T1 = 3</td><td>T2–T5 đổi thành 3; T6–T12 giữ 4 vì T6 đã nhập tay.</td></tr>
+    <tr><td>Xóa số ở một tháng</td><td>Chỉ tháng đó trống; các tháng sau không đổi.</td></tr>
+    <tr><td>Nhập 0</td><td>Các tháng sau tự điền 0 (0 là số hợp lệ: không bố trí người).</td></tr>
+  </table></div>
+  <div class="formula">
+    <div><b>Bình quân</b> = Tổng các tháng có số ÷ Số tháng có số</div>
+    <div style="opacity:.85;font-size:14px">Tháng có số 0 vẫn được tính; tháng trống thì bỏ qua. Dòng trống cả năm thì Bình quân để trống.</div>
+  </div>
+  <p>Tab <b>Tổng hợp theo đơn vị</b> cộng số của các vị trí trực tiếp thuộc từng đơn vị, theo từng tháng.</p>
+
+  <h3>Nhập / xuất Excel</h3>
+  <p>Với kế hoạch hàng trăm dòng, dùng <b>Xuất</b> ở màn hình danh sách Kế hoạch định biên (biểu tượng ⚙ cạnh tiêu đề) để lấy file, điền số trên Excel, rồi <b>Nhập</b> lại. Mỗi dòng file là một dòng Chi tiết định biên; thông tin kế hoạch (Công ty, Năm) chỉ điền ở dòng đầu.</p>
+</section>
+
+<!-- 6 -->
+<section id="duyet">
+  <div class="sec-h"><div class="num">6</div><h2>Duyệt kế hoạch &amp; trạng thái hiệu lực</h2></div>
+  <p class="sec-sub">Gửi duyệt, duyệt theo Level, rồi kế hoạch tự có hiệu lực theo năm.</p>
+  <ol class="steps">
+    <li>Người lập bấm <span class="btn">Gửi duyệt</span>.
+      <span class="res">Kế hoạch sang <span class="st y">Chờ duyệt</span>, số liệu bị khóa. Kế hoạch chưa có số nào thì <b>không gửi được</b> (chỉ cần một tháng có số, kể cả 0).</span></li>
+    <li>Người duyệt hiện tại bấm <span class="btn">Phê duyệt</span>.
+      <span class="res">Sau cấp đầu, kế hoạch <span class="st b">Đang duyệt</span>; sau cấp cuối, <span class="st">Đã duyệt</span> và có Ngày duyệt.</span></li>
+    <li>Không đồng ý: bấm <span class="btn l">Từ chối</span>, <b>bắt buộc lý do</b>.
+      <span class="res">Kế hoạch <span class="st r">Bị từ chối</span>; người lập sửa rồi Gửi duyệt lại, lịch sử các lần duyệt vẫn giữ.</span></li>
+  </ol>
+
+  <h3>Trạng thái hiệu lực</h3>
+  <div class="grid3">
+    <div class="card"><h4><span class="st k">Chưa hiệu lực</span></h4><p>Đã duyệt, năm kế hoạch chưa tới. Vẫn hủy được.</p></div>
+    <div class="card hl"><h4><span class="st">Đang hiệu lực</span></h4><p>Năm hiện tại. Lập Phiếu điều chỉnh và Kế thừa sang kỳ sau được. Không hủy được.</p></div>
+    <div class="card"><h4><span class="st r">Hết hiệu lực</span></h4><p>Năm đã qua. Chỉ xem.</p></div>
+  </div>
+
+  <h3>Hủy và xóa kế hoạch</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:24%">Thao tác</th><th>Khi nào được làm</th></tr>
+    <tr><td><span class="btn l">Hủy kế hoạch</span></td><td>Kế hoạch Dự thảo, Bị từ chối, hoặc Đã duyệt nhưng Chưa hiệu lực. <b>Bắt buộc lý do.</b> Hủy xong có thể tạo lại kế hoạch cùng công ty, cùng năm (mã mới có hậu tố, ví dụ DB-1-2038-02).</td></tr>
+    <tr><td><b>Xóa</b> (menu Thao tác)</td><td>Chỉ Dự thảo chưa từng gửi duyệt. Kế hoạch đã duyệt không xóa được.</td></tr>
+  </table></div>
+</section>
+
+<!-- 7 -->
+<section id="dieu-chinh">
+  <div class="sec-h"><div class="num">7</div><h2>Phiếu điều chỉnh định biên</h2></div>
+  <p class="sec-sub">Cách duy nhất để thay đổi số của kế hoạch đã duyệt. Số chỉ đổi khi phiếu được duyệt xong.</p>
+
+  <h3>Lập phiếu</h3>
+  <ol class="steps">
+    <li>Mở kế hoạch <span class="st">Đã duyệt</span> (chưa hết hiệu lực), bấm <span class="btn">Phiếu điều chỉnh mới</span>.
+      <span class="res">Công ty, Kế hoạch định biên tự điền.</span></li>
+    <li>Chọn <b>Người lập</b> và <b>Lý do điều chỉnh</b>.</li>
+    <li>Thêm dòng: chọn <b>Vị trí</b>, khoảng tháng <b>Từ – Đến</b>, nhập <b>Định biên mới</b>.
+      <span class="res">Đơn vị, Level, Định biên cũ tự điền; <b>Chênh lệch</b> dương là tăng, âm là giảm. Phần <b>Xem trước</b> cho thấy số sau khi duyệt.</span></li>
+    <li>Bấm <span class="btn">Lưu</span>, xem tab <b>So sánh theo tháng</b> (số cũ, số mới từng tháng).
+      <span class="res">Phiếu ở <span class="st k">Dự thảo</span>, còn sửa, xóa được.</span></li>
+  </ol>
+  <p>Có thể thêm cả vị trí chưa có dòng trong kế hoạch: khi phiếu được duyệt, hệ thống thêm dòng mới vào kế hoạch.</p>
+
+  <h3>Hệ thống kiểm tra gì</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:38%">Trường hợp</th><th>Hệ thống làm gì</th></tr>
+    <tr><td>Thiếu Người lập / Lý do; số âm; Từ lớn hơn Đến</td><td><span class="st r">Chặn lưu</span></td></tr>
+    <tr><td>Chọn lý do “Hoàn tác điều chỉnh” trên phiếu thường</td><td><span class="st r">Không cho chọn</span></td></tr>
+    <tr><td>Tháng bắt đầu đã qua; hoặc trùng Vị trí + khoảng tháng với phiếu khác đang chờ</td><td><span class="st y">Cảnh báo ngay khi nhập</span>, cho lưu nháp nhưng <b>chặn Gửi duyệt</b>.</td></tr>
+    <tr><td>Định biên mới thấp hơn mức đang dùng (Đang làm + Đã nhận Offer + Điều chuyển đến)</td><td><span class="st y">Cảnh báo “Thấp hơn mức sử dụng”</span>, vẫn lưu và gửi duyệt được.</td></tr>
+  </table></div>
+
+  <h3>Duyệt phiếu</h3>
+  <ol class="steps">
+    <li>Bấm <span class="btn">Gửi duyệt</span>. <span class="res">Phiếu <span class="st y">Chờ duyệt</span>, khóa nội dung; số kế hoạch <b>chưa</b> đổi.</span></li>
+    <li>Các cấp bấm <span class="btn">Phê duyệt</span> theo Level cao nhất của phiếu (2 hoặc 3 cấp).
+      <span class="res">Sau cấp cuối: phiếu <span class="st">Đã duyệt</span>; số các tháng trong phiếu được ghi vào kế hoạch, các tháng khác giữ nguyên; cột <b>Tháng đã điều chỉnh</b> ghi mã phiếu.</span></li>
+    <li>Không đồng ý: <span class="btn l">Từ chối</span> (bắt buộc lý do). Người lập sửa và gửi duyệt lại.</li>
+  </ol>
+  <div class="callout warn"><b>Hủy phiếu</b><p>Chỉ hủy được phiếu <b>Dự thảo</b> hoặc <b>Bị từ chối</b> (bắt buộc lý do). Phiếu đã duyệt không hủy trực tiếp: dùng <b>Phiếu hoàn tác</b>.</p></div>
+  <div class="callout info"><b>Ví dụ</b><p>Kế hoạch 2026, Chuyên viên HCNS tháng 12 = 1. Phiếu: Từ 12/2026 đến 12/2026, Định biên mới = 3, lý do Mở rộng kinh doanh. Chênh lệch +2. Vị trí Level 2 nên duyệt HRBP → HRD. Sau HRD duyệt, kế hoạch tháng 12 = 3.</p></div>
+</section>
+
+<!-- 8 -->
+<section id="hoan-tac">
+  <div class="sec-h"><div class="num">8</div><h2>Phiếu hoàn tác</h2></div>
+  <p class="sec-sub">Đưa số về như trước khi duyệt một Phiếu điều chỉnh.</p>
+  <ol class="steps">
+    <li>Mở Phiếu điều chỉnh <span class="st">Đã duyệt</span>, bấm <span class="btn">Lập phiếu hoàn tác</span>.
+      <span class="res">Tạo Phiếu hoàn tác Dự thảo, trường <b>Hoàn tác của</b> trỏ về phiếu gốc; lý do “Hoàn tác điều chỉnh” tự điền, không sửa được; số đề xuất = số trước điều chỉnh; chỉ gồm các tháng chưa qua.</span></li>
+    <li>Gửi duyệt và duyệt như Phiếu điều chỉnh.
+      <span class="res">Số trong kế hoạch trở về như cũ. Dòng vị trí do phiếu gốc thêm vào sẽ bị gỡ nếu cả 12 tháng trống và không còn phiếu nào tham chiếu.</span></li>
+  </ol>
+  <ul>
+    <li>Phiếu gốc có nút <span class="btn l">Xem phiếu hoàn tác</span>; nút Lập phiếu hoàn tác ẩn khi đã có phiếu hoàn tác chưa hủy.</li>
+    <li>Hoàn tác nhiều phiếu liên tiếp: làm từ phiếu <b>mới nhất</b> về phiếu cũ (ví dụ 3 → 2 rồi 2 → 1).</li>
+    <li>Hủy phiếu hoàn tác chưa duyệt (bắt buộc lý do) thì lập lại được.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section id="ke-thua">
+  <div class="sec-h"><div class="num">9</div><h2>Kế thừa sang kỳ sau</h2></div>
+  <p class="sec-sub">Tạo kế hoạch năm sau nhanh, lấy số tháng 12 của năm đang chạy làm điểm xuất phát.</p>
+  <ol class="steps">
+    <li>Mở kế hoạch <span class="st">Đã duyệt</span> và <span class="st">Đang hiệu lực</span>, bấm <span class="btn">Kế thừa sang kỳ sau</span>.
+      <span class="res">Hệ thống tạo kế hoạch năm sau ở Dự thảo: giữ Đơn vị, Vị trí; số tháng 12 năm nay điền cho cả 12 tháng năm sau; 0 giữ 0, trống giữ trống.</span></li>
+    <li>Rà lại và sửa số cho năm mới, rồi gửi duyệt như bình thường.</li>
+  </ol>
+  <p class="lane-note">Không sao chép lịch sử duyệt hay Phiếu điều chỉnh của năm cũ. Bấm lần hai không tạo trùng, hệ thống mở kế hoạch đã có. Nên kế thừa sau khi đã duyệt hết các Phiếu điều chỉnh tháng 12.</p>
+</section>
+
+<!-- 10 -->
+<section id="bao-cao">
+  <div class="sec-h"><div class="num">10</div><h2>Báo cáo định biên</h2></div>
+  <p class="sec-sub">Chỉ lấy số từ kế hoạch đã duyệt. Báo cáo chỉ xem, không sửa.</p>
+
+  <h3>Sử dụng định biên: còn bao nhiêu suất?</h3>
+  <p>Vào <span class="path">Định biên › Sử dụng định biên</span>, chọn Công ty, Đơn vị, Tháng.</p>
+  <div class="formula">
+    <div><b>Còn trống</b> = Định biên + Sắp nghỉ − Đang làm − Đã nhận Offer − Đang tuyển</div>
+    <div style="opacity:.85;font-size:14px">Tính riêng cho từng vị trí, từng tháng. Dương: còn suất · 0: hết suất · âm: vượt định biên.</div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th style="width:20%">Cột</th><th style="width:10%">Dấu</th><th>Nghĩa là</th></tr>
+    <tr><td><b>Định biên</b></td><td>+</td><td>Số của kế hoạch đã duyệt cho tháng (đã gồm các Phiếu điều chỉnh đã duyệt).</td></tr>
+    <tr><td><b>Sắp nghỉ</b></td><td>+</td><td>Nhân viên có đơn nghỉ việc <b>đã duyệt</b>: suất được trả lại <b>ngay từ tháng duyệt đơn</b>, không chờ ngày nghỉ.</td></tr>
+    <tr><td><b>Đang làm</b></td><td>−</td><td>Nhân viên đang làm ở vị trí (không tính nhân viên đã lưu trữ).</td></tr>
+    <tr><td><b>Đã nhận Offer</b></td><td>−</td><td>Ứng viên đã đồng ý Offer, chưa xác nhận đi làm (giữ suất).</td></tr>
+    <tr><td><b>Đang tuyển</b></td><td>−</td><td>Số người còn thiếu của các Yêu cầu tuyển dụng đã trình và đang tuyển.</td></tr>
+    <tr><td><b>Điều chuyển đến</b></td><td>(không tính)</td><td>Chỉ hiển thị để đối chiếu.</td></tr>
+  </table></div>
+  <div class="callout warn"><b>Hay nhầm</b><p>Người sắp nghỉ vẫn nằm trong “Đang làm” vì họ còn đi làm. Vì vậy Sắp nghỉ được <b>cộng</b> lại để trả suất, không trừ hai lần.</p></div>
+  <div class="callout info"><b>Ví dụ</b><p>Định biên 10, Sắp nghỉ 1, Đang làm 6, Đã nhận Offer 1, Đang tuyển 2 → Còn trống = 10 + 1 − 6 − 1 − 2 = <b>2</b>. Đơn vị được lập thêm Yêu cầu tuyển dụng tối đa 2 người trong định biên.</p></div>
+  <div class="tbl"><table>
+    <tr><th style="width:30%">Trạng thái</th><th>Khi nào</th></tr>
+    <tr><td><span class="st">Còn trống</span></td><td>Còn trống &gt; 0.</td></tr>
+    <tr><td><span class="st k">Hết suất</span></td><td>Còn trống = 0.</td></tr>
+    <tr><td><span class="st r">Vượt</span></td><td>Còn trống &lt; 0 (số âm cho biết vượt bao nhiêu).</td></tr>
+    <tr><td><span class="st y">Chưa có định biên</span></td><td>Chưa có kế hoạch đã duyệt cho kỳ đó.</td></tr>
+    <tr><td><span class="st y">Chưa có dữ liệu</span></td><td>Có kế hoạch nhưng tháng đó để trống (khác với 0).</td></tr>
+  </table></div>
+  <p>Cảnh báo <span class="st r">Quá ngày đi làm, chưa xác nhận</span> hiện khi ứng viên đã qua ngày đi làm dự kiến mà Tuyển dụng chưa bấm Xác nhận đi làm.</p>
+
+  <h3>Liên thông với Tuyển dụng và Nghỉ việc</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:40%">Sự kiện</th><th>Số trên báo cáo thay đổi</th></tr>
+    <tr><td>Yêu cầu tuyển dụng được trình duyệt</td><td>Đang tuyển tăng, Còn trống giảm.</td></tr>
+    <tr><td>Ứng viên đồng ý Offer</td><td>Suất chuyển từ Đang tuyển sang Đã nhận Offer.</td></tr>
+    <tr><td>Tuyển dụng bấm Xác nhận đi làm</td><td>Suất chuyển từ Đã nhận Offer sang Đang làm.</td></tr>
+    <tr><td>Yêu cầu tuyển dụng bị Dừng/Hủy</td><td>Đang tuyển giảm, suất được trả lại.</td></tr>
+    <tr><td>Đơn nghỉ việc được duyệt</td><td>Sắp nghỉ tăng, Còn trống tăng từ tháng duyệt.</td></tr>
+  </table></div>
+  <p>Số liệu của Yêu cầu tuyển dụng (Trong / Ngoài định biên) được đọc trực tiếp từ báo cáo này.</p>
+
+  <h3>Ba báo cáo khác</h3>
+  <div class="grid3">
+    <div class="card"><div class="tag">Định biên › Tổng hợp theo đơn vị</div><p>Tổng định biên từng tháng theo đơn vị (cộng các vị trí trực tiếp thuộc đơn vị). Xem cả cây thì đơn vị con không cộng trùng vào đơn vị cha.</p></div>
+    <div class="card"><div class="tag">Báo cáo › Bình quân năm</div><p><b>Bình quân</b> (tháng có số, tính cả 0), <b>Định biên tháng 12</b>, <b>Cao nhất</b>, <b>Tổng suất-tháng</b>. Ví dụ T1–T11 = 1, T12 = 0: Bình quân 0,92; Cao nhất 1; Tổng suất-tháng 11.</p></div>
+    <div class="card"><div class="tag">Báo cáo › So với thực tế</div><p><b>Chênh lệch</b> = Thực tế − Định biên; <b>Tỷ lệ sử dụng</b> = Thực tế ÷ Định biên × 100%. Cảnh báo: Thiếu, Đủ, Vượt, Không bố trí, Không đủ dữ liệu.</p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="trang-thai">
+  <div class="sec-h"><div class="num">11</div><h2>Bảng trạng thái tra nhanh</h2></div>
+  <p class="sec-sub">Kế hoạch và Phiếu điều chỉnh dùng chung một bộ trạng thái duyệt.</p>
+  <div class="tabs" role="tablist">
+    <button class="on" data-t="t1">Trạng thái duyệt</button>
+    <button data-t="t2">Nút theo trạng thái</button>
+  </div>
+  <div class="tabp on" id="t1"><div class="tbl"><table>
+    <tr><th style="width:26%">Trạng thái</th><th>Nghĩa là</th></tr>
+    <tr><td><span class="st k">Dự thảo</span></td><td>Đang soạn, sửa được.</td></tr>
+    <tr><td><span class="st y">Chờ duyệt</span></td><td>Đã gửi, chờ cấp đầu; nội dung khóa.</td></tr>
+    <tr><td><span class="st b">Đang duyệt</span></td><td>Đã qua ít nhất một cấp, chờ cấp tiếp theo.</td></tr>
+    <tr><td><span class="st">Đã duyệt</span></td><td>Duyệt xong cấp cuối.</td></tr>
+    <tr><td><span class="st r">Bị từ chối</span></td><td>Một cấp từ chối; sửa và gửi lại được.</td></tr>
+    <tr><td><span class="st r">Đã hủy</span></td><td>Đã hủy, có lý do.</td></tr>
+  </table></div></div>
+  <div class="tabp" id="t2"><div class="tbl"><table>
+    <tr><th style="width:30%">Nút</th><th>Hiện khi</th></tr>
+    <tr><td>Gửi duyệt</td><td>Dự thảo hoặc Bị từ chối.</td></tr>
+    <tr><td>Phê duyệt / Từ chối</td><td>Bạn là Người duyệt hiện tại.</td></tr>
+    <tr><td>Phiếu điều chỉnh mới</td><td>Kế hoạch Đã duyệt, chưa Hết hiệu lực.</td></tr>
+    <tr><td>Kế thừa sang kỳ sau</td><td>Kế hoạch Đã duyệt và Đang hiệu lực.</td></tr>
+    <tr><td>Hủy kế hoạch</td><td>Dự thảo, Bị từ chối, hoặc Đã duyệt nhưng Chưa hiệu lực.</td></tr>
+    <tr><td>Hủy (phiếu)</td><td>Phiếu Dự thảo hoặc Bị từ chối.</td></tr>
+    <tr><td>Lập phiếu hoàn tác / Xem phiếu hoàn tác</td><td>Phiếu Đã duyệt còn tháng hoàn tác được / đã có phiếu hoàn tác.</td></tr>
+  </table></div></div>
+</section>
+
+<!-- 12 -->
+<section id="hoi-dap">
+  <div class="sec-h"><div class="num">12</div><h2>Hỏi đáp nhanh</h2></div>
+  <p class="sec-sub">Những câu hay gặp khi mới dùng.</p>
+  <details><summary>Vì sao tôi không sửa được số trong kế hoạch?</summary><div>Kế hoạch đã gửi duyệt hoặc đã duyệt thì số bị khóa. Đang chờ duyệt: rút về bằng cách nhờ người duyệt từ chối. Đã duyệt: lập <b>Phiếu điều chỉnh</b>.</div></details>
+  <details><summary>Ô trống và số 0 khác nhau thế nào?</summary><div>Ô trống là chưa có số (báo cáo ghi “Chưa có dữ liệu”). Số 0 là đã quyết định không bố trí người. Bình quân bỏ qua tháng trống nhưng tính tháng 0.</div></details>
+  <details><summary>Vì sao phiếu của tôi phải qua BOD?</summary><div>Phiếu có ít nhất một vị trí Level ≥ 5, kể cả ở dòng giảm. Xem cột Level trên dòng điều chỉnh.</div></details>
+  <details><summary>Không gửi duyệt được Phiếu điều chỉnh?</summary><div>Có dòng tháng bắt đầu đã qua, hoặc trùng vị trí và khoảng tháng với phiếu khác đang chờ duyệt. Sửa theo cảnh báo trên dòng.</div></details>
+  <details><summary>Phiếu đã duyệt nhầm thì làm sao?</summary><div>Dùng <b>Lập phiếu hoàn tác</b> trên phiếu đó. Phiếu đã duyệt không hủy trực tiếp.</div></details>
+  <details><summary>Vì sao Yêu cầu tuyển dụng bị tính Ngoài định biên?</summary><div>Mở <b>Sử dụng định biên</b> đúng vị trí và tháng cần người: Còn trống nhỏ hơn số lượng cần tuyển, hoặc tháng đó chưa có kế hoạch đã duyệt.</div></details>
+  <details><summary>Nhân viên vừa được duyệt nghỉ việc, khi nào tôi tuyển thay được?</summary><div>Ngay từ tháng đơn nghỉ được duyệt: Sắp nghỉ tăng và Còn trống tăng tương ứng, không cần chờ ngày nghỉ.</div></details>
+</section>
+
+<footer>K&amp;G HRM · Hướng dẫn sử dụng phân hệ Định biên · Dữ liệu trên dev-kg.vdx.vn là dữ liệu thử, không dùng cho vận hành.</footer>
+</main>
+</div>
+
+<button class="totop" id="totop" aria-label="Lên đầu trang">↑</button>
+
+<script>
+(function(){
+  // tabs
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var box=b.closest('section');
+      box.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+      box.querySelectorAll('.tabp').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)});
+    });
+  });
+  // toc highlight
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    document.getElementById('totop').classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

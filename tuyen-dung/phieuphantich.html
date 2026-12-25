@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup Phiếu phân tích YCTD</title>
+<style>
+:root,:root[data-theme="dark"],input,textarea,select{color-scheme:light!important}
+select{width:100%;border:0;border-bottom:1px solid #d8dadd;background:#fff;color:#111827;font:inherit;padding:1px 0}
+*{box-sizing:border-box}
+body{margin:0;background:#f9fafb;color:#111827;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;color:#111827;cursor:pointer}
+a{color:#00664d;text-decoration:none;cursor:pointer}
+.demo{background:#fff7e0;border-bottom:1px solid #f0d58a;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
+.demo button{border:1px solid #c9a227;background:#fff;color:#5c4700;border-radius:4px;padding:2px 9px}
+.demo button.on{background:#c9a227;color:#fff}
+.nav{height:auto;min-height:46px;background:#00543f;display:flex;flex-wrap:wrap;align-items:center;padding:6px 16px;color:#fff;gap:4px}
+.nav>*{color:rgba(255,255,255,.9);padding:0 9px;white-space:nowrap}
+.nav .brand{font-size:16.8px;color:#fff;display:flex;align-items:center;gap:10px;margin-right:14px;padding:0}
+.nav .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+.ico{width:20px;height:20px;border-radius:50%;border:4px solid #1fc0b0;background:#8a4b6e}
+.badge{background:#d23f3a;border-radius:9px;font-size:11px;padding:0 5px;margin-left:-6px;vertical-align:top}
+.av{width:30px;height:30px;border-radius:4px;background:#74b036;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.cp{background:#fff;border-bottom:1px solid #d8dadd;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 16px;min-height:59px}
+.newb{border:1px solid #00543f;background:#fff;color:#00543f;border-radius:4px;font-weight:500;padding:5px 10px}
+.crumb{line-height:17px}.crumb div{font-size:14px}
+.smarts{margin:0 auto;display:flex}
+.smart{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #d8dadd;padding:2px 12px;min-width:105px;font-weight:500;line-height:15px;text-align:left}
+.smart small{display:block;color:#00664d;font-size:13px}.smart i{font-style:normal;font-size:18px;color:#374151}
+.pager{color:#374151}
+.main{display:flex;flex-wrap:wrap;align-items:flex-start}
+.left{flex:999 1 700px;min-width:0;padding:0 16px 24px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 0}
+.btns{display:flex;flex-wrap:wrap;gap:5px}
+.btn{border:1px solid #e7e9ed;background:#e7e9ed;border-radius:4px;font-weight:500;padding:5px 10px}
+.btn.p{background:#00543f;border-color:#00543f;color:#fff}
+.new{outline:2px solid #e8833a;outline-offset:1px}
+.st{display:flex;flex-wrap:wrap}
+.st span{background:#e7e9ed;padding:6px 12px 6px 19px;font-weight:500;color:#4b5563;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,11px 50%);margin-left:-7px}
+.st span:first-child{clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);border-radius:4px 0 0 4px;padding-left:16px}
+.st span.on{background:#e6eeec;color:#000;box-shadow:inset 0 2px #00543f,inset 0 -2px #00543f}
+.sheet{background:#fff;border:1px solid #d8dadd;border-radius:4px;padding:24px}
+h1{font-size:34px;font-weight:500;margin:0 0 14px;line-height:1.2}
+.sub{color:#6b7280;margin:-10px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:20px;margin-bottom:20px}
+.card{border:1px solid #d8dadd;border-radius:8px;padding:12px 16px;min-width:0}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #d8dadd}
+.f{display:grid;grid-template-columns:minmax(0,155px) minmax(0,1fr);gap:8px;padding:0 0 7px}
+.f label{font-weight:500}
+.v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;background:#e6dddd;color:#3c3c3c;border-radius:800px;font-size:11.9px;font-weight:500;padding:0 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input[type=text],textarea{width:100%;border:0;border-bottom:1px solid #d8dadd;background:#fff;color:#111827;font:inherit;padding:1px 0}
+input[type=text]:focus,textarea:focus{outline:0;border-color:#00543f}
+textarea{border:1px solid #d8dadd;border-radius:4px;padding:6px;resize:vertical}
+input[type=checkbox],input[type=radio]{accent-color:#00543f}
+.ck{display:inline-block;margin:0 16px 4px 0;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #d8dadd;margin:0 -24px 14px;padding:0 24px}
+.tabs button{border:1px solid #d8dadd;background:#f9fafb;border-radius:4px 4px 0 0;padding:8px 16px;margin:0 0 -1px -1px}
+.tabs button.on{background:#fff;color:#00543f;border-bottom-color:#fff;border-top:2px solid #00543f}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;table-layout:fixed}
+th{text-align:left;font-weight:600;border-bottom:1px solid #d8dadd;padding:7px 6px}
+td{border-bottom:1px solid #e5e7eb;padding:7px 6px;vertical-align:top}
+th:first-child{width:180px}td:first-child{font-weight:500}
+.chat{flex:1 1 320px;min-width:0;border-left:1px solid #d8dadd;padding:8px 16px 24px;align-self:stretch}
+.msg{display:flex;gap:10px;margin-top:14px}.msg .av{width:36px;height:36px;flex:none;background:#714b67}
+.day{text-align:center;color:#6b7280;font-size:12px;margin-top:12px;font-weight:600}
+.alert{background:#fbe9e9;border:1px solid #f1b9b9;color:#7a1f1f;border-radius:4px;padding:10px 14px;margin-bottom:14px}
+.hint{color:#6b7280;font-size:12px}
+dialog{border:0;border-radius:6px;width:min(480px,92vw);padding:18px;background:#fff;color:#111827;box-shadow:0 10px 40px #0005}
+dialog::backdrop{background:#0006}
+.drop{position:relative;cursor:pointer}.drop>span{padding:0}
+.drop .dm{display:none;position:absolute;left:0;top:100%;z-index:20;background:#fff;border:1px solid #d8dadd;border-radius:4px;box-shadow:0 6px 18px #0003;min-width:220px;padding:4px 0}
+.drop:hover .dm,.drop.open .dm{display:block}
+.dm div{color:#111827;padding:6px 16px;white-space:nowrap}.dm div:hover{background:#e6eeec}
+.bd{display:inline-block;border-radius:800px;padding:0 10px;font-size:12px;font-weight:600;color:#fff;background:#6b7280;white-space:nowrap}
+.bd.blue{background:#17a2b8}.bd.green{background:#28a745}.bd.red{background:#d44c59}.bd.gray{background:#e2e3e7;color:#374151}.bd.amber{background:#e8a33a;color:#111}
+.del{border:0;background:none;color:#6b7280}.add{display:inline-block;padding:7px 6px}
+table.o2m th:first-child{width:190px}table.o2m th:last-child{width:44px}
+table.lst{min-width:960px;background:#fff}table.lst th:first-child{width:130px}table.lst tr[data-go]{cursor:pointer}table.lst tr[data-go]:hover{background:#f1f5f4}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Xem thử:</b><span id="steps"></span><span class="hint">Viền cam là phần thêm mới. Dữ liệu mẫu, không lưu.</span></div>
+<div class="nav"><span class="brand"><span class="ico"></span>Tuyển dụng</span><span class="drop" id="drop">Yêu cầu tuyển dụng ▾<div class="dm"><div data-go="0">Yêu cầu tuyển dụng</div><div data-list="1">Phiếu phân tích YCTD</div></div></span><span>Ứng viên</span><span>Báo cáo</span><span>Cấu hình</span><span class="r">💬<span class="badge">193</span> 🕘<span class="badge">71</span> <span>K&amp;G Corp</span><span class="av">A</span></span></div>
+<div id="app"></div>
+<dialog id="dlg"><h3>Từ chối phiếu phân tích</h3><p class="hint">YCTD sẽ quay về Dự thảo.</p><textarea id="why" rows="4" placeholder="Nhập lý do (bắt buộc)"></textarea><p id="err" style="color:#b42318" hidden>Phải nhập lý do.</p><div class="btns"><button class="btn p" id="ok">Xác nhận từ chối</button><button class="btn" id="no">Đóng</button></div></dialog>
+<script>
+const STEPS=['1. YCTD đã tiếp nhận','2. Chuyên viên điền phiếu','3. Trưởng đơn vị xem','4a. Xác nhận','4b. Từ chối'];
+let s=0,tab=0,ytab=4,form=false,reason='Mức lương và yêu cầu kinh nghiệm chưa đúng với nhu cầu của bộ phận.';
+const $=id=>document.getElementById(id);
+const f=(l,v,c='')=>`<div class="f"><label>${l}</label><div class="${c}">${v}</div></div>`;
+const r=(l,v)=>f(l,v,'v'), L=t=>`<a>${t}</a>`, T=t=>`<span class="tag">${t}</span>`;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function ta(v,ed,rows=4){return ed?`<textarea rows="${rows}">${v}</textarea>`:`<div style="white-space:pre-line">${v||'—'}</div>`}
+function inp(v,ed){return ed?`<input type="text" value="${v}">`:(v||'—')}
+function cks(list,ed,on=[]){return list.map(x=>`<label class="ck"><input type="checkbox" ${on.includes(x)?'checked':''} ${ed?'':'disabled'}> ${x}</label>`).join('')}
+function radios(n,list,ed,on){return list.map(x=>`<label class="ck"><input type="radio" name="${n}" ${x===on?'checked':''} ${ed?'':'disabled'}> ${x}</label>`).join('')}
+const sel=(v,ed)=>ed?`<select>${['','Nam','Nữ','Khác'].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`:(v||'—');
+const age=(a,b,ed)=>ed?`Từ <input type="text" value="${a}" style="width:52px"> đến <input type="text" value="${b}" style="width:52px">`:(a?`Từ ${a} đến ${b}`:'—');
+function two(rows,ed){
+ const tr=r=>`<tr><td>${r[0]}</td>${r[1]==='@G'?`<td>${sel('Nữ',ed)}</td><td>${sel('',ed)}</td>`:r[1]==='@A'?`<td>${age('18','30',ed)}</td><td>${age('','',ed)}</td>`:`<td>${ta(r[1],ed,2)}</td><td>${ta(r[2]||'',ed,2)}</td>`}</tr>`;
+ return `<div class="scroll"><table><tr><th>Tiêu chí</th><th>Bắt buộc có</th><th>Ưu tiên</th></tr>${rows.map(tr).join('')}</table></div>`}
+const TABS=['Yêu cầu công việc','Yêu cầu ứng viên','Nguồn tuyển dụng','Yêu cầu tuyển chọn','Xác nhận'];
+function tabBody(ed){
+ if(tab===0)return two([
+ ['Nhiệm vụ','- Tư vấn, bán hàng và chăm sóc khách tại showroom.\n- Trưng bày, sắp xếp sản phẩm; kiểm đếm hàng.','- Hỗ trợ bán hàng online khi cần.'],
+ ['Công việc quan trọng','- Đạt doanh số được giao.'],
+ ['Kinh nghiệm','- Không bắt buộc, được đào tạo.','- Từng bán hàng thời trang.']],ed);
+ if(tab===1)return two([['Trình độ học vấn','Tốt nghiệp THPT trở lên'],['Giới tính','@G'],['Độ tuổi','@A'],['Tình trạng hôn nhân',''],['Kỹ năng chuyên môn','Tư vấn và chốt đơn'],['Kỹ năng mềm','Giao tiếp rõ ràng, kiên nhẫn'],['Ngoại ngữ','Không yêu cầu'],['Tiêu chí khác','Trung thực, chịu khó']],ed);
+ if(tab===2)return f('Đối thủ trực tiếp',ta('',ed,2))+f('Đối thủ gián tiếp',ta('',ed,2))+f('Loại trừ (nếu có)',inp('',ed))+f('Lĩnh vực kinh doanh khác',inp('',ed))
+ +f('Kênh miễn phí',cks(['Facebook','Zalo','Job Portal','Tiktok','Network','Hunt','LinkedIn','Website (KG)','Khác'],ed)+inp('',ed))
+ +f('Kênh mất phí',cks(['Facebook (Ads, Banner)','Job Portal','Tiktok Ads','Giới thiệu nội bộ','Cộng tác viên','Headhunt','LinkedIn (Ads)','Search CV','Khác'],ed)+inp('',ed));
+ if(tab===3)return f('Bài test chuyên môn/kỹ năng',radios('t',['Không test','Test trước phỏng vấn','Test sau phỏng vấn'],ed))+f('Hình thức test',radios('h',['Trực tiếp','Online'],ed))+'<h3 style="margin-top:12px">Câu hỏi sàng lọc vòng sơ vấn</h3>'+[1,2,3].map(i=>f('Câu hỏi '+i,inp('',ed))).join('');
+ const sent=s>=2?bd('green','Đã gửi'):bd('gray','Chưa gửi');
+ const conf=s===3?bd('green','Đã xác nhận'):s===4?bd('red','Từ chối'):s===2?bd('blue','Chờ xác nhận'):bd('gray','Chưa xác nhận');
+ return `<div class="scroll"><table><tr><th>Vai trò</th><th>Người</th><th>Trạng thái</th></tr><tr><td>Nhân viên Thu hút Nhân tài</td><td>Mitchell Admin</td><td>${sent}</td></tr><tr><td>Trưởng đơn vị/bộ phận</td><td>[05446] Quản lý trực tiếp (QLTT)</td><td>${conf}</td></tr><tr><td>Trưởng phòng Thu hút Nhân tài</td><td>—</td><td>${bd('amber','Chưa chốt')}</td></tr></table></div>`}
+const bd=(c,t)=>`<span class="bd ${c}">${t}</span>`;
+const bar=(btn,steps,on)=>`<div class="bar"><div class="btns">${btn}</div><div class="st">${steps.map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div></div>`;
+const chat=items=>`<div class="chat"><div class="btns"><button class="btn p">Gửi tin</button><button class="btn">Ghi chú</button><button class="btn">Hoạt động</button></div><div class="day">Hôm nay</div>${items.map(x=>`<div class="msg"><span class="av">${x[0][0]}</span><div><b>${x[0]}</b> <span class="hint">${x[2]||'14:39'}</span><br>${x[1]}</div></div>`).join('')}</div>`;
+const cp=(crumb,name,smarts)=>`<div class="cp"><button class="newb">Mới</button><div class="crumb"><div>${crumb}</div><div>${name} ⚙</div></div><div class="smarts">${smarts}</div><span class="pager">1 / 1</span></div>`;
+function yctd(){
+ const back=s===4,done=s===3,code='YCTD-2026-0129';
+ const btn=back?'<button class="btn p">Gửi duyệt</button>':`<button class="btn p">Thêm ứng viên</button><button class="btn p">Xếp lịch phỏng vấn</button>${done?'':'<button class="btn p new" data-go="1">Lập phiếu phân tích</button>'}<button class="btn">Dừng/Hủy</button>`;
+ const smarts=`<button class="smart"><i>👥</i><span>Ứng viên<small>1</small></span></button><button class="smart"><i>📅</i><span>Phỏng vấn<small>2</small></span></button>${done||back?`<button class="smart new" data-go="${s}f"><i>📋</i><span>Phiếu phân tích<small>${done?'Đã xác nhận':'Bị từ chối'}</small></span></button>`:''}`;
+ const tabs=['Mô tả công việc','Thông tin bổ sung','Định biên','Tin tuyển dụng','Phân công tuyển dụng','Ứng viên','Lịch sử phê duyệt'];
+ const body=ytab===4?`<div class="hint">Đã phân công 1 / 1 chỉ tiêu</div><div class="scroll"><table><tr><th>Người phụ trách tuyển dụng</th><th>Số lượng phân công</th><th>Ứng viên</th><th>Đã nhận offer</th><th></th></tr><tr><td>Mitchell Admin</td><td>1</td><td>1</td><td>0</td><td><a>⇄ Đổi người phụ trách</a></td></tr></table></div>`:'<p class="hint">Tab này giữ nguyên như hệ thống hiện tại, không vẽ trong mockup.</p>';
+ return cp('<a>Yêu cầu tuyển dụng</a>',code,smarts)+`<div class="main"><div class="left">${bar(btn,['Dự thảo','Chờ duyệt','Đã duyệt','Đang tuyển','Hoàn tất'],back?0:3)}
+ <div class="sheet">${back?`<div class="alert"><b>Trưởng đơn vị đã từ chối phiếu phân tích.</b><br>Lý do: ${esc(reason)}</div>`:''}<h1>${code}</h1><div class="cards">
+ <div class="card"><h3>Yêu cầu</h3>${r('Công ty',L('K&amp;G Corp'))}${r('Cấp đơn vị','Cấp 7 - Nhóm / Điểm bán')}${r('Đơn vị',L('(19.SR-1000)Chị Võ Thị Hà - 59 Hà Huy Tập - TP Hà Tĩnh'))}${r('Người yêu cầu',L('Mitchell Admin'))}${r('Ngày tạo','25/12/2026 14:38:11')}${r('Loại yêu cầu',L('Tuyển mới'))}</div>
+ <div class="card"><h3>Vị trí</h3>${r('Vị trí',L('Nhân viên kinh doanh PG – (19.SR-1000)Chị Võ Thị Hà'))}${r('Chức danh',L('Nhân viên kinh doanh PG'))}${r('Hình thức làm việc',L('Toàn thời gian'))}${r('Nhóm nghề nghiệp',L('Nhân viên, Công nhân'))}${r('Nhóm vị trí',L('Nhân viên'))}${r('Bậc vị trí',T('[NVL1.1.1] Công nhân_L1.1_Bậc 1'))}${r('Ngạch',T('[NVL1.1] Công nhân_L1.1'))}${r('Level',T('L1'))}${r('Địa điểm làm việc',L('K&amp;G Retail'))}${r('Số lượng cần tuyển','1')}${r('Ngày cần','01/03/2027')}${r('Đã nhận Offer','0')}${r('Còn thiếu','1')}</div>
+ <div class="card"><h3>Phê duyệt</h3>${r('Quy trình phê duyệt',L('YCTD – Ngoài định biên / ngân sách'))}${r('Lần trình','1')}${r('Ngày tiếp nhận','25/12/2026 14:39:41')}${done||back?r('Phiếu phân tích',done?T('Đã xác nhận'):T('Bị từ chối')):''}</div></div>
+ <div class="tabs">${tabs.map((t,i)=>`<button data-ytab="${i}" class="${i===ytab?'on':''}">${t}</button>`).join('')}</div>${body}</div></div>
+ ${chat(back?[['Trưởng đơn vị','Từ chối phiếu phân tích: '+esc(reason),'15:10'],['Hệ thống','Đang tuyển → <b>Dự thảo</b> (Trạng thái)','15:10']]:done?[['Trưởng đơn vị','Đã xác nhận phiếu phân tích.','15:10']]:[['Mitchell Admin','Đã duyệt → <b>Đang tuyển</b> (Trạng thái)'],['Mitchell Admin','Mitchell Admin đã tiếp nhận, bắt đầu tuyển dụng.']])}</div>`}
+function phieu(view){
+ const ed=s===1&&!view, idx=s===2?1:s===3?2:0;
+ const btn=s===1?'<button class="btn p new" data-go="2">Gửi trưởng đơn vị</button><button class="btn">Hủy</button>':s===2?'<button class="btn p new" data-go="3">Xác nhận</button><button class="btn new" id="rej">Từ chối</button>':'<button class="btn">In phiếu</button>';
+ return cp(`<a>Yêu cầu tuyển dụng</a> / <a data-go="${s===1||s===2?0:s}">YCTD-2026-0129</a>`,'Phiếu phân tích','')+`<div class="main"><div class="left">${bar(btn,['Dự thảo','Chờ xác nhận','Đã xác nhận'],idx)}
+ <div class="sheet">${s===4?`<div class="alert">Phiếu bị từ chối: ${esc(reason)}</div>`:''}<h1>Phiếu phân tích yêu cầu tuyển dụng</h1><div class="sub">BM.02.TD · YCTD-2026-0129</div>
+ <div class="cards"><div class="card"><h3>I. Thông tin từ YCTD</h3>${f('Yêu cầu tuyển dụng <span style="color:#d44c59">*</span>',ed?'<select><option>YCTD-2026-0129</option><option>YCTD-2026-0128</option></select>':L('YCTD-2026-0129'))}${r('Đơn vị đề xuất',L('(19.SR-1000)Chị Võ Thị Hà - 59 Hà Huy Tập'))}${f('Trưởng đơn vị/bộ phận',ed?'<select><option>[05446] Quản lý trực tiếp (QLTT)</option><option>Chọn người khác…</option></select>':L('[05446] Quản lý trực tiếp (QLTT)'))}${r('Vị trí cần tuyển',L('Nhân viên kinh doanh PG'))}${r('Số lượng','1')}${r('Bậc',T('[NVL1.1.1] Công nhân_L1.1_Bậc 1'))}${r('Ngạch',T('[NVL1.1] Công nhân_L1.1'))}${r('Địa điểm làm việc',L('K&amp;G Retail'))}${r('Hình thức làm việc','Toàn thời gian')}${r('Ngày đề xuất','25/12/2026')}${r('Thời gian cần nhân sự','01/03/2027')}</div>
+ <div class="card"><h3>Chuyên viên bổ sung</h3>${f('Lý do tuyển',radios('l',['Tuyển mới','Thay thế nghỉ việc','Thay thế nghỉ thai sản'],ed,'Tuyển mới'))}${f('Mức lương dự kiến',inp('5.400.000 - 5.830.000',ed))}${f('Thời gian làm việc',inp('Theo ca của showroom',ed))}</div></div>
+ <div class="tabs">${TABS.map((t,i)=>`<button data-tab="${i}" class="${i===tab?'on':''}">${t}</button>`).join('')}</div>${tabBody(ed)}</div></div>
+ ${chat(s===2?[['Mitchell Admin','Đã gửi phiếu cho Trưởng đơn vị xác nhận.','15:00']]:[['Hệ thống','Phiếu được tạo từ YCTD-2026-0129.','14:50']])}</div>`}
+let list=false;
+function listView(){
+ const st=s===2?bd('blue','Chờ xác nhận'):s===3?bd('green','Đã xác nhận'):s===4?bd('red','Từ chối'):bd('gray','Dự thảo');
+ const row=(c,y,d,v,m,day,b,go)=>`<tr ${go!==''?`data-go="${go}"`:''}><td>${c}</td><td>${y}</td><td>${d}</td><td>${v}</td><td>Mitchell Admin</td><td>${m}</td><td>${day}</td><td>${b}</td></tr>`;
+ return `<div class="cp"><button class="newb" data-go="1">Mới</button><div class="crumb">Phiếu phân tích YCTD ⚙</div><span class="pager" style="margin-left:auto">1-3 / 3</span></div><div style="background:#fff" class="scroll"><table class="lst"><tr><th>Mã phiếu</th><th>Yêu cầu tuyển dụng</th><th>Đơn vị đề xuất</th><th>Vị trí cần tuyển</th><th>Người lập</th><th>Trưởng đơn vị</th><th>Ngày đề xuất</th><th>Trạng thái</th></tr>
+ ${row('PPT-2026-0003','YCTD-2026-0129','Chị Võ Thị Hà - 59 Hà Huy Tập','Nhân viên kinh doanh PG','Quản lý trực tiếp (QLTT)','25/12/2026',st,s===0?1:s)}
+ ${row('PPT-2026-0002','YCTD-2026-0128','Chị Hoa - 46 Nguyễn Văn Cừ','Nhân viên kinh doanh PG','Quản lý trực tiếp (QLTT)','25/12/2026',bd('blue','Chờ xác nhận'),'')}
+ ${row('PPT-2026-0001','YCTD-2026-0112','Phòng Tài chính Kế toán','Nhân viên kế toán','Trưởng đơn vị','24/12/2026',bd('green','Đã xác nhận'),'')}</table></div>`}
+function draw(){
+ $('steps').innerHTML=STEPS.map((x,i)=>`<button data-go="${i}" class="${i===s?'on':''}">${x}</button> `).join('');
+ $('app').innerHTML=list?listView():(s===1||s===2||form)?phieu(form):yctd();
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]'),t=e.target.closest('[data-tab]'),y=e.target.closest('[data-ytab]');
+ const l=e.target.closest('[data-list]'),ad=e.target.closest('[data-add]'),dl=e.target.closest('[data-del]');
+ const dr=e.target.closest('#drop');$('drop').classList.toggle('open',!!dr&&!e.target.closest('.dm'));
+ if(l){list=true;draw();scrollTo(0,0)}
+ else if(ad){ad.previousElementSibling.querySelector('tbody').insertAdjacentHTML('beforeend',line('','','',true))}
+ else if(dl){dl.closest('tr').remove()}
+ else if(g){list=false;const v=g.dataset.go;form=v.endsWith('f');s=parseInt(v);draw();scrollTo(0,0)}
+ else if(y){ytab=+y.dataset.ytab;draw()}
+ else if(t){tab=+t.dataset.tab;draw()}
+ else if(e.target.id==='rej'){$('err').hidden=true;$('why').value='';$('dlg').showModal()}
+ else if(e.target.id==='no')$('dlg').close();
+ else if(e.target.id==='ok'){const v=$('why').value.trim();if(!v){$('err').hidden=false;return}reason=v;$('dlg').close();s=4;form=false;draw();scrollTo(0,0)}
+});
+draw();
+</script>
+
+</body>
+</html>

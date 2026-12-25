@@ -87,7 +87,7 @@ table.lst{min-width:960px;background:#fff}table.lst th:first-child{width:130px}t
 <div id="app"></div>
 <dialog id="dlg"><h3>Từ chối phiếu phân tích</h3><p class="hint">YCTD sẽ quay về Dự thảo.</p><textarea id="why" rows="4" placeholder="Nhập lý do (bắt buộc)"></textarea><p id="err" style="color:#b42318" hidden>Phải nhập lý do.</p><div class="btns"><button class="btn p" id="ok">Xác nhận từ chối</button><button class="btn" id="no">Đóng</button></div></dialog>
 <script>
-const STEPS=[[0,'1. YCTD đã tiếp nhận'],[1,'2. Chuyên viên điền phiếu'],[2,'3. Trưởng đơn vị xác nhận'],[5,'4. TP Tuyển dụng xác nhận'],[3,'5a. Hoàn tất'],[4,'5b. Từ chối']];
+const STEPS=[[6,'0. Cấu hình chức danh'],[0,'1. YCTD đã tiếp nhận'],[1,'2. Chuyên viên điền phiếu'],[2,'3. Trưởng đơn vị xác nhận'],[5,'4. TP Tuyển dụng xác nhận'],[3,'5a. Hoàn tất'],[4,'5b. Từ chối']];
 let s=0,tab=0,ytab=4,form=false,reason='Mức lương và yêu cầu kinh nghiệm chưa đúng với nhu cầu của bộ phận.';
 const $=id=>document.getElementById(id);
 const f=(l,v,c='')=>`<div class="f"><label>${l}</label><div class="${c}">${v}</div></div>`;
@@ -154,14 +154,32 @@ function listView(){
  ${row('PPT-2026-0003','YCTD-2026-0129','Chị Võ Thị Hà - 59 Hà Huy Tập','Nhân viên kinh doanh PG','Quản lý trực tiếp (QLTT)','25/12/2026',st,s===0?1:s)}
  ${row('PPT-2026-0002','YCTD-2026-0128','Chị Hoa - 46 Nguyễn Văn Cừ','Nhân viên kinh doanh PG','Quản lý trực tiếp (QLTT)','25/12/2026',bd('blue','Chờ trưởng đơn vị'),'')}
  ${row('PPT-2026-0001','YCTD-2026-0112','Phòng Tài chính Kế toán','Nhân viên kế toán','Trưởng đơn vị','24/12/2026',bd('green','Đã xác nhận'),'')}</table></div>`}
+let skip=true,jtab=0,navTD='';
+const NAV_TC='<span class="brand"><span class="ico"></span>Quản lý tổ chức</span><span>Cơ cấu tổ chức</span><span>Sơ đồ tổ chức</span><span>Vị trí công việc</span><span>Định biên</span><span>Báo cáo</span><span>Cấu hình</span><span class="r"><span>K&amp;G Corp</span><span class="av">A</span></span>';
+function title(){
+ const grade=[['1.2','5.500.000','5.940.000'],['1.3','6.000.000','6.480.000'],['2.1','6.500.000','7.020.000']];
+ const bodies=[`<div class="scroll"><table><tr><th>Ngạch</th><th>Bậc vị trí</th><th>Thu nhập từ</th><th>Thu nhập đến</th></tr>${grade.map(g=>`<tr><td>[NVL${g[0]}] Nhân viên_L${g[0]}</td><td>[NVL${g[0]}.1] Nhân viên_L${g[0]}_Bậc 1</td><td>${g[1]} ₫</td><td>${g[2]} ₫</td></tr>`).join('')}</table></div>`];
+ return `<div class="cp"><button class="newb">Mới</button><div class="crumb"><div><a>Chức danh</a></div><div>Nhân viên bán hàng ⚙</div></div><div class="smarts"><button class="smart"><i>👥</i><span>Nhân viên<small>14</small></span></button></div><span class="pager">1 / 80</span></div>
+ <div class="main"><div class="left" style="padding-top:8px"><div class="sheet">
+ <div style="max-width:620px">${r('Tên chức danh','Nhân viên bán hàng')}${r('Mã chức danh','001')}${r('Công ty','K&amp;G Corp')}${r('Nhóm vị trí','Nhân viên')}${r('Nhóm nghề nghiệp',L('Nhân viên, Công nhân'))}${r('Level','L1')}</div>
+ <div class="cards" style="margin:0"><div>${r('Thu nhập tối thiểu','5.500.000 ₫')}</div><div>${r('Thu nhập tối đa','7.020.000 ₫')}</div></div>
+ <div class="new" style="border-radius:4px;padding:8px 10px;margin:6px 0 16px;max-width:620px"><label style="font-weight:600"><input type="checkbox" id="skip" ${skip?'checked':''}> Không yêu cầu phiếu phân tích YCTD</label><div class="hint">${skip?'YCTD của chức danh này không hiện nút Lập phiếu phân tích.':'YCTD của chức danh này phải lập phiếu phân tích.'}</div></div>
+ <div class="tabs">${['Bậc vị trí','Mô tả','Yêu cầu','Vị trí'].map((t,i)=>`<button data-jtab="${i}" class="${i===jtab?'on':''}">${t}</button>`).join('')}</div>
+ ${bodies[jtab]||'<p class="hint">Tab này giữ nguyên như hệ thống hiện tại.</p>'}
+ <div class="tabs" style="margin-top:22px"><button class="on">Ca được phép</button></div><div class="scroll"><table><tr><th>Mã ca</th><th>Tên ca</th><th>Giờ làm việc</th><th>Trạng thái</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table></div>
+ </div></div>${chat([['Mitchell Admin','Job Title được tạo','17/11']])}</div>`}
+document.addEventListener('change',e=>{if(e.target.id==='skip'){skip=e.target.checked;draw()}});
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jtab]');if(j){jtab=+j.dataset.jtab;draw()}});
 function draw(){
+ const nav=document.querySelector('.nav');if(!navTD)navTD=nav.innerHTML;
+ const want=(s===6&&!list)?NAV_TC:navTD;if(nav.dataset.m!==(want===NAV_TC?'tc':'td')){nav.innerHTML=want;nav.dataset.m=want===NAV_TC?'tc':'td'}
  $('steps').innerHTML=STEPS.map(([i,x])=>`<button data-go="${i}" class="${i===s?'on':''}">${x}</button> `).join('');
- $('app').innerHTML=list?listView():(s===1||s===2||s===5||form)?phieu(form):yctd();
+ $('app').innerHTML=list?listView():s===6?title():(s===1||s===2||s===5||form)?phieu(form):yctd();
 }
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]'),t=e.target.closest('[data-tab]'),y=e.target.closest('[data-ytab]');
  const l=e.target.closest('[data-list]'),ad=e.target.closest('[data-add]'),dl=e.target.closest('[data-del]');
- const dr=e.target.closest('#drop');$('drop').classList.toggle('open',!!dr&&!e.target.closest('.dm'));
+ const dr=e.target.closest('#drop');$('drop')?.classList.toggle('open',!!dr&&!e.target.closest('.dm'));
  if(l){list=true;draw();scrollTo(0,0)}
  else if(ad){ad.previousElementSibling.querySelector('tbody').insertAdjacentHTML('beforeend',line('','','',true))}
  else if(dl){dl.closest('tr').remove()}

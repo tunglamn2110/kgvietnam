@@ -297,6 +297,11 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
       <span class="res">Vẫn là YCTD cũ, không đổi ngày duyệt; mọi thay đổi được ghi vào lịch sử của phiếu.</span></li>
   </ol>
   <div class="callout warn"><b>Dừng hoặc hủy tuyển</b><p>Bấm <span class="btn l">Dừng/Hủy</span> trên YCTD đang tuyển, bắt buộc nhập lý do. Suất định biên đang giữ sẽ được trả lại.</p></div>
+  <h3>Khi nhân viên nghỉ việc hoặc rút đơn nghỉ</h3>
+  <p><b>Đơn nghỉ được duyệt:</b> suất định biên của nhân viên đó được trả lại <b>ngay lúc duyệt</b> (không chờ ngày làm việc cuối). Đơn vị có thể lập YCTD tuyển thay ngay, YCTD sẽ được tính trong định biên.</p>
+  <p><b>Nhân viên rút đơn nghỉ đã duyệt</b> (từ lúc duyệt đến ngày làm việc cuối): định biên không bao giờ được vượt. Ví dụ định biên 2, đang làm A và B; A được duyệt nghỉ, HR tuyển C thay; rồi A rút đơn:</p>
+  <div class="tbl"><table><tr><th style="width:34%">Suất của A đang ở đâu</th><th>Hệ thống xử lý khi duyệt hủy đơn nghỉ</th></tr><tr><td>Chưa dùng (chưa mở YCTD)</td><td>Cho hủy. A ở lại, Còn trống về 0.</td></tr><tr><td>YCTD đang tuyển giữ suất, chưa có Offer</td><td>Cho hủy. A ở lại. Hệ thống tự giảm số lượng cần tuyển của YCTD đúng phần vượt; số lượng về 0 thì tự kết thúc YCTD, ghi lý do “Hủy YCTD do nhân sự cũ được hủy đơn xin nghỉ việc”, gửi thông báo HRBP, Tuyển dụng, Quản lý trực tiếp. Hồ sơ đang phỏng vấn giữ nguyên, không phải tạo lại YCTD.</td></tr><tr><td>Đã có Offer nhưng C chưa nhận (đã duyệt, đã gửi chưa trả lời, đàm phán lại)</td><td>Cho hủy. Offer giữ nguyên, hệ thống không tự hủy; Tuyển dụng trao đổi với C rồi quyết tiếp tục hay hủy. Vì vị trí đã hết suất nên không ghi nhận Đồng ý được cho tới khi hủy Offer hoặc có Phiếu điều chỉnh tăng định biên được duyệt.</td></tr><tr><td>C đã nhận Offer, hoặc đã Chờ onboard / đi làm</td><td>Chặn duyệt hủy đơn, báo vị trí đã đủ định biên. Trưởng bộ phận, Tuyển dụng, HRBP thống nhất ngoài hệ thống: chọn A thì Tuyển dụng loại C trước rồi duyệt hủy; chọn C thì không hủy đơn, A nghỉ theo đơn.</td></tr></table></div>
+  <div class="callout stop"><b>Hết suất thì không nhận Offer được</b><p>Bất cứ lúc nào vị trí đã hết suất định biên, Tuyển dụng không ghi nhận được Đồng ý Offer. Phải hủy Offer, hoặc HRBP xin tăng định biên bằng Phiếu điều chỉnh và chờ duyệt trước (xem mục Offer).</p></div>
   <div class="callout info"><b>Khi nào YCTD hoàn tất?</b><p>Mỗi ứng viên được <b>xác nhận đi làm</b> (có mã nhân viên) tính là đã tuyển được 1 người. Đủ số lượng thì phiếu tự chuyển <span class="st k">Hoàn tất</span>. Không cần chờ ký hợp đồng chính thức.</p></div>
 </section>
 
@@ -442,12 +447,26 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
       <span class="res">Offer sang <span class="st y">Chờ xác nhận</span>, có Ngày gửi và Hạn phản hồi. Gửi lỗi thì bấm <span class="btn l">Gửi lại email Offer</span>.</span></li>
     <li>Ứng viên trả lời, Tuyển dụng bấm <span class="btn">Ghi nhận phản hồi ứng viên</span> và chọn:
       <ul>
-        <li><span class="st">Đồng ý</span>: ứng viên sang <span class="st">Chờ onboard</span>.</li>
+        <li><span class="st">Đồng ý</span>: ứng viên sang <span class="st">Chờ onboard</span>. Ô <b>Ngày bắt đầu làm việc</b> trong hộp thoại lấy theo Offer, không sửa ở đây. Nếu vị trí đã <b>hết suất định biên</b> (ví dụ nhân viên cũ vừa rút đơn nghỉ), hệ thống chặn; phải hủy Offer hoặc xin tăng định biên (Phiếu điều chỉnh) trước.</li>
         <li><span class="st r">Từ chối</span>: chọn lý do; quá trình ứng tuyển bị loại.</li>
         <li><span class="st y">Đàm phán lại</span>: ghi chú điều kiện, sửa Offer rồi gửi duyệt lại.</li>
       </ul></li>
   </ol>
   <div class="callout tip"><b>Bấm nhầm phản hồi?</b><p>Dùng <span class="btn l">Hoàn tác phản hồi</span> để đưa Offer về Chờ xác nhận. Muốn bỏ hẳn Offer thì <span class="btn l">Hủy Offer</span> (bắt buộc lý do).</p></div>
+
+  <h3>Ứng viên đổi ngày nhận việc</h3>
+  <p>Ví dụ: thư mời ghi đi làm ngày <b>07/01/2027</b>, đã ghi nhận Đồng ý, sau đó ứng viên xin đổi sang <b>04/01/2027</b>.</p>
+  <ol class="steps">
+    <li>Bấm <span class="btn l">Hoàn tác phản hồi</span>, nhập lý do (ví dụ "UV đổi ngày nhận việc").
+      <span class="res">Offer về <span class="st y">Chờ xác nhận</span>. Hệ thống <b>không</b> gửi email.</span></li>
+    <li>Sửa <b>Ngày bắt đầu làm việc</b> trên Offer từ 07/01 thành 04/01, lưu.
+      <span class="res">Thử việc từ ngày – đến ngày tự tính lại; lịch sử ghi ngày cũ, ngày mới.</span></li>
+    <li>Bấm <span class="btn l">Gửi lại email Offer</span>.
+      <span class="res">Ứng viên nhận thư mời mới ghi ngày 04/01.</span></li>
+    <li>Ứng viên đồng ý thì bấm <span class="btn">Ghi nhận phản hồi ứng viên</span> → Đồng ý.
+      <span class="res">Ngày đi làm lấy 04/01 theo Offer.</span></li>
+  </ol>
+  <div class="callout info"><b>Lưu ý</b><p>Chỉ đổi ngày, lương và điều khoản khác giữ nguyên thì <b>không cần duyệt lại Offer</b>. Nếu chỉ ghi nhầm phản hồi (không đổi ngày) thì Hoàn tác rồi ghi lại, không cần gửi thư.</p></div>
 </section>
 
 <!-- 9 -->
@@ -549,6 +568,7 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
   <details><summary>Ứng viên nộp 2 vị trí thì nhập thế nào?</summary><div>Chỉ một <b>Hồ sơ ứng viên</b>, tạo 2 <b>Quá trình ứng tuyển</b> gắn 2 YCTD khác nhau. Hệ thống không cho cùng một ứng viên ứng tuyển trùng cùng một YCTD đang chạy.</div></details>
   <details><summary>Hội đồng chưa nhận được phiếu đánh giá?</summary><div>Kiểm tra lịch đã bấm <b>Gửi thông báo &amp; tạo phiếu đánh giá</b> chưa. Xem bảng <b>Nhật ký gửi</b> trên lịch; người gửi lỗi thì bấm <b>Gửi lại cho người thất bại</b>.</div></details>
   <details><summary>Một thành viên hội đồng quên nộp phiếu, có chờ mãi không?</summary><div>Không. Hết hạn, phiếu đó thành <b>Quá hạn</b> và hệ thống tự tổng hợp các phiếu còn lại (nếu đủ số phiếu tối thiểu). Muốn nhận phiếu muộn thì dùng <b>Mở lại phiếu</b>.</div></details>
+  <details><summary>Ứng viên xin đổi ngày nhận việc thì làm sao?</summary><div>Bấm <b>Hoàn tác phản hồi</b>, sửa <b>Ngày bắt đầu làm việc</b> trên Offer, bấm <b>Gửi lại email Offer</b> để gửi thư theo ngày mới, ứng viên đồng ý thì ghi nhận Đồng ý. Chỉ đổi ngày thì không cần duyệt lại Offer. Xem mục <a href="#offer">Offer</a>.</div></details>
   <details><summary>Ứng viên đồng ý Offer nhưng đến ngày không đi làm?</summary><div>Bấm <b>Hủy nhận việc</b> trên quá trình ứng tuyển. Vì chưa có hồ sơ nhân sự nên không có mã nhân viên nào bị thừa.</div></details>
   <details><summary>Người phụ trách tuyển dụng nghỉ việc, ứng viên của họ đi đâu?</summary><div>Trưởng phòng Tuyển dụng bấm <b>Đổi người phụ trách</b> trên dòng phân công. Ứng viên đang xử lý chuyển sang người mới, YCTD giữ nguyên.</div></details>
   <details><summary>Nhân viên được tạo trực tiếp ở Hồ sơ nhân sự có theo luồng này không?</summary><div>Không. Hướng dẫn này chỉ áp dụng cho nhân viên đi từ Tuyển dụng. Tạo nhân viên trực tiếp bằng nút Mới ở Hồ sơ nhân sự giữ cách làm hiện tại.</div></details>

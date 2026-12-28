@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup hạn duyệt (SLA) – K&amp;G HRM</title>
+<style>
+:root{color-scheme:light;--nav:#0b5a3f;--pri:#0b5a3f;--ln:#dee2e6;--fg:#374151;--mu:#6b7280;--bg:#f9fafb;--new:#e8590c}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--pri);text-decoration:none;cursor:pointer}button{font:inherit;cursor:pointer}
+/* mockup chrome (not Odoo) */
+.mk{background:#1f2937;color:#e5e7eb;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px;font-size:13px}
+.mk b{margin-right:8px;color:#fff}.mk button{background:#374151;border:0;color:#e5e7eb;border-radius:4px;padding:4px 10px}.mk button.on{background:var(--new);color:#fff}
+/* Odoo navbar */
+.o-nav{background:var(--nav);color:#fff;display:flex;align-items:center;gap:2px;height:46px;padding:0 10px;overflow-x:auto;white-space:nowrap}
+.o-nav .app{font-size:18px;margin-right:16px;display:flex;align-items:center;gap:8px}.o-nav .app i{width:22px;height:22px;border-radius:6px;background:conic-gradient(#f97316,#ef4444,#a855f7,#f97316);display:inline-block}
+.o-nav span.m{padding:0 10px;opacity:.95}.o-nav .r{margin-left:auto;display:flex;gap:14px;align-items:center}.o-nav .av{width:28px;height:28px;border-radius:5px;background:#7cb342;display:grid;place-items:center;font-weight:700}
+.o-nav .db{font-size:11px;line-height:1.1}.o-nav .db em{display:block;background:#fef3c7;color:#333;font-style:normal;padding:0 4px}
+/* control panel */
+.o-cp{background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.btn{border:1px solid var(--ln);background:#fff;color:var(--fg);border-radius:4px;padding:5px 12px}.btn-p{background:var(--pri);border-color:var(--pri);color:#fff}.btn-s{background:#e7e9ed;border-color:#e7e9ed}
+.btn:disabled{opacity:.45;cursor:default}
+.bc{line-height:1.25}.bc a{display:block;font-size:13px}.bc b{font-weight:500;font-size:15px}
+.pager{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mu)}.pager span.ar{border:1px solid var(--ln);border-radius:4px;padding:2px 9px;background:#fff}
+.search{flex:1 1 320px;max-width:560px;border:1px solid var(--ln);border-radius:4px;padding:5px 10px;color:var(--mu);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{background:#e7e9ed;border-radius:3px;padding:1px 6px;color:var(--fg);font-size:12px}
+.body{padding:12px 16px}
+/* form */
+.f-wrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.f-main{flex:1 1 640px;min-width:0}.chat{flex:0 1 380px;min-width:280px}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.sb{margin-left:auto;display:flex;flex-wrap:wrap}.sb span{position:relative;background:#fff;border:1px solid var(--ln);padding:5px 14px 5px 20px;color:var(--mu);margin-left:-1px;font-size:13px}
+.sb span.on{background:#e6f0ec;color:var(--pri);font-weight:600}
+.sheet{background:#fff;border:1px solid var(--ln);border-radius:4px;padding:20px 24px;min-width:0}
+.sheet h1{margin:0 0 4px;font-size:28px;font-weight:600}.sheet h2{margin:0 0 12px;font-size:18px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}
+.fld{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px;padding:5px 0;align-items:start}.fld>b{font-weight:500;color:#111827}.fld>b sup{color:var(--mu)}
+.tag{display:inline-block;background:#e7e9ed;border-radius:10px;padding:0 9px;margin:1px 3px 1px 0;font-size:12.5px;white-space:nowrap}
+.smart{border:1px solid var(--ln);border-radius:4px;padding:3px 12px;background:#fff;font-size:12.5px;line-height:1.2}
+.nb{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--ln);margin:16px 0 0}.nb span{padding:8px 16px;border:1px solid transparent;border-bottom:0;color:var(--fg)}.nb span.on{border-color:var(--ln);border-top:2px solid var(--pri);background:#fff;color:var(--pri);margin-bottom:-1px}
+.tw{overflow-x:auto}table.o{border-collapse:collapse;width:100%;min-width:760px;background:#fff}
+table.o th{font-weight:600;text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:bottom}table.o td{padding:8px;border-bottom:1px solid #eef0f2;vertical-align:top}
+table.o tr.cur td{font-weight:600;color:#15803d}table.o tr.okr td{color:#15803d}table.o tr.inf td{color:#2563eb}
+.num{text-align:right}.ck{width:15px;height:15px;accent-color:var(--pri)}
+/* new items */
+.nw{background:#fff4ec!important;box-shadow:inset 0 0 0 1px var(--new)}
+.nn{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--new);color:#fff;font-size:10.5px;font-weight:700;margin-left:4px;vertical-align:1px}
+.bd{display:inline-block;border-radius:10px;padding:0 9px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.g{background:#dcfce7;color:#166534}.y{background:#fef3c7;color:#92400e}.r{background:#fee2e2;color:#b91c1c}.n{background:#eef0f2;color:#6b7280}
+input.i{width:90px;border:0;border-bottom:1px solid #adb5bd;background:transparent;font:inherit;padding:2px 0;color:var(--fg)}
+/* chatter */
+.chat .acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.msg{display:flex;gap:10px;margin:12px 0}.msg .av{flex:0 0 34px;height:34px;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:700}
+.msg small{color:var(--mu)}.sep{text-align:center;color:var(--mu);font-size:12px;border-bottom:1px solid var(--ln);line-height:0;margin:18px 0}.sep span{background:var(--bg);padding:0 8px}
+/* sim + notes */
+.sim{border:1px dashed var(--new);background:#fff;border-radius:6px;padding:8px 10px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.sim b{color:var(--new)}.sim button{border:1px solid #d1d5db;background:#fff;border-radius:4px;padding:3px 9px}
+.note{background:#fff;border:1px solid var(--new);border-left:4px solid var(--new);border-radius:6px;padding:10px 14px;margin-top:14px;font-size:13.5px}.note h4{margin:0 0 6px}.note ol,.note ul{margin:4px 0;padding-left:20px}
+/* settings */
+.set{display:flex;gap:0;min-height:420px}.set nav{flex:0 0 190px;background:#fff;border-right:1px solid var(--ln);padding:8px 0}.set nav div{padding:7px 16px}.set nav div.on{background:#e6f0ec;color:var(--pri);font-weight:600}
+.set main{flex:1;min-width:0;padding:0 16px}.blk h3{background:#eef0f2;margin:14px -16px 0;padding:6px 16px;font-size:15px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 24px;padding:12px 0}.box{display:flex;gap:10px;padding:10px 8px;min-width:0}.box>div{min-width:0}.box .t{font-weight:600}.box .h{color:var(--mu);font-size:13px}
+select.s{font:inherit;border:0;border-bottom:1px solid #adb5bd;background:transparent;padding:2px 0;max-width:100%;color:var(--fg)}
+@media(max-width:640px){.set{flex-direction:column}.set nav{flex:none;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln)}}
+</style></head><body>
+<div class="mk" role="tablist" aria-label="Màn hình mockup"><b>MOCKUP hạn duyệt</b>
+<button data-v="list">1. Cấu hình phê duyệt</button><button data-v="tpl">2. Mẫu phê duyệt</button><button data-v="set">3. Cài đặt</button><button data-v="rec">4. Phiếu (tab duyệt)</button><button data-v="ylist">5. Danh sách YCTD</button><button data-v="dev">6. Rà soát trên dev</button>
+<span style="margin-left:auto;opacity:.8">Nền cam + số tròn = phần thêm mới</span></div>
+<div id="app"></div>
+<script>
+/* ---------- dữ liệu lấy từ dev-kg (28/12/2026) ---------- */
+const TPL=[
+["Đánh giá hợp đồng (HRBP duyệt cuối)","","Đánh giá tái ký hợp đồng","contract.extension",["Đánh giá hợp đồng: QLTT","Đánh giá hợp đồng: HRBP","Đánh giá hợp đồng: Trưởng phòng HRBP"]],
+["Đánh giá hợp đồng (Giám đốc nhân sự duyệt cuối)","","Đánh giá tái ký hợp đồng","contract.extension",["Đánh giá hợp đồng: QLTT","Đánh giá hợp đồng: HRBP","Đánh giá hợp đồng: Giám đốc nhân sự"]],
+["Kế hoạch định biên – Level ≤ 4","Level ≤ 4: HRBP → HRD (HRBP lập thì bỏ bước HRBP)","Kế hoạch định biên","hr.headcount.period",["HRBP","Giám đốc Nhân sự (HRD)"]],
+["[TEST] Hợp đồng","","Hợp đồng nhân viên","hr.version",["HRBP / Phòng Nhân sự"]],
+["[TEST] Phụ lục hợp đồng","","Hợp đồng nhân viên","hr.version",["HRBP / Phòng Nhân sự"]],
+["[TEST] Tờ trình điều chuyển","","Điều chuyển, miễn nhiệm, bãi nhiệm, bổ nhiệm nhân sự","staff.transfer",["[TEST] QLTT","HRBP / Phòng Nhân sự","Giám đốc Nhân sự (HRD)"]],
+["[TEST] Tờ trình bổ nhiệm","","Điều chuyển, miễn nhiệm, bãi nhiệm, bổ nhiệm nhân sự","staff.transfer",["[TEST] QLTT","HRBP / Phòng Nhân sự","Giám đốc Nhân sự (HRD)"],[16,16,24]],
+["[TEST] Tờ trình kiêm nhiệm","","Điều chuyển, miễn nhiệm, bãi nhiệm, bổ nhiệm nhân sự","staff.transfer",["C&B phụ trách","Trưởng bộ phận HCNS"]],
+["[TEST] Điều chuyển tạm thời","","Điều chuyển, miễn nhiệm, bãi nhiệm, bổ nhiệm nhân sự","staff.transfer",["Trưởng bộ phận (test)","[TEST] Trưởng đơn vị tiếp nhận","Giám đốc Nhân sự (HRD)"]],
+["[TEST] Đơn xin thôi việc","","Yêu cầu nghỉ việc","resignation.letter",["[TEST] QLTT","Trưởng bộ phận","HRBP / Phòng Nhân sự"]],
+["[TEST] Đánh giá thử thách","","Đánh giá thử thách nhân viên","challenge.employee",["[TEST] QLTT","HRBP / Phòng Nhân sự"]],
+["Phiếu điều chỉnh định biên – Level ≤ 4","Level ≤ 4: HRBP → HRD (HRBP lập thì bỏ bước HRBP)","Phiếu điều chỉnh định biên","hr.headcount.adjustment",["HRBP","Giám đốc Nhân sự (HRD)"]],
+["YCTD – Trong định biên – Nhân viên","Trưởng BP → HRBP (Trưởng BP lập thì bỏ bước Trưởng BP)","Yêu cầu tuyển dụng","hr.recruitment.request",["Trưởng bộ phận","HRBP"],[8,16]],
+["Yêu cầu tài sản","","Phiếu cấp phát/thu hồi tài sản","kg.hr.asset.slip",["Yêu cầu tài sản: Quản lý trực tiếp"]],
+["Offer (trong khung lương)","Trong dải lương hoặc dưới Min: Trưởng phòng Tuyển dụng. Vượt Max: xem Offer (over range)","Offer","hr.applicant.offer",["Trưởng phòng Tuyển dụng"],[8]],
+["[TEST] Tờ trình điều chuyển – ngạch từ 4","","Điều chuyển, miễn nhiệm, bãi nhiệm, bổ nhiệm nhân sự","staff.transfer",["[TEST] QLTT","HRBP / Phòng Nhân sự","Giám đốc Nhân sự (HRD)","Ban Giám đốc (BOD)"]],
+["[TEST] Tờ trình bổ nhiệm – ngạch từ 4","","Điều chuyển, miễn nhiệm, bãi nhiệm, bổ nhiệm nhân sự","staff.transfer",["[TEST] QLTT","HRBP / Phòng Nhân sự","Giám đốc Nhân sự (HRD)","Ban Giám đốc (BOD)"]],
+["[TEST] Hợp đồng – ngạch từ 4","","Hợp đồng nhân viên","hr.version",["HRBP / Phòng Nhân sự","Giám đốc Nhân sự (HRD)"]],
+["[TEST] Phụ lục hợp đồng – ngạch từ 4","","Hợp đồng nhân viên","hr.version",["HRBP / Phòng Nhân sự","Giám đốc Nhân sự (HRD)"]],
+["Đơn làm thêm giờ","","Đơn làm thêm giờ","hr.overtime.request",["Đơn làm thêm giờ: Quản lý trực tiếp","Đơn làm thêm giờ: HRBP thẩm định","Đơn làm thêm giờ: Giám đốc Nhân sự (HRD)"]],
+["Đơn công tác / WFH","","Đơn đi công tác / WFH","hr.attendance.trip.request",["Đơn công tác / WFH: Quản lý trực tiếp"]],
+["Đơn chế độ con nhỏ","","Đơn chế độ con nhỏ","hr.child.care.request",["Đơn chế độ con nhỏ: Quản lý trực tiếp","Đơn chế độ con nhỏ: Bộ phận nhân sự xác nhận"]],
+["Offer (vượt khung lương)","","Offer","hr.applicant.offer",["Trưởng phòng Tuyển dụng","HRBP","Giám đốc Nhân sự (HRD)"],[8,8,16]],
+["Hồ sơ bảo hiểm","","Hồ sơ bảo hiểm","hr.social.insurance",["Hồ sơ bảo hiểm: HRBP"]],
+["Đối soát BHXH tháng","","Bảng tổng hợp BHXH tháng","kg.insurance.monthly",["Đối soát BHXH hàng tháng: Trưởng phòng Đối tác nhân sự","Đối soát BHXH hàng tháng: Ban Giám đốc"]],
+["Đơn nghỉ: tối đa 5 ngày","","Yêu cầu nghỉ phép","hr.leave.request",["Đơn nghỉ: Quản lý trực tiếp"]],
+["Đơn nghỉ: trên 5 ngày","","Yêu cầu nghỉ phép","hr.leave.request",["Đơn nghỉ: Quản lý trực tiếp","Đơn nghỉ: Trưởng đơn vị"],[8,8]],
+["Phiếu thay đổi ca","","Phiếu thay đổi ca","hr.change.shift",["Thay đổi ca: Quản lý trực tiếp"]],
+["Hồ sơ BHSK","","Bảo hiểm y tế","hr.health.insurance",["Hồ sơ BHSK: HRBP"]],
+["Kỳ khai báo BHXH","","Kỳ khai báo BHXH","kg.insurance.declaration",["Kỳ khai báo BHXH: Trưởng phòng Đối tác nhân sự"]],
+["Đổi thiết bị chấm công","","Yêu cầu đổi thiết bị chấm công","hr.attendance.device.request",["Đổi thiết bị chấm công: Nhân sự"]],
+["Đề xuất ca","","Đề xuất ca của nhân viên","hr.shift.proposal",["Đề xuất ca: Quản lý trực tiếp"]],
+["Phiếu xác nhận miễn chấm công","","Phiếu xác nhận miễn chấm công","hr.attendance.exemption.confirmation",["Phiếu xác nhận miễn chấm công: Quản lý trực tiếp"]],
+["Giải trình công","","Giải trình công","hr.attendance.explanation",["Giải trình công: Quản lý trực tiếp"]],
+["Đánh giá thử thách (HRBP duyệt cuối)","","Đánh giá thử thách nhân viên","challenge.employee",["Đánh giá thử thách: QLTT","Đánh giá thử thách: HRBP"]],
+["Đánh giá thử thách (Giám đốc nhân sự duyệt cuối)","","Đánh giá thử thách nhân viên","challenge.employee",["Đánh giá thử thách: QLTT","Đánh giá thử thách: HRBP","Đánh giá thử thách: Giám đốc nhân sự"]],
+["Điều chỉnh lương theo ngạch","","Điều chỉnh lương theo ngạch","kg.grade.wage.adjustment",["Trưởng bộ phận HCNS","Giám đốc Nhân sự (HRD)"]],
+["Phiếu thay đổi lịch làm việc","","Phiếu thay đổi lịch làm việc","hr.change.schedule",["Phiếu thay đổi lịch làm việc: Quản lý trực tiếp"]],
+["Kế hoạch định biên – Level ≥ 5","","Kế hoạch định biên","hr.headcount.period",["HRBP","Giám đốc Nhân sự (HRD)","Ban Giám đốc (BOD)"],[16,16,24]],
+["Phiếu điều chỉnh định biên – Level ≥ 5","","Phiếu điều chỉnh định biên","hr.headcount.adjustment",["HRBP","Giám đốc Nhân sự (HRD)","Ban Giám đốc (BOD)"]],
+["YCTD – Trong định biên – Quản lý","","Yêu cầu tuyển dụng","hr.recruitment.request",["Trưởng bộ phận","HRBP","Giám đốc Nhân sự (HRD)"],[8,16,16]],
+["YCTD – Ngoài định biên / ngân sách","","Yêu cầu tuyển dụng","hr.recruitment.request",["Trưởng bộ phận","HRBP","Giám đốc Nhân sự (HRD)","Ban Giám đốc (BOD)"],[8,16,16,24]],
+["Yêu cầu cập nhật hồ sơ","","Yêu cầu cập nhật hồ sơ","hr.employee.update.request",["Cập nhật hồ sơ: HRBP đơn vị duyệt"]],
+["Phiếu phân tích YCTD","","Phiếu phân tích YCTD","kg.recruitment.request.analysis",["Phiếu phân tích: Trưởng đơn vị","Offer: Trưởng phòng Tuyển dụng"]]
+].map(([name,desc,model,tech,steps,h])=>({name,desc,model,tech,steps,hours:steps.map((_,i)=>h?h[i]:0)}));
+const T=n=>TPL.findIndex(t=>t.name===n);
+
+/* 4 kiểu tab duyệt đang có trên dev */
+const LAYOUT={
+ A:{tab:"Lịch sử phê duyệt",cols:["Lần gửi duyệt","Bước phê duyệt","Người phê duyệt","Trạng thái","Người đã duyệt","Ngày xử lý","Ghi chú"]},
+ B:{tab:"Phê duyệt",cols:["Bước phê duyệt","Người phê duyệt","Người đã duyệt","Trạng thái","Thời gian","Mô tả"]},
+ C:{tab:"Tiến trình phê duyệt",cols:["Đề xuất","Bước phê duyệt","Người phê duyệt","Người đã duyệt","Mô tả","Tiến độ"]}};
+
+const REC={
+ db:{label:"Kế hoạch định biên DB-1-2062",layout:"A",app:"Quản lý tổ chức",menus:["Cơ cấu tổ chức","Sơ đồ tổ chức","Vị trí công việc","Định biên","Báo cáo","Cấu hình"],crumb:"Kế hoạch định biên",title:"Kế hoạch định biên 2062 – K&G Corp",pager:"3 / 15",
+  smart:"Phiếu điều chỉnh<br>0",h1:"DB-1-2062",h2:"Kế hoạch định biên 2062 – K&G Corp",
+  left:[["Công ty",'<a>K&amp;G Corp</a>'],["Năm","2062"],["Từ ngày","01/01/2062"],["Đến ngày","31/12/2062"]],right:[["Người lập",'<a>[005308] Lê Hồng Nhung</a>']],hasCur:1,
+  tabs:["Chi tiết định biên","Tổng hợp theo đơn vị"],states:["Dự thảo","Chờ duyệt","Đang duyệt","Đã duyệt"],tpl:"Kế hoạch định biên – Level ≥ 5",
+  ap:[["HRBP","Mitchell Admin"],["Giám đốc Nhân sự (HRD)","Mitchell Admin","Nguyễn Thu Hà"],["Ban Giám đốc (BOD)","Mitchell Admin","Nguyễn Tùng Lâm"]],
+  submit:"Headcount plan <b>DB-1-2062</b> of K&amp;G Corp for 2062 (round 1) waits for your approval.",by:"Mitchell Admin"},
+ yctd:{label:"Yêu cầu tuyển dụng YCTD-2026-0126",layout:"A",app:"Tuyển dụng",menus:["Yêu cầu tuyển dụng","Ứng viên","Phỏng vấn","Offer","Báo cáo","Cấu hình"],crumb:"Yêu cầu tuyển dụng",title:"YCTD-2026-0126",pager:"1 / 6",
+  h1:"YCTD-2026-0126",h2:"Cửa hàng trưởng",
+  left:[["Công ty",'<a>K&amp;G Corp</a>'],["Đơn vị",'<a>(18.SR-1000) Trần Văn Mai - Số 24, Khối 4, Thị trấn Kim Sơn, Huyện Quế Phong, Nghệ An</a>'],["Vị trí","Cửa hàng trưởng"]],right:[],
+  tabs:["Mô tả công việc","Thông tin bổ sung","Định biên","Tin tuyển dụng","Phân công tuyển dụng","Quá trình ứng tuyển"],states:["Dự thảo","Chờ duyệt","Đã duyệt","Đang tuyển","Hoàn tất"],fin:2,tpl:"YCTD – Trong định biên – Nhân viên",
+  ap:[["Mitchell Admin","Nguyễn Tùng Lâm","Trưởng bộ phận"],["HRBP","Mitchell Admin","Nguyễn Tùng Lâm"]],
+  submit:"Yêu cầu tuyển dụng <b>YCTD-2026-0126</b> chờ bạn phê duyệt.",by:"Nguyễn Tùng Lâm"},
+ leave:{label:"Đơn nghỉ PN.202612.0212",layout:"B",app:"Nghỉ phép",menus:["Đơn của tôi","Quản lý","Báo cáo","Cấu hình"],crumb:"Yêu cầu nghỉ phép",title:"PN.202612.0212",pager:"1 / 80",
+  h1:"PN.202612.0212",h2:"",left:[["Nhân viên",'<a>Mitchell Admin</a>'],["Loại ngày nghỉ","Nghỉ phép năm"]],right:[["Quản lý trực tiếp","—"]],
+  tabs:["Dòng nghỉ","Theo ngày"],after:["Hủy"],states:["Nháp","Chờ duyệt","Đang duyệt","Đã duyệt"],tpl:"Đơn nghỉ: trên 5 ngày",
+  ap:[["Mitchell Admin"],["Mitchell Admin"]],submit:"Đơn nghỉ <b>PN.202612.0212</b> chờ bạn phê duyệt.",by:"Mitchell Admin"},
+ tt:{label:"Tờ trình TTHCNS/2026/0213",layout:"C",app:"Nhân viên",menus:["Nhân viên","Tờ trình","Báo cáo","Cấu hình"],crumb:"Tờ trình nhân sự",title:"TTHCNS/2026/0213",pager:"1 / 40",
+  h1:"TTHCNS/2026/0213",h2:"",left:[["Loại","Bổ nhiệm"],["Nhân viên",'<a>—</a>']],right:[["Ngày đề xuất","—"]],
+  tabs:["Đề xuất của Trưởng phòng","Nhận xét của Phòng Nhân sự"],states:["Nháp","Duyệt đề xuất","Duyệt bổ nhiệm","Đã duyệt"],tpl:"[TEST] Tờ trình bổ nhiệm",
+  ap:[["Mitchell Admin","[TEST] QLTT"],["HRBP","Mitchell Admin","Nguyễn Tùng Lâm"],["Giám đốc Nhân sự (HRD)","Mitchell Admin","Nguyễn Tùng Lâm"]],submit:"Tờ trình <b>TTHCNS/2026/0213</b> chờ bạn phê duyệt.",by:"Mitchell Admin"}};
+
+/* ---------- lịch HC1 + ngày lễ (từ dev) ---------- */
+const SEG=[[480,720],[810,1050]],HOL=["2027-01-01","2027-01-02","2027-01-03"],DOW=["CN","T2","T3","T4","T5","T6","T7"];
+const p=n=>String(n).padStart(2,"0");
+const dt=t=>p(t.getUTCDate())+"/"+p(t.getUTCMonth()+1)+"/"+t.getUTCFullYear()+" "+p(t.getUTCHours())+":"+p(t.getUTCMinutes());
+const work=t=>{const d=t.getUTCDay(),m=t.getUTCHours()*60+t.getUTCMinutes();return d>0&&d<6&&!HOL.includes(t.toISOString().slice(0,10))&&SEG.some(([a,b])=>m>=a&&m<b)};
+const add=(t,h)=>{let x=+t,m=Math.round(h*60);while(m>0){if(work(new Date(x)))m--;x+=6e4}return new Date(x)};
+const between=(a,b)=>{let n=0;for(let x=+a;x<+b;x+=6e4)if(work(new Date(x)))n++;return n/60};
+const hh=v=>{v=Math.round(v*10)/10;return String(v).replace(".",",")+" giờ"};
+const T0=new Date("2026-12-28T10:00:00Z");
+
+/* ---------- state ---------- */
+let view="rec",tplIdx=T("YCTD – Trong định biên – Nhân viên"),recKey="yctd",onlyLate=false;const SIM={};
+function sim(k){if(!SIM[k])resetSim(k);return SIM[k]}
+function resetSim(k){SIM[k]={now:T0,round:1,state:1,rows:REC[k].ap.map((a,i)=>({round:1,i,got:i===0?T0:null,done:null,st:i===0?"approving":"not_approve"}))}}
+function tplOf(k){return TPL[T(REC[k].tpl)]}
+
+/* ---------- helpers ---------- */
+const nav=(app,menus)=>`<div class="o-nav"><span class="app"><i></i>${app}</span>${menus.map(m=>`<span class="m">${m}</span>`).join("")}<span class="r"><span>🐞</span><span>💬<sup>192</sup></span><span>⏰<sup>71</sup></span><span>K&amp;G Corp</span><span class="av">A</span><span class="db">Nguyễn Tùng Lâm<em>kg_dev</em></span></span></div>`;
+const cp=(crumbs,last,pager,extra="")=>`<div class="o-cp"><button class="btn btn-p" style="background:#fff;color:var(--pri)">Mới</button><div class="bc">${crumbs.map(c=>`<a data-go="${c[1]}">${c[0]}</a>`).join("")}<b>${last} ⚙</b></div>${extra}<div class="pager">${pager}<span class="ar">‹</span><span class="ar">›</span></div></div>`;
+function dueInfo(row,hours,now){
+ const h=hours[row.i];if(!row.got)return{due:null,html:'<span class="bd n">Chưa tới lượt</span>'};
+ if(!h)return{due:null,html:'<span class="bd n">Không tính hạn</span>'};
+ const due=add(row.got,h);
+ if(row.done){const late=between(due,row.done);return{due,html:late>0?`<span class="bd r">Xử lý trễ ${hh(late)}</span>`:'<span class="bd g">Xử lý đúng hạn</span>'}}
+ if(now>=due)return{due,html:`<span class="bd r">Quá hạn ${hh(between(due,now))}</span>`,late:true};
+ const left=between(now,due);return{due,html:`<span class="bd ${left<=2?"y":"g"}">${left<=2?"Sắp hạn":"Trong hạn"} · còn ${hh(left)}</span>`};
+}
+const STV={not_approve:"Chưa được phê duyệt",approving:"Đang phê duyệt",approved:"Đã duyệt",rejected:"Từ chối"};
+
+/* ---------- 1. list ---------- */
+function vList(){
+ return nav("Cài đặt",["Thiết lập Chung","Người dùng &amp; Công ty","Dịch thuật","Công cụ trò chơi hóa","Kỹ thuật","Cấu hình phê duyệt"])+
+ `<div class="o-cp"><button class="btn btn-p">Mới</button><div class="bc"><b>Cấu hình phê duyệt ⚙</b></div><div class="search">🔍 Tìm kiếm...</div><div class="pager">1-${TPL.length} / ${TPL.length}<span class="ar">‹</span><span class="ar">›</span></div></div>
+ <div class="body"><div class="tw"><table class="o"><thead><tr><th>#</th><th>Tên</th><th>Mô tả</th><th>Nhóm mẫu phê duyệt</th><th>Mẫu</th><th>tạo mới</th><th>Hoạt động</th><th class="nw">Có hạn duyệt<span class="nn">1</span></th></tr></thead><tbody>
+ ${TPL.map((t,i)=>`<tr data-tpl="${i}" style="cursor:pointer"><td>${i+1}</td><td>${t.name}</td><td>${t.desc}</td><td></td><td>${t.model}</td><td><input type="checkbox" class="ck" checked disabled></td><td><input type="checkbox" class="ck" checked disabled></td><td class="nw">${t.hours.some(Boolean)?t.hours.map(h=>h||"—").join(" → ")+" giờ":""}</td></tr>`).join("")}
+ </tbody></table></div>
+ <div class="note"><h4>Ghi chú mockup</h4><ol><li>Cột tuỳ chọn (ẩn mặc định), cho admin nhìn nhanh mẫu nào đã đặt hạn. Không bắt buộc làm. Bấm một dòng để mở mẫu.</li></ol></div></div>`;
+}
+/* ---------- 2. template form ---------- */
+function vTpl(){
+ const t=TPL[tplIdx];
+ return nav("Cài đặt",["Thiết lập Chung","Người dùng &amp; Công ty","Dịch thuật","Công cụ trò chơi hóa","Kỹ thuật","Cấu hình phê duyệt"])+cp([["Cấu hình phê duyệt","list"]],t.name,`${tplIdx+1} / ${TPL.length}`)+
+ `<div class="body"><div class="sheet" style="max-width:1150px"><div class="grid"><div>
+ <div class="fld"><b>Tên<sup>*?</sup></b><span>${t.name}</span></div><div class="fld"><b>Nhóm mẫu phê duyệt<sup>?</sup></b><span></span></div><div class="fld"><b>Mô tả<sup>?</sup></b><span>${t.desc}</span></div></div><div>
+ <div class="fld"><b>Hoạt động<sup>?</sup></b><span><input type="checkbox" class="ck" checked disabled></span></div><div class="fld"><b>Mẫu<sup>*?</sup></b><span>${t.model}</span></div><div class="fld"><b style="color:var(--mu)">Tên mô hình<sup>?</sup></b><span>${t.tech}</span></div><div class="fld"><b>Mọi người dùng đều có thể gửi<sup>?</sup></b><span><input type="checkbox" class="ck" checked disabled></span></div></div></div>
+ <div class="nb"><span>Người khởi tạo</span><span class="on">Các cấp phê duyệt</span><span>Điều khoản</span></div>
+ <div class="tw"><table class="o"><thead><tr><th>#</th><th></th><th>Cấp phê duyệt<span style="color:#dc2626">*</span></th><th>Mô tả</th><th>Giai đoạn phỏng vấn<span style="color:#dc2626">*</span></th><th class="nw">Thời hạn duyệt (giờ làm việc)<span class="nn">1</span></th><th></th></tr></thead><tbody>
+ ${t.steps.map((s,i)=>`<tr><td>${i+1}</td><td style="color:#9ca3af">⠿</td><td>${s}</td><td></td><td>Cả hai</td><td class="nw"><input class="i" type="number" min="0" max="200" data-h="${i}" value="${t.hours[i]||""}" aria-label="Thời hạn duyệt cấp ${i+1}"></td><td>🗑</td></tr>`).join("")}
+ <tr><td></td><td></td><td colspan="5"><a>Thêm một dòng</a></td></tr></tbody></table></div></div>
+ <div class="note"><h4>Ghi chú mockup</h4><ol><li><b>Thời hạn duyệt (giờ làm việc)</b>: số nguyên ≥ 0, đặt riêng từng cấp. Để trống hoặc 0 = cấp đó không tính hạn. 8 giờ = 1 ngày làm việc theo lịch ở màn 3.<br>Đồng hồ của một cấp chạy từ lúc phiếu <b>tới lượt cấp đó</b>. Đổi số giờ chỉ áp cho lượt tới lượt sau khi lưu, không tính lại phiếu đang chạy.</li></ol>
+ <p>Thử: đổi số giờ ở đây rồi sang màn 4 xem phiếu tính lại. Cột "Giai đoạn phỏng vấn" đang bắt buộc trên mọi mẫu dù chỉ dùng cho bổ nhiệm. Đề xuất ẩn với mẫu không phải tờ trình (tách issue riêng).</p></div></div>`;
+}
+/* ---------- 3. settings ---------- */
+function vSet(){
+ return nav("Cài đặt",["Thiết lập Chung","Người dùng &amp; Công ty","Dịch thuật","Công cụ trò chơi hóa","Kỹ thuật","Cấu hình phê duyệt"])+
+ `<div class="o-cp"><button class="btn btn-p">Lưu</button><button class="btn">Hủy bỏ</button><div class="bc"><b>Thiết lập</b></div><div class="search">🔍 Tìm kiếm...</div></div>
+ <div class="set"><nav><div>Thiết lập chung</div><div>Nhân viên</div><div>Tuyển dụng</div><div>Nghỉ phép</div><div class="on">Phê duyệt</div></nav><main><div class="blk"><h3>Thời hạn duyệt</h3><div class="boxes">
+ <div class="box nw"><div><div class="t">Lịch tính hạn duyệt<span class="nn">1</span></div><div class="h">Chỉ đếm giờ làm việc và trừ ngày nghỉ của lịch này. Áp cho mọi mẫu phê duyệt của công ty.</div><select class="s" aria-label="Lịch tính hạn duyệt"><option>[LLV.0047] Hành chính HC1 – Nghỉ T7, CN (08:00 - 17:30)</option><option>Hành chính HC2 – Nghỉ T7, CN (08:30 - 18:00)</option><option>Hành chính HC1 – Nghỉ chiều T7, CN</option></select></div></div>
+ <div class="box nw"><div><div class="t">Ngưỡng "Sắp hạn"<span class="nn">2</span></div><div class="h">Còn từ chừng này giờ làm việc trở xuống thì hiện màu vàng.</div><input class="i" type="number" value="2" aria-label="Ngưỡng sắp hạn"> giờ</div></div>
+ <div class="box nw"><div><div class="t">Nhắc người duyệt khi quá hạn<span class="nn">3</span></div><div class="h">Gửi thông báo cho người duyệt của bước đang quá hạn, lặp lại theo tần suất. Không tự duyệt, không chuyển cấp.</div>Mỗi <input class="i" type="number" value="1" aria-label="Tần suất nhắc"> ngày làm việc</div></div>
+ </div></div><div class="blk"><h3>Có sẵn trên dev (không dùng cho việc này)</h3><div class="boxes">
+ <div class="box"><div><div class="t">Nhắc duyệt sau (ngày)</div><div class="h">Nằm ở Nhân viên › Quy định nghỉ phép K&amp;G. Chỉ cho đơn nghỉ.</div></div></div>
+ <div class="box"><div><div class="t">Nhắc nhở người phê duyệt</div><div class="h">Của Bảng chấm công chuẩn Odoo (timesheet). Không liên quan phê duyệt nhân sự.</div></div></div></div></div>
+ <div class="note"><h4>Ghi chú mockup</h4><ol><li>Một lịch chung, không theo lịch từng người duyệt (lịch cửa hàng không có giờ cố định; một cấp có nhiều người duyệt). Mặc định = lịch làm việc của công ty.</li><li>Ngưỡng sắp hạn mặc định 2 giờ.</li><li>Lặp lại nhắc mỗi ngày làm việc cho tới khi bước được xử lý.</li></ol>
+ <p>Chưa chốt: menu "Phê duyệt" trong Cài đặt là chỗ đặt đề xuất; có thể gộp vào khối có sẵn nếu DEV muốn.</p></div></main></div>`;
+}
+/* ---------- 4. record ---------- */
+function vRec(){
+ const R=REC[recKey],S=sim(recKey),t=tplOf(recKey),L=LAYOUT[R.layout];
+ const cur=S.rows.find(r=>r.st==="approving"&&r.round===S.round);
+ const ci=cur?dueInfo(cur,t.hours,S.now):null;
+ const FIN=R.fin??R.states.length-1,done=S.state>=FIN,rej=S.state===-1;
+ const vis=R.layout==="A"?S.rows:S.rows.filter(r=>r.round===S.round);
+ let rows=vis.map(r=>{const d=dueInfo(r,t.hours,S.now),ap=R.ap[r.i].map(x=>`<span class="tag">${x}</span>`).join(""),by=r.done&&r.st!=="not_approve"?"Mitchell Admin":"",when=r.done?dt(r.done):"",step=t.steps[r.i];
+  const due=`<td class="nw">${d.due?dt(d.due):""}</td><td class="nw">${d.html}</td>`;
+  const cls=r.st==="approving"?"cur":r.st==="approved"?"okr":"";
+  if(R.layout==="A")return`<tr class="${cls}"><td>${vis.indexOf(r)+1}</td><td class="num">${r.round}</td><td>${step}</td><td>${ap}</td><td>${STV[r.st]}</td><td>${by}</td><td>${when}</td>${due}<td></td></tr>`;
+  if(R.layout==="B")return`<tr class="${cls}"><td>${step}</td><td>${ap}</td><td>${by}</td><td>${STV[r.st]}</td><td>${when}</td>${due}<td>${r.st==="approved"?"Đã duyệt":r.st==="approving"?"Bước duyệt hiện tại":r.st==="rejected"?"Từ chối":"Chưa đến bước"}</td></tr>`;
+  return`<tr class="${cls}"><td>${t.name}</td><td>${step}</td><td>${ap}</td><td>${by}</td><td>${r.st==="approved"?"Đã duyệt":r.st==="approving"?"Bước duyệt hiện tại":r.st==="rejected"?"Từ chối":"Chưa đến bước"}</td><td><input type="checkbox" class="ck" disabled ${r.st==="approving"?"checked":""}></td>${due}</tr>`});
+ const head=(R.layout==="A"?["#",...L.cols.slice(0,6)]:R.layout==="B"?L.cols.slice(0,5):L.cols).map(c=>`<th>${c}</th>`).join("")+`<th class="nw">Hạn duyệt<span class="nn">2</span></th><th class="nw">Tình trạng hạn<span class="nn">3</span></th>`+(R.layout==="A"?"<th>Ghi chú</th>":R.layout==="B"?"<th>Mô tả</th>":"");
+ const field=(k,v,nw)=>`<div class="fld ${nw?"nw":""}"><b>${k}<sup>?</sup></b><span>${v}</span></div>`;
+ const right=[...R.right.map(x=>field(...x)),...(R.hasCur?[field("Lần gửi duyệt",S.round),field("Người duyệt hiện tại",cur?`<span class="tag">${t.steps[cur.i]}</span>`:"")]:[]),
+   field('Hạn duyệt bước hiện tại<span class="nn">1</span>',cur?(ci.due?`${dt(ci.due)} ${ci.html}`:ci.html):"",true)].join("");
+ const steps=R.states.map((s,i)=>`<span class="${i===(rej?0:S.state)?"on":""}">${s}</span>`).join("");
+ const btns=done?"":rej?`<button class="btn btn-p" data-act="resubmit">Trình duyệt</button>`:`<button class="btn btn-p" data-act="ok">Phê duyệt</button><button class="btn btn-s" data-act="no">Từ chối</button>`;
+ /* chatter */
+ let chat=[];if(ci&&ci.late)chat.push(`<div class="msg nw" style="padding:6px;border-radius:6px"><div class="av" style="background:#6b21a8">B</div><div><b>OdooBot</b> <small>${dt(S.now)}</small> <span class="nn">4</span><br>Nhắc duyệt: <b>${R.h1}</b> đã quá hạn bước <b>${t.steps[cur.i]}</b> (hạn ${dt(ci.due)}, quá ${hh(between(ci.due,S.now))}). Người duyệt: ${R.ap[cur.i].join(", ")}.</div></div>`);
+ S.rows.filter(r=>r.done).slice().reverse().forEach(r=>chat.push(`<div class="msg"><div class="av" style="background:#64748b">M</div><div><b>Mitchell Admin</b> <small>${dt(r.done)}</small><br>${r.st==="rejected"?"Từ chối":"Đã duyệt"} bước ${t.steps[r.i]}</div></div>`));
+ chat.push(`<div class="msg"><div class="av" style="background:#64748b">M</div><div><b>${R.by}</b> <small>${dt(T0)}</small><br>${R.submit}</div></div>`);
+ return nav(R.app,R.menus)+cp([[R.crumb,""]],R.title,R.pager,R.smart?`<span class="smart">📝 ${R.smart}</span>`:"")+
+ `<div class="body"><div class="sim"><b>Giả lập (không có trên Odoo):</b> giờ hiện tại <b>${dt(S.now)}</b>
+ <button data-act="h2">+2 giờ làm việc</button><button data-act="d1">+1 ngày làm việc</button><button data-act="reset">Làm lại</button>
+ <span>· Loại phiếu:</span><select class="s" id="recSel" aria-label="Chọn loại phiếu">${Object.entries(REC).map(([k,v])=>`<option value="${k}" ${k===recKey?"selected":""}>${v.label} (tab "${LAYOUT[v.layout].tab}")</option>`).join("")}</select></div>
+ <div class="f-wrap"><div class="f-main"><div class="hdr">${btns}<div class="sb">${steps}</div></div>
+ <div class="sheet"><h1>${R.h1}</h1>${R.h2?`<h2>${R.h2}</h2>`:""}<div class="grid"><div>${R.left.map(x=>field(...x)).join("")}</div><div>${right}</div></div>
+ <div class="nb">${R.tabs.map(x=>`<span>${x}</span>`).join("")}<span class="on">${L.tab}</span>${(R.after||[]).map(x=>`<span>${x}</span>`).join("")}</div>
+ <div class="tw"><table class="o"><thead><tr>${head}</tr></thead><tbody>${rows.join("")}</tbody></table></div></div></div>
+ <div class="chat"><div class="acts"><button class="btn btn-p">Gửi tin</button><button class="btn">Ghi chú</button><button class="btn">Hoạt động</button></div>${chat.join("")}</div></div>
+ <div class="note"><h4>Ghi chú mockup – mẫu "${t.name}" (${t.hours.map(h=>h||"—").join(" → ")} giờ)</h4><ol>
+ <li><b>Hạn duyệt bước hiện tại</b>: hạn của bước đang chờ, kèm tình trạng. Ẩn khi phiếu không ở trạng thái chờ duyệt.</li>
+ <li><b>Hạn duyệt</b> = thời điểm phiếu tới lượt bước đó + số giờ của bước, chỉ đếm giờ làm việc theo lịch ở Cài đặt. Bước chưa tới lượt để trống.</li>
+ <li><b>Tình trạng hạn</b>: Trong hạn · còn X giờ (xanh) / Sắp hạn (vàng) / Quá hạn X giờ (đỏ) / Xử lý đúng hạn / Xử lý trễ X giờ / Không tính hạn / Chưa tới lượt. Từ chối cũng tính là đã xử lý.</li>
+ <li>Mỗi ngày làm việc nhắc một lần trên chatter + thông báo cho người duyệt của bước đang quá hạn.</li></ol>
+ <p>Thử: bấm +1 ngày làm việc vài lần để thấy Quá hạn; bấm Từ chối rồi Trình duyệt để thấy lần gửi duyệt mới tính lại từ đầu. Đổi "Loại phiếu" để xem 3 kiểu tab duyệt đang có trên dev; mỗi kiểu chỉ chèn thêm 2 cột, không đổi cột cũ.</p></div></div>`;
+}
+/* ---------- 5. YCTD list ---------- */
+const YL=[["YCTD-2026-0126","Cửa hàng trưởng","(18.SR-1000) Trần Văn Mai - Số 24, Khối 4…","Trưởng bộ phận",8,"2026-12-28T10:00:00Z"],["YCTD-2026-0122","Nhân viên kinh doanh PG","Showroom -169 Thái Hà","Giám đốc Nhân sự (HRD)",16,"2026-12-24T09:00:00Z"],["YCTD-2026-0115","Chuyên viên","Bộ phận Tổng hợp kế hoạch - K&G Corp","Ban Giám đốc (BOD)",24,"2026-12-25T09:00:00Z"],["YCTD-2026-0113","Cửa hàng trưởng","(19.SR-1000)Chị Hoa - 46 Nguyễn Văn Cừ…","Giám đốc Nhân sự (HRD)",16,"2026-12-28T14:00:00Z"],["YCTD-2026-0111","Nhân viên kinh doanh","Khu vực 10 Miền Trung Nam","Giám đốc Nhân sự (HRD)",16,"2026-12-24T10:00:00Z"]];
+function vYList(){
+ const now=new Date("2026-12-28T15:00:00Z");
+ const rows=YL.map(r=>{const d=dueInfo({i:0,got:new Date(r[5])},[r[4]],now);return{r,d}}).filter(x=>!onlyLate||x.d.late);
+ return nav("Tuyển dụng",["Yêu cầu tuyển dụng","Ứng viên","Phỏng vấn","Offer","Báo cáo","Cấu hình"])+
+ `<div class="o-cp"><button class="btn btn-p">Mới</button><div class="bc"><b>Yêu cầu tuyển dụng ⚙</b></div><div class="search">🔍 <span class="chip">Trạng thái: Chờ duyệt ×</span>${onlyLate?'<span class="chip nw">Quá hạn duyệt ×</span>':""}<span style="margin-left:auto">▾</span></div><div class="pager">1-${rows.length} / ${rows.length}</div></div>
+ <div class="body"><div style="background:#fff;border:1px solid var(--ln);border-radius:4px;padding:10px 14px;margin-bottom:10px;max-width:360px"><b>Bộ lọc</b><br>Của tôi cần duyệt<br><label class="nw" style="display:inline-block;padding:2px 6px;margin-top:4px"><input type="checkbox" class="ck" id="late" ${onlyLate?"checked":""}> Quá hạn duyệt<span class="nn">2</span></label><br><span class="nw" style="display:inline-block;padding:2px 6px;margin-top:2px">Sắp hạn duyệt</span></div>
+ <div class="tw"><table class="o"><thead><tr><th>Mã</th><th>Vị trí</th><th>Đơn vị</th><th>Trạng thái</th><th>Người duyệt hiện tại</th><th class="nw">Hạn duyệt<span class="nn">1</span></th><th class="nw">Tình trạng hạn<span class="nn">1</span></th></tr></thead><tbody>
+ ${rows.map(({r,d})=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>Chờ duyệt</td><td><span class="tag">${r[3]}</span></td><td class="nw">${dt(d.due)}</td><td class="nw">${d.html}</td></tr>`).join("")||'<tr><td colspan="7" style="color:var(--mu)">Không có phiếu quá hạn.</td></tr>'}
+ </tbody></table></div>
+ <div class="note"><h4>Ghi chú mockup</h4><ol><li>Hai cột lấy theo bước đang chờ của phiếu, cho phép sắp xếp theo hạn.</li><li>Bộ lọc "Quá hạn duyệt", "Sắp hạn duyệt" để HR rà phiếu tồn.</li></ol><p>Mã phiếu, vị trí, đơn vị, bước hiện tại lấy từ dev. Giờ gửi và số giờ là <b>số minh hoạ</b>, xem lúc 28/12/2026 15:00.</p></div></div>`;
+}
+/* ---------- 6. dev review ---------- */
+const DEV=[["Yêu cầu tuyển dụng","Lịch sử phê duyệt","A","Đợt 1"],["Offer","Lịch sử phê duyệt","A","Đợt 1"],["Kế hoạch định biên","Lịch sử phê duyệt","A","Đợt sau (Lâm quyết)"],["Phiếu điều chỉnh định biên","Lịch sử phê duyệt","A","Đợt sau (Lâm quyết)"],["Phiếu phân tích YCTD","Lịch sử xác nhận","A","Không áp dụng (đã chốt)"],
+["Yêu cầu nghỉ phép","Phê duyệt","B","Đợt sau · đã có cron nhắc riêng"],["Phiếu thay đổi ca","Phê duyệt","B","Đợt sau · đã có cron nhắc quá hạn riêng"],["Đơn làm thêm giờ","Phê duyệt","B","Đợt sau"],["Đơn đi công tác / WFH","Phê duyệt","B","Đợt sau"],["Đơn chế độ con nhỏ","Phê duyệt","B","Đợt sau"],["Đề xuất ca của nhân viên","Phê duyệt","B","Đợt sau"],["Yêu cầu đổi thiết bị chấm công","Phê duyệt","B","Đợt sau"],["Phiếu xác nhận miễn chấm công","Phê duyệt","B","Đợt sau"],["Yêu cầu cập nhật hồ sơ","Tiến trình phê duyệt","B","Đợt sau"],
+["Hồ sơ bảo hiểm","Phê duyệt","D","Đợt sau"],["Bảo hiểm y tế","Phê duyệt","D","Đợt sau"],["Bảng tổng hợp BHXH tháng","Phê duyệt","D","Đợt sau"],["Kỳ khai báo BHXH","Tiến trình phê duyệt","D","Đợt sau"],
+["Đánh giá tái ký hợp đồng","Tiến trình phê duyệt","C","Đợt sau"],["Điều chuyển / bổ nhiệm (tờ trình)","Tiến trình phê duyệt","C","Đợt sau"],["Yêu cầu nghỉ việc","Phê duyệt","C","Đợt sau"],["Đánh giá thử thách nhân viên","Tiến trình phê duyệt","C","Đợt sau"],["Giải trình công","Tiến trình phê duyệt","C","Đợt sau"],["Điều chỉnh lương theo ngạch","Phê duyệt","C","Đợt sau"],
+["Hợp đồng nhân viên","—","–","Không có tab duyệt trên form"],["Phiếu cấp phát/thu hồi tài sản","—","–","Không có tab duyệt trên form"],["Phiếu thay đổi lịch làm việc","—","–","Không có tab duyệt trên form"]];
+const LC={A:"Lần gửi duyệt | Bước phê duyệt | Người phê duyệt | Trạng thái | Người đã duyệt | Ngày xử lý | Ghi chú",B:"Bước phê duyệt | Người phê duyệt | Người đã duyệt | Trạng thái | Thời gian | Mô tả",C:"Đề xuất | Bước phê duyệt | Người phê duyệt | Người đã duyệt | Mô tả | Tiến độ",D:"Bước phê duyệt | Người phê duyệt | Trạng thái | Mô tả","–":"—"};
+function vDev(){
+ return nav("Cài đặt",["Rà soát trên dev-kg, 28/12/2026"])+`<div class="body"><div class="sheet"><h2>27 loại phiếu dùng chung bộ phê duyệt (44 mẫu)</h2>
+ <p>Trường hạn duyệt chỉ thêm <b>1 lần</b> ở bộ phê duyệt dùng chung. Riêng việc <b>hiện 2 cột</b> phải sửa màn hình từng loại phiếu, vì mỗi loại tự khai báo tab duyệt. Trên dev đang có <b>4 kiểu tab</b> khác nhau:</p>
+ <div class="tw"><table class="o"><thead><tr><th>Kiểu</th><th>Cột hiện có trên dev</th><th>Chèn 2 cột mới</th></tr></thead><tbody>
+ <tr><td>A</td><td>${LC.A}</td><td>trước "Ghi chú"</td></tr><tr><td>B</td><td>${LC.B}</td><td>trước "Mô tả"</td></tr><tr><td>C</td><td>${LC.C}</td><td>sau "Tiến độ" (kiểu này không có cột Trạng thái)</td></tr><tr><td>D</td><td>${LC.D}</td><td>trước "Mô tả"</td></tr></tbody></table></div>
+ <h2 style="margin-top:18px">Từng loại phiếu</h2><div class="tw"><table class="o"><thead><tr><th>#</th><th>Loại phiếu</th><th>Tên tab trên dev</th><th>Kiểu</th><th>Đề xuất</th></tr></thead><tbody>
+ ${DEV.map((d,i)=>`<tr class="${d[3]==="Đợt 1"?"nw":""}"><td>${i+1}</td><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join("")}</tbody></table></div>
+ <div class="note"><h4>Phát hiện khi rà</h4><ul>
+ <li>Cùng một bộ phê duyệt nhưng tên tab và cột mỗi phiếu một kiểu (Lịch sử phê duyệt / Phê duyệt / Tiến trình phê duyệt). Nên thống nhất về sau, không nằm trong issue này.</li>
+ <li>Nghỉ phép và Thay đổi ca đã có cron nhắc riêng. Khi bật hạn duyệt cho 2 phiếu này phải tắt cron cũ để không nhắc 2 lần.</li>
+ <li>Chatter đang hiện "x ngày quá hạn" của hoạt động "Approve document". Đó là hạn của hoạt động Odoo chuẩn, không phải hạn duyệt theo giờ làm việc. Nên cho hạn hoạt động = hạn duyệt mới để hai chỗ khớp nhau.</li>
+ <li>Mục "Nhắc nhở người phê duyệt" trong Cài đặt là của Bảng chấm công chuẩn, không dùng được.</li></ul></div></div></div>`;
+}
+/* ---------- render ---------- */
+function draw(){
+ document.querySelectorAll(".mk button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+ $("app").innerHTML={list:vList,tpl:vTpl,set:vSet,rec:vRec,ylist:vYList,dev:vDev}[view]();
+ const a=$("app");
+ a.querySelectorAll("[data-tpl]").forEach(r=>r.onclick=()=>{tplIdx=+r.dataset.tpl;view="tpl";draw()});
+ a.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{if(x.dataset.go){view=x.dataset.go;draw()}});
+ a.querySelectorAll("[data-h]").forEach(x=>x.onchange=()=>{TPL[tplIdx].hours[+x.dataset.h]=Math.min(Math.max(Math.round(+x.value)||0,0),200);Object.keys(SIM).forEach(k=>delete SIM[k])});
+ const rs=$("recSel");if(rs)rs.onchange=()=>{recKey=rs.value;draw()};
+ const lt=$("late");if(lt)lt.onchange=()=>{onlyLate=lt.checked;draw()};
+ a.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
+}
+function act(k){
+ const S=sim(recKey),R=REC[recKey],cur=S.rows.find(r=>r.st==="approving"&&r.round===S.round);
+ if(k==="h2")S.now=add(S.now,2);if(k==="d1")S.now=add(S.now,8);if(k==="reset")resetSim(recKey);
+ if(k==="ok"&&cur){cur.st="approved";cur.done=S.now;const nx=S.rows.find(r=>r.round===S.round&&r.i===cur.i+1);
+  const FIN=R.fin??R.states.length-1;if(nx){nx.st="approving";nx.got=S.now;S.state=Math.min(S.state+1,FIN-1)}else S.state=FIN}
+ if(k==="no"&&cur){cur.st="rejected";cur.done=S.now;S.state=-1}
+ if(k==="resubmit"){S.round++;if(R.layout!=="A")S.rows=S.rows.filter(r=>r.round!==S.round-1);R.ap.forEach((a,i)=>S.rows.push({round:S.round,i,got:i===0?S.now:null,done:null,st:i===0?"approving":"not_approve"}));S.state=1}
+ draw();
+}
+const $=i=>document.getElementById(i);
+document.querySelectorAll(".mk button").forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+draw();
+</script></body></html>

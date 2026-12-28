@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xác nhận đi làm &amp; tạo nhân viên – K&amp;G</title>
+<style>
+:root{color-scheme:light;--nav:#0b5a3f;--pri:#0b5a3f;--ln:#dee2e6;--fg:#374151;--mu:#6b7280;--bg:#f9fafb;--new:#e8590c;--red:#b91c1c}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}a{color:var(--pri)}
+.mk{background:#1f2937;color:#e5e7eb;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px;font-size:13px;position:sticky;top:0;z-index:5}
+.mk b{color:#fff;margin-right:8px}.mk button{background:#374151;border:0;color:#e5e7eb;border-radius:4px;padding:5px 12px}.mk button.on{background:var(--new);color:#fff}
+.o-nav{background:var(--nav);color:#fff;display:flex;align-items:center;height:46px;padding:0 12px;gap:18px;overflow-x:auto;white-space:nowrap}.o-nav .app{font-size:18px;display:flex;gap:8px;align-items:center}.o-nav .app i{width:22px;height:22px;border-radius:50%;border:5px solid #5eead4;display:inline-block}.o-nav .r{margin-left:auto;display:flex;gap:14px}.o-nav .db{font-size:11px;line-height:1.1}.o-nav .db em{display:block;background:#fef3c7;color:#333;font-style:normal;padding:0 4px}
+.o-cp{background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.bc a{font-size:13px;text-decoration:none}.bc b{display:block;font-weight:500;font-size:15px}
+.smart{display:flex;flex-wrap:wrap;margin-left:auto;margin-right:auto}.smart span{border:1px solid var(--ln);padding:3px 12px;font-size:12.5px;line-height:1.25;background:#fff;margin-left:-1px}
+.btn{border:1px solid var(--ln);background:#e7e9ed;color:var(--fg);border-radius:4px;padding:6px 12px}.btn-p{background:var(--pri);border-color:var(--pri);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.body{padding:12px 16px}.wrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.main{flex:1 1 640px;min-width:0}.chat{flex:0 1 400px;min-width:280px}
+.hdr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.sb{margin-left:auto;display:flex;flex-wrap:wrap}.sb span{background:#fff;border:1px solid var(--ln);padding:5px 14px;margin-left:-1px;font-size:13px;color:var(--mu)}.sb span.on{background:#e6f0ec;color:var(--pri);font-weight:600}
+.sheet{background:#fff;border:1px solid var(--ln);border-radius:4px;padding:18px 24px;min-width:0}.sheet h1{font-size:30px;font-weight:600;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}.fld{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:8px;padding:5px 0}.fld>b{font-weight:500;color:#111827}
+.tag{background:#e7e9ed;border-radius:10px;padding:1px 9px;font-size:12.5px}
+.nb{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--ln);margin-top:14px}.nb span{padding:8px 14px}.nb span.on{border:1px solid var(--ln);border-top:2px solid var(--pri);border-bottom:0;color:var(--pri);background:#fff;margin-bottom:-1px}
+.nw{background:#fff4ec!important;box-shadow:inset 0 0 0 2px var(--new);border-radius:4px}.chg{background:#fef9c3!important;box-shadow:inset 0 0 0 2px #ca8a04;border-radius:4px}
+.nn{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--new);color:#fff;font-size:11px;font-weight:700;margin-left:5px;padding:0 4px;vertical-align:1px}.nn.y{background:#ca8a04}
+.bug{color:var(--red);font-weight:600}
+.msg{display:flex;gap:10px;margin:12px 0}.av{flex:0 0 34px;height:34px;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:700}.msg small{color:var(--mu)}
+.sim{border:1px dashed var(--new);background:#fff;border-radius:6px;padding:8px 10px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}.sim>b{color:var(--new)}.sim button{border:1px solid #d1d5db;background:#fff;border-radius:4px;padding:3px 9px}.sim button.on{background:#714B67;color:#fff;border-color:#714B67}
+.sim input{font:inherit;padding:2px 4px;border:1px solid #d1d5db;border-radius:4px}
+.note{background:#fff;border:1px solid var(--new);border-left:4px solid var(--new);border-radius:6px;padding:10px 14px;margin-top:14px;font-size:13.5px}.note h4{margin:0 0 6px}.note ol{margin:4px 0;padding-left:20px}
+/* dialog */
+.ov{position:fixed;inset:0;background:#0006;display:none;align-items:flex-start;justify-content:center;padding:40px 12px;z-index:10;overflow:auto}.ov.show{display:flex}
+.dlg{background:#fff;border-radius:6px;width:min(720px,100%);box-shadow:0 10px 40px #0004}.dlg header{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--ln);font-size:18px}.dlg header button{margin-left:auto;border:0;background:none;font-size:22px;color:var(--mu)}
+.dlg .c{padding:16px 22px}.dlg footer{padding:12px 18px;border-top:1px solid var(--ln);display:flex;gap:6px}
+.dlg input[type=date],.dlg input[type=text]{font:inherit;border:0;border-bottom:1px solid #adb5bd;padding:3px 0;width:100%;max-width:260px;background:transparent;color:var(--fg)}
+.al{border-radius:4px;padding:8px 12px;margin:10px 0;font-size:13.5px}.al.w{background:#fff3cd;color:#664d03}.al.e{background:#f8d7da;color:#842029}.al.i{background:#e7f1ff;color:#084298}
+/* settings */
+.set{display:flex;min-height:300px}.set nav{flex:0 0 190px;background:#fff;border-right:1px solid var(--ln);padding:8px 0}.set nav div{padding:7px 16px}.set nav div.on{background:#e6f0ec;color:var(--pri);font-weight:600}.set main{flex:1;min-width:0}
+.blk h3{background:#eef0f2;margin:0;padding:8px 24px;font-size:15px}.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 24px;padding:14px 24px}.box{padding:10px;min-width:0}.box .t{font-weight:600}.box .h{color:var(--mu);font-size:13px}.box input{font:inherit;border:0;border-bottom:1px solid #adb5bd;width:120px;padding:2px 0;background:transparent;color:var(--fg);margin-top:6px}
+@media(max-width:640px){.set{flex-direction:column}.set nav{flex:none;display:flex;overflow-x:auto;border-right:0}}
+/* questions */
+.qwrap{max-width:980px;margin:0 auto;padding:16px}.qwrap h2{font-size:20px;margin:6px 0}.q{background:#fff;border:1px solid var(--ln);border-radius:8px;padding:14px 16px;margin:12px 0}.q h3{margin:0 0 6px;font-size:16px}.q .ex{background:#f3f4f6;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13.5px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}.opt div{border:1px solid var(--ln);border-radius:6px;padding:8px 10px}.opt div.rec{border-color:var(--pri);background:#f0f7f4}.opt b{display:block}
+.done{background:#fff;border:1px solid var(--ln);border-radius:8px;padding:12px 16px}.done table{border-collapse:collapse;width:100%}.done td{border-bottom:1px solid #eef0f2;padding:6px 8px;vertical-align:top}.pill{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;font-weight:600}.p1{background:#dcfce7;color:#166534}.p2{background:#fee2e2;color:#991b1b}.p3{background:#e0e7ff;color:#3730a3}.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}.flow>div{flex:1 1 150px;background:#fff;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:13px}.flow>div b{display:block;color:var(--pri)}.flow>div.hl{border:2px solid var(--new);background:#fff4ec}a.pill{text-decoration:none}.q{scroll-margin-top:60px}
+</style></head><body>
+<div class="mk"><b>K&amp;G · Tuyển dụng → Nhân viên</b><button data-v="demo">1. Demo hệ thống</button><button data-v="set">2. Cài đặt</button><button data-v="logic">3. Logic</button><button data-v="q">4. Câu hỏi chốt</button><span style="margin-left:auto;opacity:.85"><span class="nn">1</span> thêm mới · <span class="nn y">1</span> sửa lại</span></div>
+<div id="app"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg" id="dlg"></div></div>
+<script>
+/* Dữ liệu thật trên dev-kg 28/12/2026: ứng viên Phạm Thu Phương (id 245), OFR-2026-0086 */
+const A={name:"Phạm Thu Phương",email:"phthu2525@gmail.com",phone:"0394523097",yctd:"YCTD-2026-0116 - Chuyên viên coach – Học viện Aristino",job:"Chuyên viên coach – Học viện Aristino",dept:"Học viện Aristino",onboard:"2027-01-04",offer:"2027-01-04",prob:60,owner:"Đỗ Phương Anh"};
+let MAXBACK=3,view="demo";
+const S={today:"2027-01-05",actual:"2027-01-04",reason:"",done:null,sc:2};
+const SC=[["Đi làm đúng ngày onboard","2027-01-04","2027-01-04"],["Đến sớm CN 03/01, sáng T2 xác nhận","2027-01-04","2027-01-03"],["HR xác nhận trễ 1 ngày","2027-01-05","2027-01-04"],["HR xác nhận trễ 4 ngày","2027-01-08","2027-01-04"],["Chọn ngày tương lai","2027-01-04","2027-01-05"],["Đến muộn T5 07/01","2027-01-07","2027-01-07"],["Đến sớm sang tháng trước","2027-01-01","2026-12-31"]];
+const $=i=>document.getElementById(i),d=s=>new Date(s+"T00:00:00Z"),f=s=>s?s.split("-").reverse().join("/"):"",addD=(s,n)=>new Date(+d(s)+n*864e5).toISOString().slice(0,10),pEnd=x=>addD(x,A.prob-1);
+const DOW=["CN","T2","T3","T4","T5","T6","T7"],dw=s=>DOW[d(s).getUTCDay()];
+function check(){
+ const back=Math.round((d(S.today)-d(S.actual))/864e5),diff=S.actual!==A.onboard,mon=S.actual.slice(0,7)!==A.onboard.slice(0,7);
+ if(!S.actual)return{err:"Chọn Ngày đi làm thực tế."};
+ if(back<0)return{err:`Ngày đi làm thực tế không được sau hôm nay (${f(S.today)}).`};
+ if(back>MAXBACK)return{err:`Chỉ được lùi tối đa ${MAXBACK} ngày (từ ${f(addD(S.today,-MAXBACK))}). Ngày đã chọn lùi ${back} ngày. Liên hệ quản trị nếu cần lùi xa hơn.`};
+ if(diff&&!S.reason.trim())return{err:"Ngày đi làm thực tế khác Ngày onboard: nhập Lý do.",diff,mon,back,soft:1};
+ return{ok:1,diff,mon,back};
+}
+function nav(app,menus){return`<div class="o-nav"><span class="app"><i></i>${app}</span>${menus.map(m=>`<span>${m}</span>`).join("")}<span class="r"><span>K&amp;G Corp</span><span class="db">Nguyễn Tùng Lâm<em>kg_dev</em></span></span></div>`}
+function vDemo(){
+ const D=S.done,started=!!D;
+ const st=["…","Sơ tuyển","Phỏng vấn","Offer","Onboard","Loại/Hủy"];
+ const btns=started?`<button class="btn">Mở hồ sơ ứng viên</button><button class="btn">Mở hồ sơ nhân viên</button>`:
+  `<button class="btn btn-p nw" id="openDlg">Xác nhận đi làm &amp; tạo nhân viên<span class="nn y">1</span></button><button class="btn">Mở hồ sơ ứng viên</button><button class="btn">Đổi ngày bắt đầu</button><button class="btn">Hủy nhận việc</button>`;
+ const onb=started?`<span class="chg">${f(D.actual)}<span class="nn y">5</span></span>`:f(A.onboard);
+ const chat=[];
+ if(started){chat.push(`<div class="msg nw" style="padding:6px"><div class="av" style="background:#b91c1c">L</div><div><b>Nguyễn Tùng Lâm</b> <small>${f(S.today)}</small><span class="nn">5</span><br>Xác nhận đi làm ngày <b>${f(D.actual)}</b>${D.diff?` (Ngày onboard cũ ${f(A.onboard)}). Lý do: ${D.reason.replace(/</g,"&lt;")}`:""}.<br>Đã tạo nhân viên <a>[mã mới] ${A.name}</a>.${D.diff?`<br>Offer OFR-2026-0086: Ngày bắt đầu ${f(A.offer)} → ${f(D.actual)}; Thử việc ${f(D.actual)} → ${f(pEnd(D.actual))}.`:""}${D.mon?`<br>Định biên tính vào tháng ${D.actual.slice(5,7)}/${D.actual.slice(0,4)} (khác tháng dự kiến).`:""}</div></div>`)}
+ chat.push(`<div class="msg"><div class="av" style="background:#b91c1c">B</div><div><b style="color:#15803d">Đến hạn trong 7 ngày:</b> "Chuẩn bị nhận việc: ${A.name}" cho Bùi Thanh Hương<br>Chuẩn bị đón ${A.name} nhận việc, vị trí ${A.job}, ngày đi làm dự kiến ${f(A.onboard)}.</div></div>`);
+ chat.push(`<div class="msg"><div class="av" style="background:#b91c1c">Đ</div><div><b>Đỗ Phương Anh</b> <small>11:43 26/12</small><br>Chờ xác nhận Offer → Chờ onboard (Trạng thái ứng viên)<br>Không → 04/01/2027 (Ngày onboard)</div></div>`);
+ return nav("Tuyển dụng",["Yêu cầu tuyển dụng","Ứng viên","Báo cáo","Cấu hình"])+
+ `<div class="o-cp"><button class="btn" style="background:#fff">Mới</button><div class="bc"><a>Offer / OFR-2026-0086</a><b>${A.name} ⚙</b></div><div class="smart"><span>✎ Quá trình ứng tuyển<br>3</span><span>📅 1 cuộc họp<br>26/12/2026</span><span>📄 Offer<br>1</span>${started?'<span class="nw">👤 Nhân viên<br>1</span>':""}</div><span style="color:var(--mu)">1 / 1</span></div>
+ <div class="body"><div class="sim"><b>Giả lập (không có trên Odoo):</b> Hôm nay <input type="date" id="today" value="${S.today}" aria-label="Hôm nay giả lập"> (${dw(S.today)})<span>· Tình huống:</span>${SC.map((s,i)=>`<button data-sc="${i}" class="${S.sc===i?"on":""}">${s[0]}</button>`).join("")}<button id="rs">Làm lại</button></div>
+ <div class="wrap"><div class="main"><div class="hdr">${btns}<div class="sb">${st.map(s=>`<span class="${s==="Onboard"?"on":""}">${s}</span>`).join("")}</div></div>
+ <div class="sheet"><div style="color:var(--mu)">Ứng viên</div><h1>${A.name}</h1><div class="grid"><div>
+ <div class="fld"><b>Email</b><a>${A.email}</a></div><div class="fld"><b>Điện thoại</b><a>${A.phone}</a></div><div class="fld"><b>Hồ sơ ứng viên</b><a>[UV-2026-00185] ${A.name}</a></div></div><div>
+ <div class="fld"><b>Yêu cầu tuyển dụng</b><a>${A.yctd}</a></div><div class="fld"><b>Vị trí công việc</b><a>${A.job}</a></div><div class="fld"><b>Đơn vị ứng tuyển</b><span>${A.dept}</span></div>
+ <div class="fld"><b>Trạng thái ứng viên</b><span class="tag">${started?"Đã nhận việc":"Chờ onboard"}</span></div><div class="fld"><b>Người phụ trách tuyển dụng</b><span>${A.owner}</span></div></div></div>
+ <div class="nb"><span>Ghi chú</span><span>Thông tin ứng tuyển</span><span>Sơ vấn</span><span>Hồ sơ ứng viên</span><span class="on">Onboard</span></div>
+ <div class="grid" style="margin-top:10px"><div><div class="fld"><b>Ngày onboard</b><span>${onb}</span></div>
+ <div class="fld"><b>Ngày bắt đầu trên Offer</b><span>${started&&D.diff?`<span class="chg">${f(D.actual)}<span class="nn y">5</span></span>`:f(A.offer)}</span></div>
+ <div class="fld"><b>Thử việc (Offer)</b><span>${started&&D.diff?`<span class="chg">${f(D.actual)} → ${f(pEnd(D.actual))}<span class="nn y">5</span></span>`:`${f(A.offer)} → ${f(pEnd(A.offer))} (${A.prob} ngày)`}</span></div></div>
+ <div><div class="fld"><b>Ngày đi làm thực tế</b><span>${started?f(D.actual):""}</span></div><div class="fld"><b>Nhân viên</b><span>${started?`<a>[mã mới] ${A.name}</a>`:""}</span></div></div></div>
+ <div style="margin-top:8px"><b>Lịch sử đổi ngày bắt đầu</b><table style="width:100%;border-collapse:collapse;margin-top:4px;font-size:13px"><tr style="text-align:left;border-bottom:1px solid var(--ln)"><th>Ngày</th><th>Nguồn</th><th>Người</th><th class="nw">Lý do<span class="nn">4</span></th></tr>
+ <tr><td>04/01/2027</td><td>Phản hồi Offer</td><td>Đỗ Phương Anh</td><td class="nw"></td></tr>${started&&D.diff?`<tr class="nw"><td>${f(D.actual)}</td><td>Xác nhận đi làm</td><td>Nguyễn Tùng Lâm</td><td>${D.reason.replace(/</g,"&lt;")}</td></tr>`:""}</table></div>
+ </div></div><div class="chat"><div class="hdr"><button class="btn btn-p">Gửi tin</button><button class="btn">Ghi chú</button><button class="btn">Hoạt động</button></div>${chat.join("")}</div></div>
+ <p style="color:var(--mu)">Bấm một tình huống ở thanh giả lập để xem popup. Quy tắc đầy đủ ở màn 3, điểm chờ chốt ở màn 4.</p></div></div>`;
+}
+function dlg(){
+ const r=check(),diff=S.actual!==A.onboard;
+ $("dlg").innerHTML=`<header><span id="dlgT">Xác nhận đi làm &amp; tạo nhân viên<span class="nn y">1</span></span><button id="x" aria-label="Đóng">×</button></header><div class="c">
+ <div class="fld nw" style="padding:6px"><b>Ngày onboard<span class="nn">2</span></b><span>${f(A.onboard)} (${dw(A.onboard)})</span></div>
+ <div class="fld"><b><label for="act">Ngày đi làm thực tế<span style="color:#dc2626">*</span></label></b><span><input type="date" id="act" value="${S.actual}" max="${S.today}" min="${addD(S.today,-MAXBACK)}"> <small style="color:var(--mu)">${S.actual?dw(S.actual):""}</small><br><small class="nw" style="display:inline-block;padding:1px 4px">Từ ${f(addD(S.today,-MAXBACK))} đến ${f(S.today)} (hôm nay)<span class="nn">3</span></small></span></div>
+ ${diff?`<div class="fld nw" style="padding:6px"><b><label for="rsn">Lý do<span style="color:#dc2626">*</span><span class="nn">4</span></label></b><span><input type="text" id="rsn" value="${S.reason.replace(/"/g,"&quot;")}" placeholder="VD: Cửa hàng xếp ca từ CN 03/01"></span></div>
+ <div class="al w nw">⚠ Ngày đi làm thực tế khác Ngày onboard (${f(A.onboard)}). Khi xác nhận:<br>• Ngày onboard, Ngày bắt đầu trên Offer → ${f(S.actual)}<br>• Thử việc → ${f(S.actual)} – ${f(pEnd(S.actual))} (giữ ${A.prob} ngày)${S.actual.slice(0,7)!==A.onboard.slice(0,7)?`<br>• Định biên tính vào tháng ${S.actual.slice(5,7)}/${S.actual.slice(0,4)}: hệ thống kiểm lại suất tháng này`:""}<span class="nn">5</span></div>`:""}
+ ${r.err?`<div class="al e" role="alert">${r.err}</div>`:`<div class="al i">Hợp lệ. Bấm Xác nhận sẽ tạo nhân viên với ngày bắt đầu ${f(S.actual)}.</div>`}
+ </div><footer><button class="btn btn-p" id="ok" ${r.err?"disabled":""}>Xác nhận</button><button class="btn" id="cancel">Hủy bỏ</button></footer>`;
+ $("x").onclick=$("cancel").onclick=()=>$("ov").classList.remove("show");
+ $("act").onchange=e=>{S.actual=e.target.value;S.sc=-1;dlg()};
+ const rs=$("rsn");if(rs)rs.oninput=e=>{S.reason=e.target.value;const r2=check();$("ok").disabled=!!r2.err;const box=$("dlg").querySelector(".al.e,.al.i");box.className="al "+(r2.err?"e":"i");box.textContent=r2.err||`Hợp lệ. Bấm Xác nhận sẽ tạo nhân viên với ngày bắt đầu ${f(S.actual)}.`};
+ $("ok").onclick=()=>{const r2=check();if(r2.err)return;S.done={actual:S.actual,diff:r2.diff,mon:r2.mon,reason:S.reason};$("ov").classList.remove("show");draw()};
+}
+function vSet(){
+ return nav("Cài đặt",["Thiết lập Chung","Người dùng &amp; Công ty","Cấu hình phê duyệt"])+`<div class="o-cp"><button class="btn btn-p">Lưu</button><button class="btn">Huỷ bỏ</button><div class="bc"><b>Cài đặt</b></div></div>
+ <div class="set"><nav><div>Thiết lập Chung</div><div>Nhân viên</div><div class="on">Tuyển dụng</div><div>Chấm công</div></nav><main>
+ <div class="blk"><h3>Nhận việc</h3><div class="boxes">
+ <div class="box"><div class="t">Số ngày gửi thông báo chuẩn bị TS/CCDC trước ngày đi làm</div><div class="h">Số ngày trước ngày đi làm thì người phụ trách tài sản được thông báo chuẩn bị.</div><input value="7" aria-label="Số ngày thông báo tài sản" readonly></div>
+ <div class="box nw"><div class="t">Số ngày tối đa được lùi khi xác nhận đi làm<span class="nn">1</span></div><div class="h">Ngày đi làm thực tế được chọn lùi tối đa chừng này ngày so với hôm nay. Đếm theo ngày lịch, gồm cả cuối tuần và ngày lễ. 0 = chỉ được chọn hôm nay.</div><input type="number" min="0" max="31" id="mb" value="${MAXBACK}" aria-label="Số ngày tối đa được lùi"> ngày</div>
+ </div></div>
+ <div class="blk"><h3>Offer</h3><div class="boxes"><div class="box"><div class="t">Thời hạn phản hồi Offer (ngày)</div><input value="7" readonly aria-label="Thời hạn phản hồi Offer"></div><div class="box"><div class="t">Tỷ lệ lương thử việc (%)</div><input value="90,00" readonly aria-label="Tỷ lệ lương thử việc"></div><div class="box"><div class="t">Thời gian thử việc (ngày)</div><input value="30" readonly style="width:60px" aria-label="Thử việc từ"> đến <input value="60" readonly style="width:60px" aria-label="Thử việc đến"></div></div></div>
+ <div style="padding:0 24px 16px"><div class="note"><h4>Ghi chú</h4><ol><li>Mặc định <b>3</b> theo quy định K&amp;G. Đổi số ở đây rồi quay lại màn 1, popup sẽ áp theo số mới. Ví dụ hôm nay T2 04/01: được chọn từ T6 01/01 đến 04/01, nên người đi làm CN 03/01 vẫn xác nhận được.</li></ol></div></div></main></div>`;
+}
+const OK='<span class="pill p1">Đã rõ</span>',W=n=>`<a href="#" class="pill p2" data-q="${n}">Chờ chốt · câu ${n}</a>`;
+function vLogic(){
+ const R=[
+ ["A. Nút và popup",[
+  ["Tên nút và tiêu đề popup đổi thành <b>Xác nhận đi làm &amp; tạo nhân viên</b>. Chỉ hiện khi ứng viên <b>Chờ onboard</b> và chưa có hồ sơ nhân viên.",OK],
+  ["Ai được bấm nút: làm sau, cùng phần phân quyền.",'<span class="pill p3">Làm sau</span>'],
+  ["Popup gồm: <b>Ngày onboard</b> (chỉ đọc), <b>Ngày đi làm thực tế</b> (bắt buộc, mặc định = Ngày onboard), <b>Lý do</b>.",OK]]],
+ ["B. Ràng buộc ngày",[
+  ["Ngày đi làm thực tế <b>không được sau hôm nay</b>. Đến trước ngày onboard thì xác nhận được từ đúng ngày người đó đến.",OK],
+  ["Không được lùi quá <b>N ngày</b> so với hôm nay. N cấu hình trong Cài đặt, mặc định <b>3</b>.",OK],
+  ["Đổi N trong Cài đặt: áp dụng cho các lần xác nhận sau khi lưu, hồ sơ đã xác nhận không tính lại. Không cần ngày hiệu lực.",OK],
+  ["Khi xác nhận lùi ngày, ghi lịch sử hồ sơ: số ngày đã lùi và giới hạn tại thời điểm đó (VD: Lùi 2 ngày, giới hạn 3 ngày).",OK],
+  ["Đếm N theo ngày lịch, gồm cả cuối tuần và ngày lễ.",W(4)],
+  ["Không kiểm theo thứ trong tuần hay lịch làm việc: onboard chủ nhật hợp lệ (cửa hàng làm theo ca).",OK],
+  ["Không chặn theo kỳ công đã khoá.",OK]]],
+ ["C. Khi ngày thực tế khác Ngày onboard",[
+  ["Bắt buộc nhập <b>Lý do</b>.",OK],
+  ["Hình thức nhập Lý do.",W(2)],
+  ["<b>Ngày onboard</b> cập nhật theo ngày thực tế; thêm dòng lịch sử đổi ngày, nguồn \"Xác nhận đi làm\", kèm lý do; ghi chatter.",OK],
+  ["<b>Offer</b>: Ngày bắt đầu làm việc và thử việc từ/đến cập nhật theo ngày thực tế, giữ nguyên số ngày thử việc.",OK],
+  ["Chỉ đổi ngày (lương và điều khoản khác giữ nguyên) thì <b>không cần duyệt lại Offer</b>.",OK],
+  ["Ngày thực tế sang <b>tháng khác</b>: kiểm lại suất định biên của tháng đó.",OK],
+  ["Tháng đó hết suất: chặn hay chỉ cảnh báo.",W(1)],
+  ["Thông báo chuẩn bị tài sản đã gửi theo ngày cũ.",W(3)]]],
+ ["D. Sau khi xác nhận",[
+  ["Tạo hồ sơ nhân viên; ứng viên chuyển <b>Đã nhận việc</b>.",OK],
+  ["Phiên bản hồ sơ và hợp đồng thử việc (nếu có) tính từ <b>Ngày đi làm thực tế</b>, không lấy ngày bấm nút.",OK]]],
+ ["E. Không đổi",[
+  ["<b>Đổi ngày bắt đầu</b> vẫn chỉ cho chọn từ hôm nay trở đi, dùng trước khi người mới đến.",OK]]]];
+ const ex=[["T2 04/01","04/01","Được. Đúng ngày onboard, không cần lý do."],["T2 04/01","CN 03/01","Được. Lùi 1 ngày, nhập lý do."],["T3 05/01","T2 04/01","Được. HR xác nhận trễ 1 ngày."],["T6 08/01","T2 04/01","Chặn. Lùi 4 ngày, quá 3."],["T2 04/01","T3 05/01","Chặn. Ngày tương lai."],["T5 07/01","T5 07/01","Được. Đến muộn, nhập lý do."]];
+ return `<div class="qwrap"><h2>Logic: Xác nhận đi làm &amp; tạo nhân viên</h2>${FLOW}<p style="color:var(--mu)">Dòng "Chờ chốt" là đề xuất, chưa áp dụng cho tới khi có câu trả lời ở màn 4.</p>
+ ${R.map(g=>`<div class="done" style="margin:10px 0"><b>${g[0]}</b><table>${g[1].map(r=>`<tr><td>${r[0]}</td><td style="width:150px;text-align:right">${r[1]}</td></tr>`).join("")}</table></div>`).join("")}
+ <h2>Ví dụ (Ngày onboard T2 04/01/2027, lùi tối đa 3 ngày)</h2><div class="done" style="overflow-x:auto"><table><tr><td><b>Hôm nay</b></td><td><b>Ngày đi làm chọn</b></td><td><b>Kết quả</b></td></tr>${ex.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div></div>`;
+}
+const FLOW=`<div class="flow"><div><b>1. Offer được duyệt</b>Hệ thống gửi thư mời, có ngày bắt đầu làm việc.</div><div><b>2. Ứng viên đồng ý</b>HR ghi nhận phản hồi. Ứng viên chuyển <i>Chờ onboard</i>, Ngày onboard = ngày trên Offer.</div><div><b>3. Trước ngày đi làm</b>Người phụ trách tài sản được báo chuẩn bị. Đổi lịch thì HR bấm <i>Đổi ngày bắt đầu</i>.</div><div class="hl"><b>4. Người mới đến làm</b>HR bấm <i>Xác nhận đi làm &amp; tạo nhân viên</i>, chọn ngày đi làm thực tế.</div><div><b>5. Hệ thống tạo nhân viên</b>Ứng viên chuyển <i>Đã nhận việc</i>.</div></div><p style="font-size:13px;color:var(--mu)">Nút ở bước 4 hiện khi ứng viên đang <b>Chờ onboard</b> và chưa có hồ sơ nhân viên.</p>`;
+const Q=[
+ ["Người mới đến sớm, rơi vào tháng đã hết suất định biên: chặn hay cho qua?",
+  "Ở bước 4, ngày đi làm thực tế thuộc <b>tháng khác</b> với Ngày onboard, nên người này được tính vào định biên của tháng đó.",
+  "Offer và Ngày onboard là 04/01/2027. Người mới đi làm từ 31/12/2026. HR chọn 31/12, nhưng định biên tháng 12 của vị trí đã đủ người.",
+  [["Chặn","HR không tạo được nhân viên. Phải điều chỉnh định biên tháng 12 xong rồi quay lại bấm.",1],["Chỉ cảnh báo","Vẫn tạo nhân viên, hiện cảnh báo vượt định biên và ghi lại lịch sử."]]],
+ ["Ngày đi làm khác Ngày onboard: HR ghi lý do bằng cách nào?",
+  "Ở bước 4, khi HR chọn ngày khác Ngày onboard, popup bắt buộc ghi lý do.",
+  "Ngày onboard T2 04/01, người mới đi làm từ CN 03/01 vì cửa hàng xếp ca sớm.",
+  [["Gõ tự do","HR tự ghi vài chữ. Không phải cấu hình gì.",1],["Chọn từ danh sách","Thống kê được vì sao hay lệch ngày, nhưng phải lập và duy trì danh sách lý do."]]],
+ ["Người mới đến sớm hơn ngày đã báo: có cần báo lại bộ phận chuẩn bị tài sản không?",
+  "Ở bước 3, người phụ trách tài sản đã được báo chuẩn bị theo Ngày onboard. Đến bước 4, ngày thực tế sớm hơn.",
+  "Đã báo chuẩn bị máy tính, thẻ ra vào cho ngày 04/01. Người mới đến từ 03/01.",
+  [["Không báo lại","Lần đổi ngày chỉ được ghi trong lịch sử hồ sơ.",1],["Báo lại theo ngày mới","Hệ thống đổi hạn việc \"Chuẩn bị nhận việc\" và gửi thông báo lại."]]],
+ ["Giới hạn lùi 3 ngày có tính cả chủ nhật và ngày lễ không?",
+  "Ở bước 4, HR thường bấm sau khi người mới đã đến vài ngày. Hệ thống chỉ cho chọn lùi tối đa 3 ngày.",
+  "Người mới đi làm T5 31/12. HR nghỉ lễ và cuối tuần, đến T2 04/01 mới bấm. Tính ngày lịch là lùi 4 ngày, tính ngày làm việc của HR là lùi 1 ngày.",
+  [["Tính ngày lịch (gồm CN, lễ)","Dễ hiểu, áp dụng giống nhau cho mọi đơn vị. Trường hợp ví dụ bị chặn.",1],["Chỉ tính ngày làm việc của HR","Trường hợp ví dụ được qua, nhưng phải quy định dùng lịch làm việc nào."]]]];
+function vQ(){
+ return `<div class="qwrap"><h2>Câu hỏi cần chốt: tạo nhân viên từ tuyển dụng</h2>${FLOW}<p style="color:var(--mu)">Ô viền xanh là phương án đề xuất.</p>
+ ${Q.map((q,i)=>`<div class="q" id="q${i+1}"><h3>${i+1}. ${q[0]}</h3><p style="margin:4px 0">${q[1]}</p><div class="ex"><b>Ví dụ:</b> ${q[2]}</div><div class="opt">${q[3].map(o=>`<div class="${o[2]?"rec":""}"><b>${o[0]}${o[2]?" (đề xuất)":""}</b>${o[1]}</div>`).join("")}</div></div>`).join("")}</div>`;
+}
+function draw(){
+ document.querySelectorAll(".mk button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+ $("app").innerHTML={demo:vDemo,set:vSet,logic:vLogic,q:vQ}[view]();
+ const o=$("openDlg");if(o)o.onclick=()=>{$("ov").classList.add("show");dlg();$("act").focus()};
+ const t=$("today");if(t)t.onchange=e=>{if(e.target.value){S.today=e.target.value;S.sc=-1;draw()}};
+ document.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const s=SC[+b.dataset.sc];S.sc=+b.dataset.sc;S.today=s[1];S.actual=s[2];S.reason="";S.done=null;draw();$("ov").classList.add("show");dlg()});
+ const rs=$("rs");if(rs)rs.onclick=()=>{S.done=null;S.reason="";S.actual=A.onboard;draw()};
+ const mb=$("mb");if(mb)mb.onchange=e=>{MAXBACK=Math.min(Math.max(Math.round(+e.target.value)||0,0),31);e.target.value=MAXBACK;S.done=null};
+ document.querySelectorAll("a[data-q]").forEach(a=>a.onclick=e=>{e.preventDefault();view="q";draw();$("q"+a.dataset.q).scrollIntoView({block:"center"})});
+}
+document.querySelectorAll(".mk button").forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").classList.remove("show")});
+draw();
+</script></body></html>

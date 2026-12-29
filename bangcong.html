@@ -34,6 +34,8 @@ button{font:inherit;cursor:pointer}
 .o_btns{display:flex;gap:6px}
 .btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:4px;padding:5px 12px;font-size:14px}
 .btn:hover{background:var(--brand-d)}
+.seg{display:inline-flex;margin-left:10px;border:1px solid #ced4da;border-radius:4px;overflow:hidden}.seg button{border:0;background:#fff;padding:5px 12px;font-size:13px;color:#495057}.seg button.on{background:#00523f;color:#fff}
+.kbh{background:#e8eefb;color:#2b4a8b}.kkl{background:#f3e8f1;color:#8a3d75}
 .btn.sec{background:#e9ecef;border-color:#e9ecef;color:#212529}.btn.sec:hover{background:#dee2e6}
 .o_search{flex:1;display:flex;justify-content:center;min-width:420px}
 .o_sbox{position:relative;display:flex;width:min(760px,100%);border:1px solid #ced4da;border-radius:4px;height:38px;align-items:center}
@@ -135,7 +137,7 @@ tr.o_foot td.st{z-index:3}
   <div class="o_bc">
     <div class="t">Bảng công tổng hợp <svg viewBox="0 0 16 16"><path d="M8 5.5A2.5 2.5 0 1 0 8 10.5 2.5 2.5 0 0 0 8 5.5zm6 3.3V7.2l-1.7-.4a4.7 4.7 0 0 0-.5-1.2l.9-1.5-1.1-1.1-1.5.9a4.7 4.7 0 0 0-1.2-.5L8.8 1.7H7.2l-.4 1.7a4.7 4.7 0 0 0-1.2.5l-1.5-.9L3 4.1l.9 1.5a4.7 4.7 0 0 0-.5 1.2L1.7 7.2v1.6l1.7.4c.1.4.3.8.5 1.2l-.9 1.5L4.1 13l1.5-.9c.4.2.8.4 1.2.5l.4 1.7h1.6l.4-1.7c.4-.1.8-.3 1.2-.5l1.5.9 1.1-1.1-.9-1.5c.2-.4.4-.8.5-1.2z"/></svg></div>
   </div>
-  <div class="o_btns"><button class="btn" id="btnXls">Xuất Excel</button><button class="btn sec" id="btnPrint">In</button></div>
+  <div class="o_btns"><button class="btn" id="btnXls">Xuất Excel</button><button class="btn sec" id="btnPrint">In</button><span class="seg" id="seg"><button data-m="sym" class="on">Ký hiệu</button><button data-m="num">Số</button></span></div>
   <div class="o_search">
     <div class="o_sbox">
       <span class="mag">🔍</span>
@@ -236,6 +238,12 @@ function dayInfo(e,day){
   if(e.kind==='store')return{coef:1,hrs:8,ca:'09:00–18:00, nghỉ 1 giờ'};
   return{coef:1,hrs:8,ca:'08:00–17:30, nghỉ 1,5 giờ'};
 }
+/* chế độ Số: ô = công hưởng lương công ty của ngày (làm việc + CT/WFH + nghỉ nhóm công ty có lương) */
+const BHXH=['OM','CO','TS','VS','DS','TNL'];
+function numOf(c){if(!c)return null;if(c.s==='OFF')return{v:'OFF',cls:'koff'};
+  const r2=v=>Math.round(v*100)/100;let pay=c.work+c.ct,bh=0,kl=0;
+  for(const k in c.leave){if(BHXH.includes(k))bh+=c.leave[k];else if(k==='KL')kl+=c.leave[k];else pay+=c.leave[k]}
+  pay=r2(pay);return{v:pay,bh:r2(bh),kl:r2(kl),cls:bh>0&&pay===0?'kbh':kl>0&&pay===0?'kkl':pay===0?'k0':pay<1?'k05':pay>=2?'k2':'k1'}}
 function stdWork(e,days){let s=0;const x=e.x||{};days.forEach(d=>{if(x.join&&d.d<x.join)return;if(e.kind==='store'){if(!(x.off||[]).includes(d.d))s+=1}else if(d.w!==0){if(d.w===6){if(e.kind==='office6')s+=.5}else s+=1}});return s}
 function calc(e,days){
   const cells=days.map(d=>cell(e,d));
@@ -249,7 +257,7 @@ function calc(e,days){
   return{cells,r};
 }
 /* ---------- trạng thái UI ---------- */
-const S={unit:'',q:'',f:new Set(),group:'unit',closed:new Set()};
+const S={mode:'sym',unit:'',q:'',f:new Set(),group:'unit',closed:new Set()};
 const $=id=>document.getElementById(id);
 const fmt=v=>v===0||v===''||v==null?'':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtI=v=>v?Number(v).toLocaleString('vi-VN'):'';
@@ -258,12 +266,12 @@ const COLS=[ // [nhãn, khóa, kiểu int, nhóm]
  ['Công làm việc','work'],['Công tác / WFH','ct'],
  ['Phép năm','P','',GC],['Nghỉ bù','NB','',GC],['Nghỉ chế độ','CD','',GC],['Nghỉ lễ','NL','',GC],['Sinh nhật','SN','',GC],['Nghỉ không lương','KL','',GC],
  ['Ốm','OM','',GB],['Con ốm','CO','',GB],['Thai sản','TS','',GB],['Vợ sinh','VS','',GB],['Dưỡng sức','DS','',GB],['TNLĐ','TNL','',GB],
- ['Tổng công hưởng lương','tot'],['Công chuẩn','std'],['Công vượt','sur'],['Làm thêm (giờ)','ot'],['Phút thiếu','miss','i'],['Ngạch lương (P1)','p1','i']];
+ ['Tổng công hưởng lương','tot'],['Tổng công BHXH','bhxh'],['Công chuẩn','std'],['Công vượt','sur'],['Làm thêm (giờ)','ot'],['Phút thiếu','miss','i'],['Ngạch lương (P1)','p1','i']];
 function rows(){
   const days=mkDays(P);
   return EMP.filter(e=>(!S.unit||e.unit===S.unit)&&(!S.q||(e.code+' '+e.name).toLowerCase().includes(S.q.toLowerCase()))).map(e=>({e,...calc(e,days)})).filter(({r})=>(!S.f.has('err')||r.zero)&&(!S.f.has('miss')||r.miss)&&(!S.f.has('leave')||r.hasLeave)&&(!S.f.has('ot')||r.ot));
 }
-function renderLegend(){
+function renderLegend(){if(S.mode==='num'){$('legend').innerHTML='<span class="cell"><span class="sym k1">1.00</span>Công hưởng lương công ty của ngày</span><span class="cell"><span class="sym k05">0.56</span>Có nghỉ không lương / BHXH theo giờ</span><span class="cell"><span class="sym kbh">0.00</span>Nghỉ BHXH cả ngày (công BHXH ở cột Tổng công BHXH)</span><span class="cell"><span class="sym kkl">0.00</span>Nghỉ không lương</span><span class="cell"><span class="sym k0">0.00</span>Có ca, không công</span><span class="cell"><span class="sym koff">OFF</span>Nghỉ tuần</span><span class="cell" style="color:#9aa0a6">Bấm ô vẫn xem chi tiết loại công</span>';return}
   const L=[['1','k1','Đủ công'],['0.5','k05','Nửa công'],['2','k2','Ca 2 công'],['P','kl','Nghỉ cả ngày (mã loại nghỉ)'],['0.5P/0.5X','kmix','Nghỉ theo giờ / nửa ngày: công nghỉ + công làm (bấm ô xem số giờ)'],['CT','kct','Công tác / WFH'],['NL','knl','Nghỉ lễ'],['0','k0','Có ca, không công'],['OFF','koff','Nghỉ tuần / ca OFF']];
   $('legend').innerHTML=L.map(([s,c,t])=>`<span class="cell"><span class="sym ${c}">${s}</span>${t}</span>`).join('')+'<span class="cell"><span class="sym miss" style="position:relative">1</span>Có phút thiếu</span><span class="cell" style="color:#9aa0a6">Ô trống: ngày chưa tới / trước ngày vào làm</span>';
 }
@@ -300,7 +308,7 @@ function render(){
     list.forEach(({e,cells,r})=>{
       i++;COLS.forEach(([,k])=>{if(k!=='p1')tot[k]=(tot[k]||0)+(r[k]||0)});
       h+=`<tr class="row"><td class="st c0">${i}</td><td class="st c1">${e.code}</td><td class="st c2">${e.name}</td><td>${e.title}</td><td style="text-align:center">${e.join}</td>`;
-      cells.forEach((c,k)=>h+=c?`<td class="d ${c.cls}${c.miss?' miss':''}${days[k].wk&&c.cls==='koff'?' wk':''}" data-e="${e.code}" data-d="${k}">${c.s}</td>`:`<td class="${days[k].wk?'wk':''}"></td>`);
+      cells.forEach((c,k)=>{if(!c){h+=`<td class="${days[k].wk?'wk':''}"></td>`;return}const nn=S.mode==='num'?numOf(c):null;const txt=nn?(nn.v==='OFF'?'OFF':nn.v.toFixed(2)):c.s,cls=nn?nn.cls:c.cls;h+=`<td class="d ${cls}${c.miss?' miss':''}${days[k].wk&&cls==='koff'?' wk':''}" data-e="${e.code}" data-d="${k}"${nn&&nn.bh?` title="Công BHXH ${nn.bh}"`:''}>${txt}</td>`});
       COLS.forEach(([,k,t])=>{const v=k==='p1'?e.p1:r[k];h+=`<td class="n${k==='tot'?' tot':''}">${t?fmtI(v):fmt(v)}</td>`});
       h+='</tr>';
     });
@@ -344,7 +352,7 @@ async function exportXlsx(){
   const ws=wb.addWorksheet('Bang cham cong',{views:[{state:'frozen',xSplit:5,ySplit:4}],pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0}});
   const NC=[['Công làm việc','work'],['CT / WFH','ct'],['P','P'],['NB','NB'],['CĐ','CD'],['Nghỉ lễ','NL'],['SN','SN'],['NKL','KL'],['Ốm','OM'],['Con ốm','CO'],['Thai sản','TS'],['Vợ sinh','VS'],['Dưỡng sức','DS'],['TNLĐ','TNL']];
   const OT=['O10 · 100%','O15 · 150% ngày thường','O20 · 200% ngày nghỉ','O21 · 210% đêm ngày thường','O27 · 270% đêm ngày nghỉ','O30 · 300% ngày lễ','O39 · 390% đêm ngày lễ'];
-  const TAIL=[['Công chuẩn','std'],['Tổng công hưởng lương','tot'],['Công vượt chuyển nghỉ bù','sur'],['Tổng làm thêm (giờ)','ot'],['Phút thiếu','miss'],['Ca / lịch làm việc','cal'],['Check','chk'],['Ngạch lương (P1)','p1']];
+  const TAIL=[['Công chuẩn','std'],['Tổng công hưởng lương','tot'],['Tổng công BHXH','bhxh'],['Công vượt chuyển nghỉ bù','sur'],['Tổng làm thêm (giờ)','ot'],['Phút thiếu','miss'],['Ca / lịch làm việc','cal'],['Check','chk'],['Ngạch lương (P1)','p1']];
   const cD=6,cNC=cD+N,cOT=cNC+NC.length,cT=cOT+OT.length,last=cT+TAIL.length-1;
   const thin={style:'thin',color:{argb:'FF9CA3AF'}},B={top:thin,left:thin,bottom:thin,right:thin};
   const HF={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9E1F2'}},WK={type:'pattern',pattern:'solid',fgColor:{argb:'FFFCE4D6'}};
@@ -363,7 +371,7 @@ async function exportXlsx(){
   ws.getColumn(1).width=5;ws.getColumn(2).width=10;ws.getColumn(3).width=24;ws.getColumn(4).width=22;ws.getColumn(5).width=11;
   for(let k=0;k<N;k++)ws.getColumn(cD+k).width=6.2;
   for(let k=cNC;k<=last;k++)ws.getColumn(k).width=9.5;
-  ws.getColumn(cT+5).width=22;ws.getColumn(cT+6).width=8;ws.getColumn(cT+7).width=13;
+  ws.getColumn(cT+6).width=22;ws.getColumn(cT+7).width=8;ws.getColumn(cT+8).width=13;
   // dữ liệu
   const FILL={k05:'FFFFF4D6',k0:'FFFDE2E2',kl:'FFDFF2E8',kct:'FFECE4FB',knl:'FFDDE9FF'};
   let r=5,stt=0;
@@ -374,18 +382,18 @@ async function exportXlsx(){
       const row=ws.getRow(r);stt++;
       const [dd,mm,yy]=e.join.split('/').map(Number);const vals=[stt,e.code,e.name,e.title,new Date(Date.UTC(yy,mm-1,dd))];
       vals.forEach((x,k)=>row.getCell(k+1).value=x);row.getCell(5).numFmt='dd/mm/yyyy';
-      cells.forEach((c,k)=>{const cl=row.getCell(cD+k);if(!c)return;const num=/^\d+(\.\d+)?$/.test(c.s);cl.value=num?Number(c.s):c.s;if(num)cl.numFmt='0.##';if(FILL[c.cls])cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:FILL[c.cls]}};else if(days[k].wk)cl.fill=WK;if(c.cls==='koff')cl.font={name:'Arial',size:9,color:{argb:'FF9CA3AF'}};if(c.miss)cl.note=`Thiếu ${c.miss} phút`});
+      cells.forEach((c,k)=>{const cl=row.getCell(cD+k);if(!c)return;const nn=S.mode==='num'?numOf(c):null;const num=nn?nn.v!=='OFF':/^\d+(\.\d+)?$/.test(c.s);cl.value=nn?(nn.v==='OFF'?'OFF':nn.v):(num?Number(c.s):c.s);if(num)cl.numFmt=nn?'0.00':'0.##';if(nn&&nn.cls==='kbh')cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEFB'}};if(nn&&nn.cls==='kkl')cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF3E8F1'}};if(FILL[c.cls])cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:FILL[c.cls]}};else if(days[k].wk)cl.fill=WK;if(c.cls==='koff')cl.font={name:'Arial',size:9,color:{argb:'FF9CA3AF'}};if(c.miss)cl.note=`Thiếu ${c.miss} phút`});
       NC.forEach(([,k],j)=>{const cl=row.getCell(cNC+j);cl.value=v[k]||null;cl.numFmt='#,##0.##'});
       v.otRow.forEach((x,j)=>{const cl=row.getCell(cOT+j);cl.value=x||null;cl.numFmt='#,##0.##'});
       TAIL.forEach(([,k],j)=>{const cl=row.getCell(cT+j);if(k==='cal')cl.value=e.cal;else if(k==='chk')cl.value=null;else if(k==='p1'){cl.value=e.p1;cl.numFmt='#,##0'}else if(k==='miss'){cl.value=v.miss||null;cl.numFmt='#,##0'}else{cl.value=v[k]||(k==='std'?0:null);cl.numFmt='#,##0.##'}});
-      for(let k=1;k<=last;k++){const cl=row.getCell(k);cl.border=B;cl.font=Object.assign({name:'Arial',size:10},cl.font||{});cl.alignment={vertical:'middle',horizontal:k===3||k===4||k===cT+5?'left':'center'}}
+      for(let k=1;k<=last;k++){const cl=row.getCell(k);cl.border=B;cl.font=Object.assign({name:'Arial',size:10},cl.font||{});cl.alignment={vertical:'middle',horizontal:k===3||k===4||k===cT+6?'left':'center'}}
       row.getCell(cT+1).font={name:'Arial',size:10,bold:true};
       r++;
     });
   });
   // dòng tổng (công thức SUM cho cột số)
   const first=5,lastRow=r-1;const fr=ws.getRow(r);fr.getCell(3).value='TỔNG';
-  for(let k=cNC;k<=last;k++){if(k===cT+5||k===cT+6)continue;const L=ws.getColumn(k).letter;fr.getCell(k).value={formula:`SUBTOTAL(9,${L}${first}:${L}${lastRow})`};fr.getCell(k).numFmt=k===cT+7?'#,##0':'#,##0.##'}
+  for(let k=cNC;k<=last;k++){if(k===cT+6||k===cT+7)continue;const L=ws.getColumn(k).letter;fr.getCell(k).value={formula:`SUBTOTAL(9,${L}${first}:${L}${lastRow})`};fr.getCell(k).numFmt=k===cT+8?'#,##0':'#,##0.##'}
   for(let k=1;k<=last;k++){const c=fr.getCell(k);c.border=B;c.font={bold:true,name:'Arial',size:10};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF3F4F6'}};c.alignment={horizontal:'center'}}
   ws.autoFilter={from:{row:4,column:1},to:{row:4,column:last}};
   // sheet chú giải
@@ -395,10 +403,11 @@ async function exportXlsx(){
   lg.getRow(1).font={bold:true};
   const buf=await wb.xlsx.writeBuffer();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-  a.download=`Bang_cham_cong_${String(P.m+1).padStart(2,'0')}_${P.y}_${P.co.replace(/[^A-Za-z0-9]+/g,'_')}.xlsx`;document.body.appendChild(a);a.click();a.remove();
+  a.download=`Bang_cham_cong_${String(P.m+1).padStart(2,'0')}_${P.y}_${P.co.replace(/[^A-Za-z0-9]+/g,'_')}${S.mode==='num'?'_So':''}.xlsx`;document.body.appendChild(a);a.click();a.remove();
   toast(`Đã xuất ${R.length} nhân viên ra Excel.`);
 }
 $('btnXls').onclick=exportXlsx;
+$('seg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S.mode=b.dataset.m;[...$('seg').children].forEach(x=>x.classList.toggle('on',x===b));renderLegend();render()};
 renderLegend();render();
 </script>
 </body>

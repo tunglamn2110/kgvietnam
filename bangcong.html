@@ -96,6 +96,8 @@ th.sumh{background:#f4f6f8!important}
 td.tot{font-weight:700}
 tr.o_foot td{position:sticky;bottom:0;background:#f8f9fa;font-weight:700;border-top:1px solid #ced4da;z-index:2}
 tr.o_foot td.st{z-index:3}
+.sumh.grp{text-align:center;font-size:11px;letter-spacing:.3px}.sumh.gc{background:#e6f2ec;color:#00523f}.sumh.gb{background:#e8eefb;color:#2b4a8b}.sumh.sub{font-weight:500;font-size:12px}.sumh.sub.gc{background:#f1f8f4}.sumh.sub.gb{background:#f2f5fc}
+.kmix{background:#fff4d6;font-size:11px;letter-spacing:-.2px}
 /* popover */
 .o_pop{position:fixed;z-index:60;background:#fff;border:1px solid #ced4da;border-radius:6px;box-shadow:0 8px 28px #0003;width:340px;font-size:13px}
 .o_pop header{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between}
@@ -179,21 +181,21 @@ function mkDays(p){const n=new Date(p.y,p.m+1,0).getDate();return[...Array(n)].m
 const UNITS=['Phòng Tài chính - Kế toán','SR Cầu Giấy','SR Royal City'];
 // người: kind office(T2-T6, nghỉ T7 CN) | office6 (nghỉ chiều T7) | store (theo ca)
 const EMP=[
- ['005451','Phạm Thu Hà','Chuyên viên kế toán','Phòng Tài chính - Kế toán','15/03/2024','office6',9000000,'HC1 – Nghỉ chiều T7, CN',{3:'P',4:'P',17:'m25',22:'0.5/P'}],
+ ['005451','Phạm Thu Hà','Chuyên viên kế toán','Phòng Tài chính - Kế toán','15/03/2024','office6',9000000,'HC1 – Nghỉ chiều T7, CN',{3:'P',4:'P',9:'h:OM3.5',17:'m25',22:'h:P4'}],
  ['005474','Bùi Minh Tuấn','Kế toán trưởng','Phòng Tài chính - Kế toán','02/06/2021','office',14000000,'HC1 – Nghỉ T7, CN',{9:'CT',10:'CT',11:'CT',24:'NB'}],
- ['005475','Trần Ngọc Lan','Chuyên viên thuế','Phòng Tài chính - Kế toán','20/10/2025','office',9000000,'HC1 – Nghỉ T7, CN',{15:'WFH',16:'0',18:'m40',23:'KL'}],
+ ['005475','Trần Ngọc Lan','Chuyên viên thuế','Phòng Tài chính - Kế toán','20/10/2025','office',9000000,'HC1 – Nghỉ T7, CN',{10:'h:P2+KL1.5',15:'WFH',16:'0',18:'m40',23:'KL'}],
  ['005328','Đặng Thu Trang','Chuyên viên tổng hợp','Phòng Tài chính - Kế toán','16/12/2026','office6',9000000,'HC1 – Nghỉ chiều T7, CN',{join:16}],
- ['005305','Lê Văn Hùng','Cửa hàng trưởng','SR Cầu Giấy','01/08/2022','store',8000000,'Theo phân ca',{off:[1,8,15,22],full:[6,13,20,27],7:'0.5/NB',18:'m15'}],
- ['005315','Nguyễn Diệu Linh','Cửa hàng phó','SR Cầu Giấy','11/01/2024','store',7000000,'Theo phân ca',{off:[3,10,17,24],2:'OM',9:'CO',14:'P',21:'0.5/P'}],
+ ['005305','Lê Văn Hùng','Cửa hàng trưởng','SR Cầu Giấy','01/08/2022','store',8000000,'Theo phân ca',{off:[1,8,15,22],full:[6,13,20,27],7:'h:NB4',18:'m15',25:'h:P2'}],
+ ['005315','Nguyễn Diệu Linh','Cửa hàng phó','SR Cầu Giấy','11/01/2024','store',7000000,'Theo phân ca',{off:[3,10,17,24],2:'OM',9:'CO',14:'P',21:'h:P4'}],
  ['005301','Phan Thị Mai','Nhân viên bán hàng','SR Cầu Giấy','05/05/2025','store',6500000,'Theo phân ca',{off:[2,9,16,23],12:'0',26:'m22',28:'KL',29:'KL'}],
  ['005303','Vũ Đức Anh','Nhân viên bán hàng','SR Cầu Giấy','12/09/2025','store',6500000,'Theo phân ca',{off:[4,11,18,25],full:[5,19],ot:6}],
  ['005307','Ngô Thanh Bình','Cửa hàng trưởng','SR Royal City','03/02/2023','store',8000000,'Theo phân ca',{off:[1,8,15,22,29],full:[12,26],ot:4.5}],
- ['005306','Cao Thị Hằng','Nhân viên bán hàng','SR Royal City','14/07/2025','store',6500000,'Theo phân ca',{off:[3,10,17,24],7:'0.5/KL',8:'TS',19:'m31'}],
+ ['005306','Cao Thị Hằng','Nhân viên bán hàng','SR Royal City','14/07/2025','store',6500000,'Theo phân ca',{off:[3,10,17,24],7:'h:KL4',8:'TS',19:'m31'}],
  ['005302','Đỗ Quang Huy','Nhân viên bán hàng','SR Royal City','01/11/2026','store',6500000,'Theo phân ca',{off:[2,9,16,23,30],14:'0',15:'0'}],
- ['005295','Nguyễn Hải Yến','Nhân viên kho','SR Royal City','09/03/2024','store',6500000,'Theo phân ca',{off:[6,13,20,27],22:'VS',23:'VS'}]
+ ['005295','Nguyễn Hải Yến','Nhân viên kho','SR Royal City','09/03/2024','store',6500000,'Theo phân ca',{off:[6,13,20,27],9:'SN',22:'VS',23:'VS'}]
 ].map(r=>({code:r[0],name:r[1],title:r[2],unit:r[3],join:r[4],kind:r[5],p1:r[6],cal:r[7],x:r[8]}));
-const LEAVE={P:'Nghỉ phép năm',NB:'Nghỉ bù',CD:'Nghỉ chế độ hưởng lương',KL:'Nghỉ không lương',OM:'Nghỉ ốm',CO:'Nghỉ con ốm',TS:'Nghỉ thai sản',VS:'Nghỉ vợ sinh',DS:'Nghỉ dưỡng sức',TNL:'Nghỉ tai nạn lao động',NL:'Nghỉ lễ'};
-const PAID=['P','NB','CD','NL'];
+const LEAVE={P:'Nghỉ phép năm',SN:'Nghỉ sinh nhật',NB:'Nghỉ bù',CD:'Nghỉ chế độ hưởng lương',KL:'Nghỉ không lương',OM:'Nghỉ ốm',CO:'Nghỉ con ốm',TS:'Nghỉ thai sản',VS:'Nghỉ vợ sinh',DS:'Nghỉ dưỡng sức',TNL:'Nghỉ tai nạn lao động',NL:'Nghỉ lễ'};
+const PAID=['P','NB','CD','NL','SN'];
 /* 1 ngày -> {s: ký hiệu, cls, parts:[{t,code,q,h,doc}], miss, work, ct, leave:{code:q}} */
 function cell(e,day){
   if(day.future)return null;
@@ -209,22 +211,40 @@ function cell(e,day){
     if(sp==='0')return{s:'0',cls:'k0',parts:[{t:'Có ca, không có chấm công',code:'',q:0,h:'Chưa giải trình'}],work:0,ct:0,leave:{}};
     if(sp==='CT'||sp==='WFH')return{s:sp,cls:'kct',parts:[{t:sp==='CT'?'Đi công tác':'Làm việc tại nhà',code:sp,q:1,h:'',doc:(sp==='CT'?'CT':'WFH')+'/2026/0'+(80+day.d)}],work:0,ct:1,leave:{}};
     if(sp.startsWith('m'))return W(1,'08:'+sp.slice(1)+'–17:30',+sp.slice(1));
-    if(sp.startsWith('0.5/')){const c=sp.slice(4);return{s:sp,cls:'k05',parts:[{t:'Công làm việc',code:'X',q:.5,h:'08:00–12:00'},{t:LEAVE[c],code:c,q:.5,h:'13:30–17:30',doc:'NP/2026/0'+(400+day.d)}],work:.5,ct:0,leave:{[c]:.5}}}
+    if(sp.startsWith('h:')){ // nghỉ theo giờ: 'h:OM3.5' | 'h:P2+KL1.5'
+      const di=dayInfo(e,day),lv=sp.slice(2).split('+').map(t=>{const m=/^([A-Z]+)([\d.]+)$/.exec(t);return{c:m[1],h:+m[2]}});
+      const r2=v=>Math.round(v*100)/100;
+      lv.forEach(x=>x.q=r2(x.h/di.hrs*di.coef));                       // công nghỉ = giờ nghỉ / giờ ca x hệ số ngày
+      const lsum=r2(lv.reduce((a,x)=>a+x.q,0)),wh=+(di.hrs-lv.reduce((a,x)=>a+x.h,0)).toFixed(2);
+      const wq=r2(di.coef-lsum);                                         // phần làm việc = hệ số ngày - công nghỉ (đã làm tròn) -> tổng luôn khớp
+      const n=v=>String(+v.toFixed(2));
+      const sym=[...lv.map(x=>n(x.q)+x.c),...(wq>0?[n(wq)+'X']:[])].join('/');
+      return{s:sym,cls:'kmix',parts:[...lv.map(x=>({t:LEAVE[x.c],code:x.c,q:x.q,h:x.h+' giờ',doc:'NP/2026/0'+(400+day.d)})),...(wq>0?[{t:'Công làm việc',code:'X',q:wq,h:wh+' giờ'}]:[])],
+        work:wq,ct:0,leave:Object.fromEntries(lv.map(x=>[x.c,x.q])),di};
+    }
     if(LEAVE[sp])return{s:sp,cls:sp==='NL'?'knl':'kl',parts:[{t:LEAVE[sp],code:sp,q:1,h:'',doc:'NP/2026/0'+(380+day.d)}],work:0,ct:0,leave:{[sp]:1}};
   }
   if(e.kind==='office6'&&day.w===6)return W(.5,'08:00–12:00');
   if(e.kind==='store'&&(x.full||[]).includes(day.d))return W(2,'08:00–22:00');
   return W(1,hours);
 }
+/* hệ số ngày + số giờ làm chuẩn của ca/lịch ngày đó (đã trừ giờ nghỉ giữa ca) */
+function dayInfo(e,day){
+  const x=e.x||{};
+  if(e.kind==='office6'&&day.w===6)return{coef:.5,hrs:4,ca:'08:00–12:00'};
+  if(e.kind==='store'&&(x.full||[]).includes(day.d))return{coef:2,hrs:16,ca:'08:00–22:00 (ca 2 công)'};
+  if(e.kind==='store')return{coef:1,hrs:8,ca:'09:00–18:00, nghỉ 1 giờ'};
+  return{coef:1,hrs:8,ca:'08:00–17:30, nghỉ 1,5 giờ'};
+}
 function stdWork(e,days){let s=0;const x=e.x||{};days.forEach(d=>{if(x.join&&d.d<x.join)return;if(e.kind==='store'){if(!(x.off||[]).includes(d.d))s+=1}else if(d.w!==0){if(d.w===6){if(e.kind==='office6')s+=.5}else s+=1}});return s}
 function calc(e,days){
   const cells=days.map(d=>cell(e,d));
-  const r={work:0,ct:0,P:0,NB:0,CD:0,KL:0,OM:0,CO:0,TS:0,VS:0,DS:0,TNL:0,NL:0,miss:0,zero:0};
+  const r={work:0,ct:0,SN:0,P:0,NB:0,CD:0,KL:0,OM:0,CO:0,TS:0,VS:0,DS:0,TNL:0,NL:0,miss:0,zero:0};
   cells.forEach(c=>{if(!c)return;r.work+=c.work;r.ct+=c.ct;for(const k in c.leave)r[k]+=c.leave[k];if(c.miss)r.miss+=c.miss;if(c.s==='0')r.zero++});
   r.paidOther=0;r.bhxh=r.OM+r.CO+r.TS+r.VS+r.DS+r.TNL;
-  r.tot=r.work+r.ct+r.P+r.NB+r.CD+r.NL;
+  r.tot=r.work+r.ct+r.P+r.NB+r.CD+r.NL+r.SN;
   r.std=stdWork(e,days);r.sur=Math.max(0,+(r.tot-r.std).toFixed(2));
-  r.ot=(e.x&&e.x.ot)||0;r.otRow=[r.ot,0,0,0,0,0,0];
+  r.ot=(e.x&&e.x.ot)||0;r.otRow=[0,r.ot,0,0,0,0,0];
   r.hasLeave=Object.keys(LEAVE).some(k=>r[k]>0);
   return{cells,r};
 }
@@ -233,15 +253,18 @@ const S={unit:'',q:'',f:new Set(),group:'unit',closed:new Set()};
 const $=id=>document.getElementById(id);
 const fmt=v=>v===0||v===''||v==null?'':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtI=v=>v?Number(v).toLocaleString('vi-VN'):'';
-const COLS=[ // cột tổng trên màn hình
- ['Công làm việc','work'],['Công tác / WFH','ct'],['Phép năm','P'],['Nghỉ bù','NB'],['Nghỉ chế độ','CD'],['Nghỉ BHXH','bhxh'],['Nghỉ không lương','KL'],['Nghỉ lễ','NL'],
+const GC='NGHỈ CÔNG TY',GB='NGHỈ BHXH';
+const COLS=[ // [nhãn, khóa, kiểu int, nhóm]
+ ['Công làm việc','work'],['Công tác / WFH','ct'],
+ ['Phép năm','P','',GC],['Nghỉ bù','NB','',GC],['Nghỉ chế độ','CD','',GC],['Nghỉ lễ','NL','',GC],['Sinh nhật','SN','',GC],['Nghỉ không lương','KL','',GC],
+ ['Ốm','OM','',GB],['Con ốm','CO','',GB],['Thai sản','TS','',GB],['Vợ sinh','VS','',GB],['Dưỡng sức','DS','',GB],['TNLĐ','TNL','',GB],
  ['Tổng công hưởng lương','tot'],['Công chuẩn','std'],['Công vượt','sur'],['Làm thêm (giờ)','ot'],['Phút thiếu','miss','i'],['Ngạch lương (P1)','p1','i']];
 function rows(){
   const days=mkDays(P);
   return EMP.filter(e=>(!S.unit||e.unit===S.unit)&&(!S.q||(e.code+' '+e.name).toLowerCase().includes(S.q.toLowerCase()))).map(e=>({e,...calc(e,days)})).filter(({r})=>(!S.f.has('err')||r.zero)&&(!S.f.has('miss')||r.miss)&&(!S.f.has('leave')||r.hasLeave)&&(!S.f.has('ot')||r.ot));
 }
 function renderLegend(){
-  const L=[['1','k1','Đủ công'],['0.5','k05','Nửa công'],['2','k2','Ca 2 công'],['P','kl','Nghỉ cả ngày (mã loại nghỉ)'],['0.5/P','k05','Nửa công + nửa nghỉ'],['CT','kct','Công tác / WFH'],['NL','knl','Nghỉ lễ'],['0','k0','Có ca, không công'],['OFF','koff','Nghỉ tuần / ca OFF']];
+  const L=[['1','k1','Đủ công'],['0.5','k05','Nửa công'],['2','k2','Ca 2 công'],['P','kl','Nghỉ cả ngày (mã loại nghỉ)'],['0.5P/0.5X','kmix','Nghỉ theo giờ / nửa ngày: công nghỉ + công làm (bấm ô xem số giờ)'],['CT','kct','Công tác / WFH'],['NL','knl','Nghỉ lễ'],['0','k0','Có ca, không công'],['OFF','koff','Nghỉ tuần / ca OFF']];
   $('legend').innerHTML=L.map(([s,c,t])=>`<span class="cell"><span class="sym ${c}">${s}</span>${t}</span>`).join('')+'<span class="cell"><span class="sym miss" style="position:relative">1</span>Có phút thiếu</span><span class="cell" style="color:#9aa0a6">Ô trống: ngày chưa tới / trước ngày vào làm</span>';
 }
 function renderSP(){
@@ -261,10 +284,12 @@ function render(){
   renderSP();renderFacets();
   const days=mkDays(P),R=rows();
   $('pg').textContent=R.length?`1-${R.length} / ${R.length}`:'0 / 0';
-  let h='<thead><tr><th class="st c0" rowspan="2">#</th><th class="st c1 l" rowspan="2">Mã NV</th><th class="st c2 l" rowspan="2">Nhân viên</th><th class="l" rowspan="2">Chức danh</th><th rowspan="2">Ngày vào</th>';
+  let h='<thead><tr><th class="st c0" rowspan="2">#</th><th class="st c1 l" rowspan="2">Mã NV</th><th class="st c2 l" rowspan="2">Nhân viên</th><th class="l" rowspan="2">Vị trí</th><th rowspan="2">Ngày vào</th>';
   days.forEach(d=>h+=`<th class="${d.wk?'wk':''}">${d.d}</th>`);
-  COLS.forEach(([t])=>h+=`<th class="sumh" rowspan="2" style="white-space:normal;min-width:78px">${t}</th>`);
-  h+='</tr><tr class="r2">';days.forEach(d=>h+=`<th class="${d.wk?'wk':''}">${d.lab}</th>`);h+='</tr></thead><tbody>';
+  {let k=0;while(k<COLS.length){const g=COLS[k][3];if(!g){h+=`<th class="sumh" rowspan="2" style="white-space:normal;min-width:78px">${COLS[k][0]}</th>`;k++;continue}
+    let n=0;while(k+n<COLS.length&&COLS[k+n][3]===g)n++;h+=`<th class="sumh grp ${g===GB?'gb':'gc'}" colspan="${n}">${g}</th>`;k+=n}}
+  h+='</tr><tr class="r2">';days.forEach(d=>h+=`<th class="${d.wk?'wk':''}">${d.lab}</th>`);
+  COLS.forEach(([t,,,g])=>{if(g)h+=`<th class="sumh sub ${g===GB?'gb':'gc'}" style="white-space:normal;min-width:62px">${t}</th>`});h+='</tr></thead><tbody>';
   const groups=S.group?UNITS.map(u=>[u,R.filter(x=>x.e.unit===u)]).filter(g=>g[1].length):[['',R]];
   let i=0;const tot={};
   groups.forEach(([g,list])=>{
@@ -291,7 +316,7 @@ $('tb').addEventListener('click',ev=>{
   const td=ev.target.closest('td.d');closePop();if(!td)return;
   const e=EMP.find(x=>x.code===td.dataset.e),days=mkDays(P),day=days[+td.dataset.d],c=cell(e,day);
   pop=document.createElement('div');pop.className='o_pop';
-  pop.innerHTML=`<header><span>${e.name} · ${day.lab} ${String(day.d).padStart(2,'0')}/${String(P.m+1).padStart(2,'0')}/${P.y}</span><button>✕</button></header><div class="b"><div style="color:#6c757d;margin-bottom:6px">Ca / lịch: ${e.cal}</div><table><tr><th>Loại công</th><th>Số công</th><th>Giờ / chứng từ</th></tr>${c.parts.map(p=>`<tr><td>${p.t}${p.code?` <span class="sym ${p.code==='X'?'k1':'kl'}" style="min-width:auto">${p.code}</span>`:''}</td><td>${p.q?String(p.q).replace('.',','):'—'}</td><td>${p.doc?`<a href="#">${p.doc}</a>`:p.h||''}</td></tr>`).join('')}</table>${c.miss?`<div class="warn">Thiếu ${c.miss} phút (đi muộn / về sớm)</div>`:''}<div style="margin-top:10px"><a href="#">Mở bản ghi công của ngày →</a></div></div>`;
+  pop.innerHTML=`<header><span>${e.name} · ${day.lab} ${String(day.d).padStart(2,'0')}/${String(P.m+1).padStart(2,'0')}/${P.y}</span><button>✕</button></header><div class="b"><div style="color:#6c757d;margin-bottom:6px">Ca / lịch: ${e.cal}</div>${c.di?`<div style="background:#fff8e6;border:1px solid #f3d98b;border-radius:4px;padding:6px 8px;margin-bottom:8px;font-size:12px">Ca ngày này: ${c.di.ca} · <b>${c.di.hrs} giờ = ${c.di.coef} công</b><br>${c.parts.filter(x=>x.code!=='X').map(x=>`${x.code}: ${parseFloat(x.h)}/${c.di.hrs} × ${c.di.coef} = ${x.q}`).join('<br>')}<br>X: ${c.di.coef} − ${c.parts.filter(x=>x.code!=='X').map(x=>x.q).join(' − ')} = ${c.work}</div>`:''}<table><tr><th>Loại công</th><th>Số công</th><th>Giờ / chứng từ</th></tr>${c.parts.map(p=>`<tr><td>${p.t}${p.code?` <span class="sym ${p.code==='X'?'k1':'kl'}" style="min-width:auto">${p.code}</span>`:''}</td><td>${p.q?String(p.q).replace('.',','):'—'}</td><td>${p.doc?`<a href="#">${p.doc}</a>`:p.h||''}</td></tr>`).join('')}</table>${c.miss?`<div class="warn">Thiếu ${c.miss} phút (đi muộn / về sớm)</div>`:''}<div style="margin-top:10px"><a href="#">Mở bản ghi công của ngày →</a></div></div>`;
   document.body.appendChild(pop);
   const b=td.getBoundingClientRect();let top=b.bottom+6;if(top+pop.offsetHeight>innerHeight-10)top=b.top-pop.offsetHeight-6;
   pop.style.top=top+'px';pop.style.left=Math.max(8,Math.min(b.left-20,innerWidth-pop.offsetWidth-10))+'px';
@@ -317,8 +342,8 @@ async function exportXlsx(){
   const days=mkDays(P),R=rows(),N=days.length;
   const wb=new ExcelJS.Workbook();wb.creator='Odoo K&G';
   const ws=wb.addWorksheet('Bang cham cong',{views:[{state:'frozen',xSplit:5,ySplit:4}],pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0}});
-  const NC=[['Công làm việc','work'],['CT / WFH','ct'],['P','P'],['NB','NB'],['CĐ','CD'],['Ốm','OM'],['Con ốm','CO'],['Thai sản','TS'],['Vợ sinh','VS'],['Dưỡng sức','DS'],['TNLĐ','TNL'],['NKL','KL'],['Nghỉ lễ','NL']];
-  const OT=['Ngày thường (150%)','Đêm ngày thường (200%)','Đêm ngày thường trước có OT (210%)','Ngày nghỉ (200%)','Đêm ngày nghỉ (270%)','Ngày lễ (300%)','Đêm ngày lễ (390%)'];
+  const NC=[['Công làm việc','work'],['CT / WFH','ct'],['P','P'],['NB','NB'],['CĐ','CD'],['Nghỉ lễ','NL'],['SN','SN'],['NKL','KL'],['Ốm','OM'],['Con ốm','CO'],['Thai sản','TS'],['Vợ sinh','VS'],['Dưỡng sức','DS'],['TNLĐ','TNL']];
+  const OT=['O10 · 100%','O15 · 150% ngày thường','O20 · 200% ngày nghỉ','O21 · 210% đêm ngày thường','O27 · 270% đêm ngày nghỉ','O30 · 300% ngày lễ','O39 · 390% đêm ngày lễ'];
   const TAIL=[['Công chuẩn','std'],['Tổng công hưởng lương','tot'],['Công vượt chuyển nghỉ bù','sur'],['Tổng làm thêm (giờ)','ot'],['Phút thiếu','miss'],['Ca / lịch làm việc','cal'],['Check','chk'],['Ngạch lương (P1)','p1']];
   const cD=6,cNC=cD+N,cOT=cNC+NC.length,cT=cOT+OT.length,last=cT+TAIL.length-1;
   const thin={style:'thin',color:{argb:'FF9CA3AF'}},B={top:thin,left:thin,bottom:thin,right:thin};
@@ -328,9 +353,9 @@ async function exportXlsx(){
   ws.mergeCells(2,1,2,last);const t2=ws.getCell(2,1);t2.value=`Công ty: ${P.co}   ·   Kỳ công: ${P.id} (${P.name.replace('Kỳ công ','')})${S.unit?'   ·   Đơn vị: '+S.unit:''}   ·   Ngày xuất: ${new Date().toLocaleString('vi-VN')}`;t2.font={italic:true,size:10,name:'Arial',color:{argb:'FF4B5563'}};t2.alignment={horizontal:'center'};
   // header 2 tầng (dòng 3-4)
   const head=(r1,c1,r2,c2,v,fill)=>{if(r1!==r2||c1!==c2)ws.mergeCells(r1,c1,r2,c2);const c=ws.getCell(r1,c1);c.value=v;c.font={bold:true,name:'Arial',size:10};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.fill=fill||HF;for(let r=r1;r<=r2;r++)for(let k=c1;k<=c2;k++){ws.getCell(r,k).border=B;if(!ws.getCell(r,k).fill||ws.getCell(r,k).fill.type!=='pattern')ws.getCell(r,k).fill=fill||HF}};
-  ['STT','Mã hồ sơ','Họ và tên','Chức danh','Ngày vào'].forEach((v,k)=>head(3,k+1,4,k+1,v));
+  ['STT','Mã hồ sơ','Họ và tên','Vị trí','Ngày vào'].forEach((v,k)=>head(3,k+1,4,k+1,v));
   days.forEach((d,k)=>{head(3,cD+k,3,cD+k,d.d,d.wk?WK:HF);head(4,cD+k,4,cD+k,d.lab,d.wk?WK:HF)});
-  head(3,cNC,3,cOT-1,'NGÀY CÔNG');NC.forEach(([v],k)=>head(4,cNC+k,4,cNC+k,v));
+  head(3,cNC,3,cNC+1,'NGÀY CÔNG');head(3,cNC+2,3,cNC+7,'NGHỈ CÔNG TY',{type:'pattern',pattern:'solid',fgColor:{argb:'FFD5EBDD'}});head(3,cNC+8,3,cOT-1,'NGHỈ BHXH',{type:'pattern',pattern:'solid',fgColor:{argb:'FFDCE6F8'}});NC.forEach(([v],k)=>head(4,cNC+k,4,cNC+k,v));
   head(3,cOT,3,cT-1,'THÊM GIỜ (giờ)');OT.forEach((v,k)=>head(4,cOT+k,4,cOT+k,v));
   TAIL.forEach(([v],k)=>head(3,cT+k,4,cT+k,v));
   ws.getRow(3).height=20;ws.getRow(4).height=58;
@@ -366,7 +391,7 @@ async function exportXlsx(){
   // sheet chú giải
   const lg=wb.addWorksheet('Chu giai');
   lg.columns=[{header:'Ký hiệu',width:12},{header:'Ý nghĩa',width:60}];
-  [['1 / 0.5 / 2','Số công làm việc trong ngày (2 = ca 2 công)'],['P, NB, CD, KL, OM, CO, TS, VS, DS, TNL','Nghỉ cả ngày theo mã loại nghỉ'],['0.5/P','Nửa ngày công + nửa ngày nghỉ (mã loại nghỉ sau dấu /)'],['CT / WFH','Đi công tác / làm việc tại nhà'],['NL','Nghỉ lễ'],['0','Có ca nhưng không có công'],['OFF','Ngày nghỉ tuần / ca OFF'],['(trống)','Ngày chưa tới hoặc trước ngày vào làm'],['Ghi chú ô','Ô có ghi chú = ngày có phút thiếu (đi muộn / về sớm)']].forEach(x=>lg.addRow(x));
+  [['1 / 0.5 / 2','Số công làm việc trong ngày (2 = ca 2 công)'],['P, NB, CD, SN, KL, OM, CO, TS, VS, DS, TNL','Nghỉ cả ngày theo mã loại nghỉ'],['0.5P/0.5X','Ngày có nghỉ theo giờ hoặc nửa ngày: mỗi phần ghi <số công><mã loại công>, nối bằng dấu /, phần làm việc mã X đứng cuối. Công nghỉ = số giờ nghỉ / số giờ làm chuẩn của ca ngày đó x hệ số ngày, làm tròn 2 số lẻ; công làm = hệ số ngày - công nghỉ, nên cộng các phần luôn đúng bằng hệ số ngày'],['0.44OM/0.56X','Nghỉ ốm 3,5 giờ trong ca 8 giờ: 3,5/8 = 0,4375 -> 0,44; làm 1 - 0,44 = 0,56'],['0.25P/0.19KL/0.56X','Cùng ngày nghỉ phép 2 giờ và nghỉ không lương 1,5 giờ trong ca 8 giờ'],['CT / WFH','Đi công tác / làm việc tại nhà'],['NL','Nghỉ lễ'],['Nhóm NGHỈ CÔNG TY','Phép năm, Nghỉ bù, Sinh nhật (nhóm Có phân bổ); Nghỉ chế độ hưởng lương (Nghỉ có lương); Nghỉ không lương; Nghỉ lễ. Phân nhóm theo trường Nhóm nghỉ phép của loại nghỉ'],['Nhóm NGHỈ BHXH','Ốm, Con ốm, Thai sản, Vợ sinh, Dưỡng sức, Tai nạn lao động: các loại nghỉ có Nhóm nghỉ phép = Chế độ BHXH'],['0','Có ca nhưng không có công'],['OFF','Ngày nghỉ tuần / ca OFF'],['(trống)','Ngày chưa tới hoặc trước ngày vào làm'],['Ghi chú ô','Ô có ghi chú = ngày có phút thiếu (đi muộn / về sớm)']].forEach(x=>lg.addRow(x));
   lg.getRow(1).font={bold:true};
   const buf=await wb.xlsx.writeBuffer();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NP-50 – Mockup Nghỉ thai sản theo Lý do chế độ</title>
+<style>
+:root{--nav:#0d4f3c;--brand:#0d4f3c;--primary:#0d6e57;--border:#d8dadd;--muted:#6c757d;--bg:#f2f3f5;--new:#f28c28;--newbg:#fff6ec;--text:#212529;--danger:#d23f3a;--warn:#fff3cd;--warnb:#e6c766}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
+.topnote{background:#1f2937;color:#e5e7eb;padding:10px 20px;font-size:13px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.topnote b{color:#fff}
+.legend{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--new);background:var(--newbg);border-radius:3px}
+.screens{display:flex;gap:6px;padding:10px 20px 0;background:#1f2937}
+.screens button{border:0;padding:9px 16px;border-radius:6px 6px 0 0;background:#374151;color:#d1d5db;cursor:pointer;font-size:13px}
+.screens button.on{background:var(--bg);color:#111;font-weight:600}
+nav.o{background:var(--nav);color:#fff;height:46px;display:flex;align-items:center;padding:0 16px;gap:22px}
+nav.o .app{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+nav.o span{opacity:.92;font-size:14px}
+nav.o .right{margin-left:auto;display:flex;gap:14px;align-items:center}
+.db{background:#ffe9a8;color:#333;padding:2px 8px;border-radius:3px;font-size:12px}
+.cp{background:#fff;border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:12px}
+.btn{border:1px solid var(--border);background:#fff;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:14px;color:var(--text)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.outline{border-color:var(--primary);color:var(--primary)}
+.bc{line-height:1.2}
+.bc a{color:var(--primary);text-decoration:none;font-size:13px}
+.bc div{font-size:16px}
+.view{display:none}
+.view.on{display:block}
+.wrap{display:flex}
+.main{flex:1;min-width:0}
+.statusrow{background:#fff;border-bottom:1px solid var(--border);padding:6px 16px;display:flex;align-items:center;gap:8px}
+.statusbar{margin-left:auto;display:flex}
+.statusbar div{padding:6px 18px 6px 22px;background:#eceef1;color:var(--muted);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);margin-left:-6px;font-size:13px}
+.statusbar div:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);margin-left:0}
+.statusbar div.cur{background:#fff;color:var(--primary);font-weight:600;border:1px solid var(--primary)}
+.sheet{background:#fff;margin:14px 16px;border:1px solid var(--border);border-radius:4px;padding:18px 22px;max-width:1280px}
+.title-l{font-size:12px;color:var(--muted)}
+h1{margin:2px 0 10px;font-size:26px;font-weight:600}
+.statbtns{display:flex;justify-content:flex-end;margin:-18px -22px 10px;border-bottom:1px solid var(--border)}
+.stat{border-left:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:8px;color:var(--text);font-size:13px;cursor:pointer}
+.stat b{display:block;font-size:15px;color:var(--primary)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grp{border:1px solid var(--border);border-radius:6px;padding:12px 16px}
+.grp h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid #e5e7eb;padding-bottom:7px}
+.row{display:grid;grid-template-columns:200px 1fr;align-items:center;min-height:36px;gap:10px;padding:2px 0}
+.row label{font-weight:600}
+.row label.req::after{content:" *";color:var(--danger)}
+.row .val{min-height:26px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.link{color:var(--primary)}
+input[type=text],input[type=number],input[type=date],select{font:inherit;border:0;border-bottom:1px solid #c6c9cd;padding:3px 2px;background:transparent;min-width:90px}
+input[type=number]{width:80px}
+input:focus,select:focus{outline:none;border-bottom-color:var(--primary)}
+.cb{width:16px;height:16px;accent-color:var(--primary)}
+.new{position:relative;background:var(--newbg);outline:2px solid var(--new);outline-offset:2px;border-radius:3px}
+.tag-new{background:var(--new);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.tag-chg{background:#2563eb;color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.unit{font-weight:600;color:#374151}
+.radio{display:flex;gap:16px}
+.radio label{font-weight:400;display:flex;align-items:center;gap:5px;cursor:pointer}
+.help{font-size:12px;color:var(--muted);grid-column:2;margin-top:-4px}
+.hide{display:none!important}
+.full{grid-column:1/-1}
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-top:18px}
+.tabs div{padding:9px 18px;cursor:pointer;color:var(--text)}
+.tabs div.on{border:1px solid var(--border);border-bottom:2px solid #fff;margin-bottom:-1px;color:var(--primary);border-top:3px solid var(--primary)}
+table.l{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.l th{text-align:left;border-bottom:2px solid var(--border);padding:7px 8px;font-weight:600;background:#fafbfc;white-space:nowrap}
+table.l td{border-bottom:1px solid #eceef1;padding:6px 8px;vertical-align:middle}
+table.l td.num,table.l th.num{text-align:right}
+table.l tfoot td{font-weight:600;border-top:2px solid var(--border)}
+th.new,td.new{outline:none;background:var(--newbg);box-shadow:inset 0 0 0 2px var(--new)}
+.alert{border-radius:4px;padding:9px 14px;margin-bottom:12px;font-size:13px}
+.alert.warn{background:var(--warn);border:1px solid var(--warnb)}
+.alert.err{background:#fde8e7;border:1px solid #f3b4b1;color:#8a1f1b}
+.chatter{width:360px;border-left:1px solid var(--border);background:#fff;padding:14px;font-size:13px;min-height:calc(100vh - 160px)}
+.notes{max-width:1280px;margin:0 16px 30px;background:#fff;border:1px dashed #9aa3ad;border-radius:6px;padding:12px 18px;font-size:13px}
+.notes h4{margin:2px 0 6px}
+.notes ol{margin:4px 0;padding-left:20px}
+.notes li{margin:3px 0}
+.pill{display:inline-block;background:#e9f5f1;color:var(--primary);border-radius:10px;padding:1px 8px;font-size:12px}
+.scen{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 16px;padding:10px 0 0}
+.scen .btn{font-size:12px;padding:4px 10px}
+</style>
+</head>
+<body>
+
+<div class="topnote">
+  <div><b>NP-50</b> · Nghỉ thai sản: khai báo thời gian nghỉ theo Lý do chế độ (đơn vị Tháng), tự tính ngày kết thúc · dev-kg · 30/12/2026</div>
+  <span class="legend"><i></i>Trường / hành vi mới</span>
+  <span class="legend"><span class="tag-chg">ĐỔI</span>Đổi nhãn / đổi logic</span>
+  <span>Các ô bấm, chọn được để xem hiển thị động.</span>
+</div>
+<div class="screens">
+  <button class="on" data-v="v1">1. Loại ngày nghỉ</button>
+  <button data-v="v2">2. Lý do nghỉ chế độ</button>
+  <button data-v="v3">3. Đơn nghỉ thai sản</button>
+</div>
+
+<!-- ================= SCREEN 1: LOẠI NGÀY NGHỈ ================= -->
+<section class="view on" id="v1">
+  <nav class="o"><div class="app">▦ Quản lý ngày nghỉ</div><span>Quản lý nghỉ của tôi</span><span>Tổng quan</span><span>Đơn cần phê duyệt</span><span>Quản lý</span><span>Báo cáo</span><span>Cấu hình</span><div class="right"><span>K&amp;G Corp</span><span class="db">kg_dev</span></div></nav>
+  <div class="cp"><button class="btn outline">Mới</button><div class="bc"><a href="#">Loại ngày nghỉ</a><div>Nghỉ thai sản (BHXH) ⚙</div></div></div>
+  <div class="sheet">
+    <div class="statbtns">
+      <div class="stat" id="statReason">☰ <span><b>4</b>Lý do chế độ</span></div>
+      <div class="stat">📅 <span><b>0</b>Phân bổ</span></div>
+    </div>
+    <div class="title-l">Loại ngày nghỉ</div>
+    <h1>Nghỉ thai sản (BHXH)</h1>
+    <div class="row" style="max-width:520px"><label>Mã loại nghỉ phép</label><div class="val">TS</div></div>
+    <div class="groups" style="margin-top:10px">
+      <div class="grp">
+        <h3>Thông tin chung</h3>
+        <div class="row"><label>Loại thời lượng</label><div class="val">Giờ</div></div>
+        <div class="row"><label>Nhóm nghỉ phép</label><div class="val">Chế độ BHXH</div></div>
+        <div class="row"><label>Loại chế độ</label><div class="val">Thai sản</div></div>
+        <div class="row"><label>Nhóm chế độ</label><div class="val link">Thai sản</div></div>
+        <div class="row"><label>Phương án giảm bảo hiểm</label><div class="val link">TS - Thai sản</div></div>
+      </div>
+      <div class="grp">
+        <h3>Tính lương</h3>
+        <div class="row"><label class="req">Loại công</label><div class="val link">Nghỉ thai sản</div></div>
+      </div>
+      <div class="grp">
+        <h3>Quy định K&amp;G</h3>
+        <div class="row"><label>Chứng từ</label><div class="val">Nộp sau</div></div>
+        <div class="row"><label>Cho phép backdate</label><div class="val"><input type="checkbox" class="cb" id="bd"></div></div>
+        <div class="row hide" id="bdDays"><label>Số ngày backdate tối đa</label><div class="val">7</div></div>
+        <div class="row"><label>Tính theo ngày lịch</label><div class="val"><input type="checkbox" class="cb" checked></div></div>
+        <div class="row new"><label>Có lý do chế độ <span class="tag-chg">ĐỔI</span></label><div class="val"><input type="checkbox" class="cb" id="hasReason" checked></div>
+          <div class="help">Bật: mỗi dòng nghỉ chọn một Lý do chế độ, hệ thống giới hạn thời gian nghỉ theo lý do. Hiện đang là trường tính, ẩn, chỉ đúng với nhóm Nghỉ có lương → đổi thành ô tick lưu được, hiện trên form.</div></div>
+      </div>
+      <div class="grp">
+        <h3>Ghi chú thiết kế</h3>
+        <div class="muted" style="font-size:13px;line-height:1.55">
+          • Bật <b>Có lý do chế độ</b> → hiện nút thống kê <b>Lý do chế độ</b> ở góc phải; tắt → ẩn nút (bấm thử ô tick).<br>
+          • Dữ liệu cũ: loại có Nhóm nghỉ phép = Nghỉ có lương mặc định bật, giữ hành vi hiện tại.<br>
+          • Nhãn backdate theo NP-48.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 2: LÝ DO NGHỈ CHẾ ĐỘ ================= -->
+<section class="view" id="v2">
+  <nav class="o"><div class="app">▦ Quản lý ngày nghỉ</div><span>Quản lý nghỉ của tôi</span><span>Tổng quan</span><span>Đơn cần phê duyệt</span><span>Quản lý</span><span>Báo cáo</span><span>Cấu hình</span><div class="right"><span>K&amp;G Corp</span><span class="db">kg_dev</span></div></nav>
+  <div class="cp"><button class="btn outline">Mới</button><div class="bc"><a href="#">Lý do nghỉ chế độ</a><div id="rTitle">TS02 · Sinh con thứ hai ⚙</div></div></div>
+  <div class="scen">Xem nhanh: <button class="btn" data-r="TS02">TS02 – thai sản, Tháng</button><button class="btn" data-r="CD01">CD01 – kết hôn, Ngày</button></div>
+  <div class="sheet">
+    <div class="groups">
+      <div class="grp">
+        <h3>Thông tin lý do</h3>
+        <div class="row"><label class="req">Lý do</label><div class="val"><input type="text" id="rName" value="Sinh con thứ hai" style="width:100%"></div></div>
+        <div class="row"><label class="req">Mã</label><div class="val"><input type="text" id="rCode" value="TS02" style="width:100%"></div></div>
+        <div class="row"><label class="req">Loại ngày nghỉ <span class="tag-chg">ĐỔI</span></label><div class="val">
+          <select id="rType"><option value="ts">Nghỉ thai sản (BHXH)</option><option value="cd">Nghỉ chế độ hưởng lương</option><option value="ds">Nghỉ dưỡng sức sau thai sản</option></select></div>
+          <div class="help">Lọc: loại ngày nghỉ có bật "Có lý do chế độ" (thay cho lọc cứng Nhóm = Nghỉ có lương).</div></div>
+        <div class="row new"><label class="req">Đơn vị thời gian <span class="tag-new">MỚI</span></label><div class="val radio">
+          <label><input type="radio" name="unit" value="day"> Ngày</label>
+          <label><input type="radio" name="unit" value="month" checked> Tháng</label></div></div>
+        <div class="row"><label class="req">Thời gian tối đa <span class="tag-chg">ĐỔI</span></label><div class="val"><input type="number" id="rMax" value="7" min="1" step="1"><span class="unit" id="rUnitTxt">Tháng</span></div>
+          <div class="help" id="rMaxHelp">Đơn vị Tháng: ngày kết thúc = ngày bắt đầu + số tháng − 1 ngày. Chỉ nhận số nguyên.</div></div>
+        <div class="row hide" id="rScopeRow"><label class="req">Phạm vi giới hạn</label><div class="val"><select><option>Mỗi sự kiện</option><option>Mỗi năm</option></select></div></div>
+        <div class="row new" id="rExtraRow"><label>Cộng thêm khi sinh nhiều con <span class="tag-new">MỚI</span></label><div class="val"><input type="number" id="rExtra" value="1" min="0" step="1"><span class="unit">tháng / mỗi con</span></div>
+          <div class="help">Tính từ con thứ hai của cùng một lần sinh. 0 = không cộng. Chỉ hiện khi Loại chế độ = Thai sản và Đơn vị = Tháng.</div></div>
+        <div class="row"><label>Cảnh báo khi dùng lại</label><div class="val"><input type="checkbox" class="cb" id="rWarn"></div></div>
+        <div class="row"><label>Chứng từ yêu cầu</label><div class="val"><input type="text" id="rDoc" value="Giấy chứng sinh / Giấy khai sinh của con" style="width:100%"></div></div>
+      </div>
+      <div class="grp">
+        <h3>Hiệu lực</h3>
+        <div class="row"><label class="req">Hiệu lực từ</label><div class="val"><input type="date" id="rFrom" value="2026-07-01"></div></div>
+        <div class="row"><label>Hiệu lực đến</label><div class="val"><input type="date" id="rTo" value=""></div></div>
+        <div class="row"><label>Công ty</label><div class="val muted"></div></div>
+        <div class="row"><label>Hoạt động</label><div class="val"><input type="checkbox" class="cb" checked></div></div>
+      </div>
+      <div class="grp full">
+        <h3>Mô tả / Điều kiện</h3>
+        <div id="rDesc" class="muted">Sinh con thứ hai từ 01/07/2026: 7 tháng (Luật Dân số 2025). Sinh đôi trở lên: từ con thứ hai của lần sinh, mỗi con cộng thêm 1 tháng.</div>
+      </div>
+    </div>
+
+    <div class="tabs"><div class="on">Danh sách lý do (list view)</div></div>
+    <table class="l">
+      <thead><tr><th>Mã</th><th>Lý do</th><th>Loại ngày nghỉ</th><th class="new">Đơn vị thời gian</th><th class="num">Thời gian tối đa</th><th>Phạm vi giới hạn</th><th class="new num">Cộng thêm / con</th><th>Chứng từ yêu cầu</th><th>Hiệu lực từ</th><th>Hiệu lực đến</th></tr></thead>
+      <tbody>
+        <tr><td>CD01</td><td>Bản thân kết hôn</td><td>Nghỉ chế độ hưởng lương</td><td class="new">Ngày</td><td class="num">3 Ngày</td><td>Mỗi sự kiện</td><td class="new num"></td><td>Giấy đăng ký kết hôn hoặc thiệp mời cưới</td><td>01/01/2026</td><td></td></tr>
+        <tr><td>CD02</td><td>Con kết hôn</td><td>Nghỉ chế độ hưởng lương</td><td class="new">Ngày</td><td class="num">1 Ngày</td><td>Mỗi sự kiện</td><td class="new num"></td><td>Thiệp mời cưới</td><td>01/01/2026</td><td></td></tr>
+        <tr><td>CD03</td><td>Cha mẹ, vợ chồng hoặc con mất</td><td>Nghỉ chế độ hưởng lương</td><td class="new">Ngày</td><td class="num">3 Ngày</td><td>Mỗi sự kiện</td><td class="new num"></td><td>Giấy chứng tử hoặc giấy báo tử</td><td>01/01/2026</td><td></td></tr>
+        <tr><td>TS01</td><td>Sinh con thứ nhất</td><td>Nghỉ thai sản (BHXH)</td><td class="new">Tháng</td><td class="num">6 Tháng</td><td class="muted">—</td><td class="new num">1</td><td>Giấy chứng sinh / Giấy khai sinh</td><td>01/01/2026</td><td></td></tr>
+        <tr><td>TS02</td><td>Sinh con thứ hai</td><td>Nghỉ thai sản (BHXH)</td><td class="new">Tháng</td><td class="num">6 Tháng</td><td class="muted">—</td><td class="new num">1</td><td>Giấy chứng sinh / Giấy khai sinh</td><td>01/01/2026</td><td>30/06/2026</td></tr>
+        <tr><td>TS02</td><td>Sinh con thứ hai</td><td>Nghỉ thai sản (BHXH)</td><td class="new">Tháng</td><td class="num">7 Tháng</td><td class="muted">—</td><td class="new num">1</td><td>Giấy chứng sinh / Giấy khai sinh</td><td>01/07/2026</td><td></td></tr>
+        <tr><td>TS03</td><td>Sinh con thứ ba trở lên</td><td>Nghỉ thai sản (BHXH)</td><td class="new">Tháng</td><td class="num">6 Tháng</td><td class="muted">—</td><td class="new num">1</td><td>Giấy chứng sinh / Giấy khai sinh</td><td>01/01/2026</td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="help" style="margin-top:6px">Mã TS02 trùng giữa 2 dòng khác hiệu lực: nếu ràng buộc mã duy nhất chặn thì dùng TS02A / TS02B.</div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 3: ĐƠN NGHỈ ================= -->
+<section class="view" id="v3">
+  <nav class="o"><div class="app">▦ Quản lý ngày nghỉ</div><span>Quản lý nghỉ của tôi</span><span>Tổng quan</span><span>Đơn cần phê duyệt</span><span>Quản lý</span><span>Báo cáo</span><span>Cấu hình</span><div class="right"><span>K&amp;G Corp</span><span class="db">kg_dev</span></div></nav>
+  <div class="cp"><button class="btn outline">Mới</button><div class="bc"><a href="#">Yêu cầu nghỉ phép của tôi</a><div>/ ⚙ ☁ ✕</div></div></div>
+  <div class="wrap">
+    <div class="main">
+      <div class="statusrow"><button class="btn pri">Gửi duyệt</button>
+        <div class="statusbar"><div class="cur">Nháp</div><div>Chờ duyệt</div><div>Đang duyệt</div><div>Đã duyệt</div></div></div>
+      <div class="scen">Thử nhanh:
+        <button class="btn" data-s="1">Con thứ nhất, 1 con</button>
+        <button class="btn" data-s="2">Con thứ hai (từ 01/07/2026), sinh đôi</button>
+        <button class="btn" data-s="3">Con thứ hai, bắt đầu 15/06/2026</button>
+        <button class="btn" data-s="4">Sửa ngày kết thúc vượt mức</button>
+        <button class="btn" data-s="5">Đổi sang Nghỉ phép năm</button>
+      </div>
+      <div class="sheet" style="max-width:none">
+        <div class="alert err hide" id="errBox"></div>
+        <div class="groups">
+          <div class="grp">
+            <h3>Nhân viên</h3>
+            <div class="row"><label class="req">Nhân viên</label><div class="val">[005354] Lưu Thị Hồng Hạnh</div></div>
+            <div class="row"><label>Mã nhân viên</label><div class="val">005354</div></div>
+            <div class="row"><label>Vị trí</label><div class="val link">Nhân viên bán hàng – SR Royal City</div></div>
+            <div class="row"><label>Chức danh</label><div class="val link">Nhân viên bán hàng</div></div>
+            <div class="row"><label>Công ty</label><div class="val link">K&amp;G Corp</div></div>
+            <div class="row"><label>Đơn vị</label><div class="val link">SR Royal City</div></div>
+            <div class="row"><label>Cấp đơn vị</label><div class="val link">Cấp 7 - Nhóm / Điểm bán</div></div>
+            <div class="row"><label>Đường dẫn tổ chức</label><div class="val">[K&amp;G Corp] Kênh K&amp;G Retail / Kênh MT Miền Bắc / Khu vực Hà Nội 1 / SR Royal City</div></div>
+            <div class="row"><label>Quản lý trực tiếp</label><div class="val link">[005279] Lý Hoàng Nam</div></div>
+          </div>
+          <div class="grp">
+            <h3>Yêu cầu</h3>
+            <div class="row"><label class="req">Loại ngày nghỉ</label><div class="val"><select id="lt"><option value="ts">Nghỉ thai sản (BHXH)</option><option value="pn">Nghỉ phép năm</option></select></div></div>
+            <div class="row"><label>Ngày yêu cầu</label><div class="val muted"></div></div>
+            <div class="row"><label>Lịch làm việc</label><div class="val link">[LLV.0047] Hành chính HC1 – Nghỉ T7, CN</div></div>
+            <div class="row"><label>Tổng số giờ nghỉ</label><div class="val" id="sumH">0,00</div></div>
+            <div class="row"><label>Tổng số ngày</label><div class="val" id="sumD">0,00</div></div>
+            <div class="row"><label>Tổng công quy đổi</label><div class="val">0,00</div></div>
+            <div class="row"><label>Quỹ phép năm</label><div class="val">12,31</div></div>
+            <div class="row"><label>Quỹ nghỉ bù</label><div class="val">5,00</div></div>
+            <div class="row"><label>Lần gửi duyệt</label><div class="val">0</div></div>
+            <div class="row"><label>Nội dung ghi chú bàn giao</label><div class="val"></div></div>
+            <div class="row"><label>Người tiếp nhận xử lý</label><div class="val"></div></div>
+            <div class="row"><label>Tệp đính kèm</label><div class="val"><span class="btn">📎 Tệp đính kèm</span> <span class="muted" id="docHint">Chứng từ: Giấy chứng sinh / Giấy khai sinh của con</span></div></div>
+          </div>
+        </div>
+
+        <div class="tabs"><div class="on">Dòng nghỉ</div><div>Theo ngày</div><div>Phê duyệt</div></div>
+        <table class="l" id="lineTbl">
+          <thead><tr>
+            <th class="colR">Lý do chế độ</th>
+            <th class="colC new">Số con sinh lần này <span class="tag-new">MỚI</span></th>
+            <th class="colA new">Thời gian được nghỉ <span class="tag-chg">ĐỔI</span></th>
+            <th>Từ ngày</th>
+            <th>Đến ngày</th>
+            <th class="num">Số ngày</th>
+            <th class="num">Công quy đổi</th>
+            <th>Mô tả</th>
+          </tr></thead>
+          <tbody><tr>
+            <td class="colR"><select id="reason">
+              <option value="">— Chọn lý do —</option>
+              <option value="TS01">TS01 · Sinh con thứ nhất</option>
+              <option value="TS02">TS02 · Sinh con thứ hai</option>
+              <option value="TS03">TS03 · Sinh con thứ ba trở lên</option>
+            </select></td>
+            <td class="colC new"><input type="number" id="cnt" value="1" min="1" step="1" style="width:60px"></td>
+            <td class="colA new"><b id="allowed">—</b></td>
+            <td><input type="date" id="dFrom" value="2027-01-15"></td>
+            <td><input type="date" id="dTo" value=""></td>
+            <td class="num" id="nDays">0</td>
+            <td class="num">0,00</td>
+            <td><input type="text" placeholder="Mô tả" style="width:120px"></td>
+          </tr></tbody>
+          <tfoot><tr><td class="colR"></td><td class="colC"></td><td class="colA"></td><td></td><td></td><td class="num" id="fDays">0</td><td class="num">0,00</td><td></td></tr></tfoot>
+        </table>
+        <div class="help" id="lineHelp" style="margin-top:8px;display:block">Chọn lý do và Từ ngày → hệ thống tự điền Đến ngày = Từ ngày + N tháng − 1 ngày. Cho sửa Đến ngày sớm hơn; vượt quá thì chặn khi Lưu / Gửi duyệt.</div>
+      </div>
+    </div>
+    <aside class="chatter"><div style="display:flex;gap:6px;margin-bottom:14px"><span class="btn pri">Gửi tin</span><span class="btn">Ghi chú</span><span class="btn">Hoạt động</span></div><div class="muted" style="text-align:center;margin-bottom:10px">— Hôm nay —</div><b>Nguyễn Tùng Lâm</b> <span class="muted">16:49</span><div>Đang tạo hồ sơ mới...</div></aside>
+  </div>
+</section>
+
+<div class="notes" id="notes">
+  <h4>Logic hiển thị động (dev đối chiếu)</h4>
+  <ol>
+    <li><b>Loại ngày nghỉ</b>: "Có lý do chế độ" bật → hiện nút thống kê "Lý do chế độ"; trên đơn hiện cột <b>Lý do chế độ</b>. Tắt (VD Nghỉ phép năm) → ẩn cả 3 cột Lý do / Số con / Thời gian được nghỉ.</li>
+    <li><b>Lý do nghỉ chế độ</b>: Đơn vị = Ngày → hiện "Phạm vi giới hạn", ẩn "Cộng thêm khi sinh nhiều con", nhãn số hiện "Ngày". Đơn vị = Tháng → ẩn "Phạm vi giới hạn" (luôn Mỗi sự kiện); "Cộng thêm…" chỉ hiện khi Loại chế độ của loại nghỉ = Thai sản.</li>
+    <li><b>Đơn nghỉ</b>: cột <b>Số con sinh lần này</b> chỉ hiện khi lý do có Cộng thêm &gt; 0. <b>Thời gian được nghỉ</b> = Thời gian tối đa + (Số con − 1) × Cộng thêm, chỉ đọc, kèm đơn vị.</li>
+    <li>Chỉ chọn được lý do còn hiệu lực tại <b>Từ ngày</b> của dòng (TS02: trước 01/07/2026 = 6 tháng, từ 01/07/2026 = 7 tháng). Đổi Từ ngày / lý do / số con → tính lại Đến ngày.</li>
+    <li>Đến ngày vượt mức → chặn khi Lưu / Gửi duyệt, so theo ngày kết thúc (không quy đổi ra số ngày). Lý do đơn vị Ngày giữ logic chặn / cảnh báo hiện tại.</li>
+    <li>Chờ K&amp;G: con thứ hai sinh đôi có cộng dồn 7 + 1 không; mốc 01/07/2026 xét theo ngày bắt đầu nghỉ hay ngày sinh; có kiểm tra nghỉ trước sinh tối đa 2 tháng không.</li>
+  </ol>
+</div>
+
+<script>
+// screen tabs
+document.querySelectorAll('.screens button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.screens button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+});
+// screen 1
+const hasReason=document.getElementById('hasReason');
+hasReason.onchange=()=>document.getElementById('statReason').classList.toggle('hide',!hasReason.checked);
+const bd=document.getElementById('bd');bd.onchange=()=>document.getElementById('bdDays').classList.toggle('hide',!bd.checked);
+
+// screen 2
+const $=id=>document.getElementById(id);
+function refreshReason(){
+  const unit=document.querySelector('input[name=unit]:checked').value;
+  const isTS=$('rType').value!=='cd';
+  const mat=$('rType').value==='ts';
+  $('rUnitTxt').textContent=unit==='month'?'Tháng':'Ngày';
+  $('rScopeRow').classList.toggle('hide',unit==='month');
+  $('rExtraRow').classList.toggle('hide',!(unit==='month'&&mat));
+  $('rMax').step=unit==='month'?1:0.5;
+  $('rMaxHelp').textContent=unit==='month'?'Đơn vị Tháng: ngày kết thúc = ngày bắt đầu + số tháng − 1 ngày. Chỉ nhận số nguyên.':'Đơn vị Ngày: dòng nghỉ vượt số ngày tối đa bị chặn (giữ logic hiện tại).';
+  $('rTitle').textContent=$('rCode').value+' · '+$('rName').value+' ⚙';
+}
+document.querySelectorAll('input[name=unit]').forEach(r=>r.onchange=refreshReason);
+['rType','rCode','rName'].forEach(i=>$(i).addEventListener('input',refreshReason));
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.r==='CD01'){
+    $('rName').value='Bản thân kết hôn';$('rCode').value='CD01';$('rType').value='cd';
+    document.querySelector('input[name=unit][value=day]').checked=true;$('rMax').value=3;$('rWarn').checked=true;
+    $('rDoc').value='Giấy đăng ký kết hôn hoặc thiệp mời cưới';$('rFrom').value='2026-01-01';$('rTo').value='';$('rDesc').textContent='Nghỉ 3 ngày hưởng lương khi bản thân kết hôn.';
+  }else{
+    $('rName').value='Sinh con thứ hai';$('rCode').value='TS02';$('rType').value='ts';
+    document.querySelector('input[name=unit][value=month]').checked=true;$('rMax').value=7;$('rExtra').value=1;$('rWarn').checked=false;
+    $('rDoc').value='Giấy chứng sinh / Giấy khai sinh của con';$('rFrom').value='2026-07-01';$('rTo').value='';
+    $('rDesc').textContent='Sinh con thứ hai từ 01/07/2026: 7 tháng (Luật Dân số 2025). Sinh đôi trở lên: từ con thứ hai của lần sinh, mỗi con cộng thêm 1 tháng.';
+  }
+  refreshReason();
+});
+refreshReason();
+
+// screen 3
+const REASONS=[
+  {code:'TS01',name:'Sinh con thứ nhất',max:6,extra:1,from:'2026-01-01',to:null},
+  {code:'TS02',name:'Sinh con thứ hai',max:6,extra:1,from:'2026-01-01',to:'2026-06-30'},
+  {code:'TS02',name:'Sinh con thứ hai',max:7,extra:1,from:'2026-07-01',to:null},
+  {code:'TS03',name:'Sinh con thứ ba trở lên',max:6,extra:1,from:'2026-01-01',to:null},
+];
+function pick(code,dateStr){return REASONS.find(r=>r.code===code&&dateStr>=r.from&&(!r.to||dateStr<=r.to));}
+function addMonths(dateStr,n){
+  const [y,m,d]=dateStr.split('-').map(Number);
+  const tgt=new Date(Date.UTC(y,m-1+n,1));
+  const last=new Date(Date.UTC(tgt.getUTCFullYear(),tgt.getUTCMonth()+1,0)).getUTCDate();
+  // ngày tương ứng không tồn tại (31/01 + 1 tháng) → hết tháng đích; còn lại → ngày tương ứng − 1
+  if(d>last){tgt.setUTCDate(last);}else{tgt.setUTCDate(d);tgt.setUTCDate(tgt.getUTCDate()-1);}
+  return tgt.toISOString().slice(0,10);
+}
+function fmt(s){if(!s)return'';const[a,b,c]=s.split('-');return c+'/'+b+'/'+a;}
+function days(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)+1;}
+let maxEnd=null,curN=0,curR=null;
+function setVis(){
+  const ts=$('lt').value==='ts';
+  document.querySelectorAll('.colR,.colA').forEach(e=>e.classList.toggle('hide',!ts));
+  const r=ts&&$('reason').value?pick($('reason').value,$('dFrom').value||'2027-01-01'):null;
+  document.querySelectorAll('.colC').forEach(e=>e.classList.toggle('hide',!(r&&r.extra>0)));
+  $('docHint').classList.toggle('hide',!ts);
+  $('lineHelp').textContent=ts?'Chọn lý do và Từ ngày → hệ thống tự điền Đến ngày = Từ ngày + N tháng − 1 ngày. Cho sửa Đến ngày sớm hơn; vượt quá thì chặn khi Lưu / Gửi duyệt.':'Loại nghỉ không bật "Có lý do chế độ": không có cột Lý do / Số con / Thời gian được nghỉ, nhập Từ ngày – Đến ngày như hiện tại.';
+}
+function recalc(autoEnd=true){
+  setVis();$('errBox').classList.add('hide');
+  if($('lt').value!=='ts'){$('allowed').textContent='—';updateDays();return;}
+  const code=$('reason').value,from=$('dFrom').value;
+  if(!code||!from){$('allowed').textContent='—';maxEnd=null;updateDays();return;}
+  const r=pick(code,from);
+  if(!r){$('allowed').textContent='Không có lý do hiệu lực';maxEnd=null;return;}
+  const cnt=Math.max(1,parseInt($('cnt').value||1));
+  curN=r.max+(cnt-1)*r.extra;curR=r;
+  $('allowed').textContent=curN+' Tháng';
+  maxEnd=addMonths(from,curN);
+  if(autoEnd)$('dTo').value=maxEnd;
+  validate();updateDays();
+}
+function validate(){
+  if(maxEnd&&$('dTo').value&&$('dTo').value>maxEnd){
+    $('errBox').innerHTML='<b>Không thể lưu:</b> Thời gian nghỉ vượt quá '+curN+' tháng của lý do "'+curR.name+'". Đến ngày tối đa: '+fmt(maxEnd)+'.';
+    $('errBox').classList.remove('hide');
+  }else $('errBox').classList.add('hide');
+}
+function updateDays(){
+  const a=$('dFrom').value,b=$('dTo').value;const n=(a&&b&&b>=a)?days(a,b):0;
+  $('nDays').textContent=n;$('fDays').textContent=n;$('sumD').textContent=n.toFixed(2).replace('.',',');
+}
+$('reason').onchange=()=>recalc(true);
+$('cnt').oninput=()=>recalc(true);
+$('dFrom').onchange=()=>recalc(true);
+$('dTo').onchange=()=>{validate();updateDays();};
+$('lt').onchange=()=>recalc(true);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+  const s=b.dataset.s;$('lt').value='ts';
+  if(s==='1'){$('reason').value='TS01';$('cnt').value=1;$('dFrom').value='2027-01-15';recalc(true);}
+  if(s==='2'){$('reason').value='TS02';$('cnt').value=2;$('dFrom').value='2027-01-15';recalc(true);}
+  if(s==='3'){$('reason').value='TS02';$('cnt').value=1;$('dFrom').value='2026-06-15';recalc(true);}
+  if(s==='4'){if(!$('reason').value){$('reason').value='TS01';$('cnt').value=1;$('dFrom').value='2027-01-15';recalc(true);} const t=new Date(Date.parse(maxEnd)+864e5).toISOString().slice(0,10);$('dTo').value=t;validate();updateDays();}
+  if(s==='5'){$('lt').value='pn';recalc(true);}
+});
+recalc(true);
+</script>
+</body>
+</html>

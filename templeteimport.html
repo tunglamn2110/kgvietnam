@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup – Xuất / nhập phân ca (Odoo 19)</title>
+<style>
+:root{--nav:#00473b;--pri:#00473b;--pri-h:#003a30;--bd:#d8dadd;--bd2:#e7e9ed;--mut:#6c757d;--txt:#374151;--bg:#f9fafb;--link:#017e84;--info-bg:#d7eef2;--info-bd:#9fd3dd;--info-t:#0a4f5c;--dng-bg:#f8d7da;--dng-t:#7a1f27;--ok-bg:#d4edda;--ok-t:#155724;--warn-bg:#fff3cd;--warn-t:#7a5b00}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:13px;color:var(--txt);background:#e9ecef}
+.page{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+.intro{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:14px 18px;margin-bottom:18px}
+.intro h1{font-size:18px;margin:0 0 6px;color:#111}
+.intro p{margin:4px 0;color:var(--mut)}
+.screen{margin-bottom:26px}
+.cap{font-weight:600;color:#111;margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:14px}
+.cap .n{background:var(--pri);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.frame{border:1px solid #c9ccd1;border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.06);position:relative}
+.ann{font-size:12px;color:#555;margin-top:6px}
+/* navbar */
+.o_nav{height:46px;background:var(--nav);color:#fff;display:flex;align-items:center;padding:0 12px;gap:4px}
+.o_nav .app{display:flex;align-items:center;gap:8px;font-size:17px;margin-right:18px}
+.o_nav .ico{width:22px;height:22px;border-radius:4px;background:linear-gradient(135deg,#f6a623 50%,#3ec1d3 50%)}
+.o_nav .m{padding:0 10px;font-size:14px;opacity:.95}
+.o_nav .sp{flex:1}
+.o_nav .usr{display:flex;align-items:center;gap:8px;font-size:12px}
+.o_nav .av{width:26px;height:26px;border-radius:4px;background:#6fbf4b;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.o_nav .db{background:#fff3b0;color:#333;padding:0 6px;border-radius:2px;font-size:11px}
+/* control panel */
+.o_cp{background:#fff;border-bottom:1px solid var(--bd2);padding:10px 16px;display:flex;align-items:center;gap:10px;min-height:56px}
+.o_cp .bc{font-size:18px;color:#111}
+.o_cp .bc small{display:block;font-size:12px;color:var(--link);line-height:1.2}
+.o_cp .bc b{font-weight:500;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:4px;padding:5px 11px;font-size:13px;background:#e7e9ed;color:#1f2937;cursor:default;white-space:nowrap;line-height:1.4}
+.btn-primary{background:var(--pri);color:#fff}
+.btn-secondary{background:#e7e9ed}
+.btn-outline{background:#fff;border-color:var(--pri);color:var(--pri)}
+.btn-light{background:#fff;border-color:var(--bd)}
+.btn-info{background:#3aa0c9;color:#fff}
+.btn-link{background:transparent;color:var(--link);padding:5px 6px}
+.pager{margin-left:auto;display:flex;align-items:center;gap:6px;color:#555}
+.pager .pb{border:1px solid var(--bd);background:#f3f4f6;border-radius:4px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+.selbox{border:1px solid var(--pri);color:var(--pri);border-radius:4px;padding:4px 10px;background:#fff}
+.dd{position:relative;display:inline-block}
+.ddm{position:absolute;top:34px;left:0;min-width:240px;background:#fff;border:1px solid var(--bd);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.14);z-index:5;padding:4px 0}
+.ddm .it{padding:6px 16px;display:flex;gap:8px;align-items:center}
+.ddm .it.act{background:#e6f2f0;color:var(--pri);font-weight:600}
+.ddm .sep{border-top:1px solid var(--bd2);margin:4px 0}
+.ddm .hdr{padding:4px 16px;font-size:11px;color:var(--mut);text-transform:uppercase}
+/* list */
+.o_list{background:#fff}
+.o_list table{width:100%;border-collapse:collapse}
+.o_list th{font-weight:600;text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd2);white-space:nowrap;color:#111}
+.o_list td{padding:9px 8px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+.o_list tr.sel td{background:#d6e9ee}
+.cb{width:14px;height:14px;border:1px solid #adb5bd;border-radius:2px;display:inline-block;vertical-align:middle;background:#fff}
+.cb.on{background:var(--pri);border-color:var(--pri);position:relative}
+.cb.on:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:600;color:#fff;background:#28a745}
+.badge.info{background:#17a2b8}
+/* form */
+.o_form{padding:12px 16px 18px}
+.o_sb{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.status{margin-left:auto;display:flex}
+.status span{padding:6px 16px 6px 20px;background:#eef0f2;color:#6b7280;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);margin-left:-6px;font-size:13px}
+.status span:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);margin-left:0}
+.status span.cur{background:#fff;color:#111;font-weight:600;border:1px solid var(--pri)}
+.sheet{background:#fff;border:1px solid var(--bd);border-radius:4px;padding:18px 24px}
+.fl{font-size:12px;color:var(--mut)}
+.title{font-size:30px;font-weight:600;color:#111;margin:2px 0 14px}
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.fr{display:grid;grid-template-columns:150px 1fr;padding:5px 0;align-items:center}
+.fr .l{color:#4b5563}
+.fr .v.lk{color:var(--link)}
+.nb{display:flex;border-bottom:1px solid var(--bd);margin-top:16px}
+.nb span{padding:9px 16px;color:#374151}
+.nb span.on{border:1px solid var(--bd);border-bottom-color:#fff;border-top:3px solid var(--pri);border-radius:3px 3px 0 0;margin-bottom:-1px;background:#fff;color:var(--pri)}
+.grid{border-collapse:collapse;margin-top:12px}
+.grid th,.grid td{border:1px solid #dadde1;text-align:center;padding:8px 6px;min-width:112px}
+.grid th{background:#fff;font-weight:600;color:#111}
+.grid th small{display:block;font-weight:400;color:#6b7280}
+.grid th.we{background:rgba(216,218,221,.4)}
+.grid td.emp{text-align:left;min-width:220px;color:#111}
+.grid td.emp.flag{border-left:4px solid #d9534f;background:#fbe3e3}
+.grid td.empty{color:#adb5bd}
+.grid td.draft{border:1px dashed #5f636f;background:#fff}
+.grid td.pub{background:rgba(40,167,69,.15)}
+.grid td.nt{background:#ced4da;color:#212529}
+.grid td.chg{background:rgba(255,172,0,.35)}
+.grid td.wait{border:2px dashed #ffac00}
+.grid td.out{background:#e9ecef repeating-linear-gradient(135deg,transparent 0 4px,rgba(108,117,125,.35) 4px 6px)}
+.grid td.emp.over{background:#f9dbde;box-shadow:inset 4px 0 0 #dc3545}
+.lg{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:#374151}
+.lg i{display:inline-block;width:1.5em;height:1em;margin-right:.35em;vertical-align:text-bottom;border:1px solid #dee2e6}
+/* excel */
+.xl{border:1px solid #c7c7c7;background:#fff;font-family:Calibri,Arial,sans-serif;font-size:13px;overflow:auto}
+.xl table{border-collapse:collapse}
+.xl td,.xl th{border:1px solid #d8dadd;padding:4px 8px;height:24px;white-space:nowrap}
+.xl .rh,.xl .ch{background:#f3f3f3;color:#777;text-align:center;font-weight:400}
+.xl .k{background:#f7f7f8;font-weight:600}
+.xl .c{text-align:center;min-width:90px}
+.xl .pub{background:#d4edda}.xl .nt{background:#ced4da}.xl .we{background:#f2f3f5}
+.xl .dr{border:1px dashed #5f636f}
+.xl .hid{color:#aaa;font-style:italic}
+.xtabs{display:flex;gap:2px;background:#e9e9e9;border:1px solid #c7c7c7;border-top:0;padding:0 6px;font-family:Calibri,Arial,sans-serif;font-size:13px}
+.xtabs span{padding:5px 14px}.xtabs .on{background:#fff;border-bottom:2px solid #217346;color:#217346;font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#444}
+.sw{display:inline-block;width:14px;height:12px;border:1px solid #bbb;vertical-align:-1px;margin-right:4px}
+/* modal */
+.backdrop{background:rgba(0,0,0,.35);padding:34px 16px}
+.modal{background:#fff;border-radius:6px;max-width:960px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mh{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--bd2);font-size:18px;color:#111}
+.mh .x{margin-left:auto;color:#999;font-size:20px}
+.mb{padding:16px 20px}
+.mf{padding:12px 20px;border-top:1px solid var(--bd2);display:flex;gap:8px}
+.alert{border-radius:4px;padding:11px 14px;line-height:1.6;border-left:4px solid}
+.alert-info{background:var(--info-bg);color:var(--info-t);border-color:#3aa0c9}
+.alert-danger{background:var(--dng-bg);color:var(--dng-t);border-color:#d9534f}
+.alert-success{background:var(--ok-bg);color:var(--ok-t);border-color:#28a745}
+.alert-warning{background:var(--warn-bg);color:var(--warn-t);border-color:#e0a800}
+.mfr{display:grid;grid-template-columns:160px 1fr;padding:8px 0;align-items:center}
+.mfr .l{color:#374151}
+.tag{display:inline-flex;align-items:center;gap:6px;background:#eef0f2;border-radius:12px;padding:2px 10px;margin:2px 4px 2px 0;font-size:12px}
+.file{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:4px;padding:4px 10px;background:#fafafa}
+table.res{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+table.res th{background:#f3f4f6;text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd);font-weight:600}
+table.res td{padding:7px 8px;border-bottom:1px solid var(--bd2)}
+.toast{position:absolute;right:16px;top:58px;background:#fff;border-left:4px solid #28a745;box-shadow:0 4px 14px rgba(0,0,0,.18);border-radius:4px;padding:10px 14px;width:330px;z-index:4}
+.toast b{display:block;color:#111}
+code{background:#eef0f2;border-radius:3px;padding:0 4px;font-size:12px}
+.findings{background:#fff;border:1px solid #f0c36d;border-radius:6px;padding:14px 18px;margin-bottom:18px}
+.findings h2,.open h2{font-size:15px;margin:0 0 8px;color:#111}
+.findings table{width:100%;border-collapse:collapse}
+.findings td,.findings th{border-bottom:1px solid #eee;padding:6px 8px;text-align:left;vertical-align:top}
+.open{background:#fff8e1;border:1px solid #f0d58c;border-radius:6px;padding:14px 18px}
+.open li{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="intro">
+  <h1>Xuất / nhập phiếu phân ca bằng Excel – mockup Odoo 19</h1>
+  <p>Quản lý lịch và ca làm việc › Phân ca cửa hàng › Phiếu phân ca. Dữ liệu lấy từ dev-kg ngày 31/12/2026: SR Royal City, nhân viên, mã ca và danh sách ca đang cho chọn trên lưới. Phiếu PC/2028/07/0003 là phiếu minh họa (chưa tạo trên dev).</p>
+  <p>Kèm file <b>Template_nhap_phan_ca_mau.xlsx</b> – file hệ thống trả ra khi chọn 2 phiếu rồi bấm Tải template: sheet <b>PC-2028-07-0003</b> (phiếu mới chỉ có header, minh họa) và sheet <b>PC-2028-06-0005</b> (phiếu thật trên dev, đã phân ca).</p>
+</div>
+
+<div class="findings">
+  <h2>Kiểm tra trên dev – lưới đã có sẵn những gì</h2>
+  <table>
+    <tr><th style="width:44%">Trên dev</th><th>Dùng cho xuất / nhập</th></tr>
+    <tr><td>Lưới (widget <code>kg_shift_grid</code>) lấy dữ liệu từ hàm <code>hr.shift.schedule.get_grid_data</code>: danh sách nhân viên <code>{id, code, name}</code>, các ngày, các ô theo khóa <code>id nhân viên_ngày</code></td><td><b>Xuất</b> gọi lại đúng hàm này → dòng nhân viên trong file y như lưới, dev không phải viết lại cách chọn nhân viên</td></tr>
+    <tr><td>Nhãn trên lưới = tiền tố mã NV + họ tên, vd <code>[TEST003] [TEST] NV Royal City 03</code>; người chưa có mã thì chỉ hiện tên</td><td>File chỉ có <b>1 cột Nhân viên</b> đúng nhãn này, không tách Mã NV / Họ tên / Vị trí</td></tr>
+    <tr><td>Bấm chọn ca trên ô gọi <code>set_grid_cell(id nhân viên, ngày, ca)</code>; mọi kiểm tra (khóa, ngày đã qua, ca được phép…) chạy trong hàm này</td><td><b>Nhập</b> gọi lại hàm này cho từng ô → quy tắc y như xếp tay. Cả phiếu chạy trong 1 transaction, 1 ô lỗi thì hoàn lại cả phiếu</td></tr>
+    <tr><td>Khóa của ô là <b>id nhân viên</b>, không phải mã NV; trên lưới có 2/3 người chưa có mã NV</td><td>File giữ <b>id nhân viên ở cột ẩn</b> (cột “ID dòng”). Người chưa có mã NV vẫn nhập được</td></tr>
+    <tr><td>Ô lưới cho chọn 33 ca + NT (chưa cấu hình ca được phép); mã ca không trùng, ký hiệu trùng</td><td>Điền <b>Mã ca</b>; sheet “Danh muc ca” lấy theo danh sách ô lưới đang cho chọn</td></tr>
+    <tr><td>Excel không cho dấu <code>/</code> trong tên sheet</td><td>Tên sheet <code>PC-2028-07-0003</code>; mã phiếu đọc từ ô B2</td></tr>
+    <tr><td>Chú thích dưới lưới có 8 trạng thái: Đã phân ca, ⇄ Đã đổi theo phiếu, ⏳ Chờ quản lý khu vực duyệt, Chưa công khai, NT, Chưa xếp, – Ngoài thời gian làm việc, Nghỉ tuần vượt mức. Ô trên lưới hiện <b>Tên ca</b> (vd MT FULL)</td><td>File tô màu ô và có chú thích y như lưới. Chỉ ô <b>Chưa xếp</b> và <b>Chưa công khai</b> điền được, ô có màu bị khóa. Trong file ô ghi <b>Mã ca</b>, sheet Danh muc ca có cột Tên ca để đối chiếu</td></tr>
+  </table>
+</div>
+
+<!-- 1 LIST -->
+<div class="screen">
+  <div class="cap"><span class="n">1</span>Danh sách phiếu – chọn phiếu vừa tạo header → Tác vụ → Xuất / nhập phân ca</div>
+  <div class="frame">
+    <div class="o_nav"><span class="app"><span class="ico"></span>Quản lý lịch và ca làm việc</span><span class="m">Phân ca cửa hàng</span><span class="m">Phiếu thay đổi ca (Khối Sale)</span><span class="m">Phiếu thay đổi lịch làm việc (Khối Văn phòng/Nhà máy)</span><span class="m">Cấu hình</span><span class="sp"></span><span class="usr">K&amp;G Corp <span class="av">A</span><span>Nguyễn Tùng Lâm<br><span class="db">kg_dev</span></span></span></div>
+    <div class="o_cp">
+      <span class="btn btn-primary">Mới</span><span class="bc">Phiếu phân ca</span>
+      <span style="flex:1"></span>
+      <span class="selbox">1 đã chọn ✕</span>
+      <span class="dd"><span class="btn btn-secondary">⚙ Tác vụ</span>
+        <div class="ddm">
+          <div class="it">⬇ Xuất</div>
+          <div class="it">⧉ Nhân bản</div>
+          <div class="it">🗑 Xóa</div>
+          <div class="sep"></div>
+          <div class="it act">📅 Xuất / nhập phân ca</div>
+          <div class="it">Approve Multiple Records</div>
+          <div class="it">Reject Multiple Records</div>
+        </div>
+      </span>
+      <span class="pager">1-32 / 32 <span class="pb">‹</span><span class="pb">›</span></span>
+    </div>
+    <div class="o_list" style="padding-bottom:120px">
+      <table>
+        <tr><th style="width:30px"><span class="cb"></span></th><th>Mã phiếu phân ca</th><th>Đơn vị</th><th>Đường dẫn cơ cấu</th><th>Loại kỳ</th><th>Kỳ phân ca</th><th>Đến</th><th>Ca</th><th>Người lập</th><th>Trạng thái</th></tr>
+        <tr class="sel"><td><span class="cb on"></span></td><td>PC/2028/07/0003</td><td>SR Royal City</td><td>[K&amp;G Corp] Kênh K&amp;G Retail / … / SR Royal City</td><td>Tuần</td><td>10/07/2028</td><td>16/07/2028</td><td>0</td><td>Nguyễn Tùng Lâm</td><td><span class="badge info">Dự thảo</span></td></tr>
+        <tr><td><span class="cb"></span></td><td>PC/2028/07/0002</td><td>SR Royal City</td><td>[K&amp;G Corp] Kênh K&amp;G Retail / … / SR Royal City</td><td>Tuần</td><td>03/07/2028</td><td>09/07/2028</td><td>17</td><td>Mitchell Admin</td><td><span class="badge">Đã phân ca</span></td></tr>
+        <tr><td><span class="cb"></span></td><td>PC/2028/06/0005</td><td>SR Royal City</td><td>[K&amp;G Corp] Kênh K&amp;G Retail / … / SR Royal City</td><td>Tuần</td><td>12/06/2028</td><td>18/06/2028</td><td>16</td><td>Mitchell Admin</td><td><span class="badge">Đã phân ca</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="ann">Chọn được nhiều phiếu cùng lúc: mỗi phiếu một sheet. Mục này chỉ hiện với người có quyền ghi phiếu.</div>
+</div>
+
+<!-- 2 FORM -->
+<div class="screen">
+  <div class="cap"><span class="n">2</span>Hoặc trên form phiếu – ⚙ cạnh tên phiếu → Xuất / nhập phân ca</div>
+  <div class="frame">
+    <div class="o_nav"><span class="app"><span class="ico"></span>Quản lý lịch và ca làm việc</span><span class="m">Phân ca cửa hàng</span><span class="m">Phiếu thay đổi ca (Khối Sale)</span><span class="m">Phiếu thay đổi lịch làm việc (Khối Văn phòng/Nhà máy)</span><span class="m">Cấu hình</span><span class="sp"></span><span class="usr">K&amp;G Corp <span class="av">A</span><span>Nguyễn Tùng Lâm<br><span class="db">kg_dev</span></span></span></div>
+    <div class="o_cp">
+      <span class="btn btn-light">Mới</span>
+      <span class="bc"><small>Phiếu phân ca</small><b>PC/2028/07/0003</b></span>
+      <span class="dd"><span style="font-size:15px">⚙</span>
+        <div class="ddm" style="top:26px">
+          <div class="it">⧉ Nhân bản</div><div class="it">🗑 Xóa</div><div class="sep"></div>
+          <div class="it act">📅 Xuất / nhập phân ca</div>
+        </div>
+      </span>
+      <span style="flex:1"></span>
+      <span class="btn btn-light">📅 Bảng phân ca <b style="color:var(--pri)">0</b></span>
+      <span class="pager">1 / 32 <span class="pb">‹</span><span class="pb">›</span></span>
+    </div>
+    <div class="o_form">
+      <div class="o_sb"><span class="btn btn-primary">Công khai</span><span class="btn btn-secondary">Sao chép kỳ trước</span><span class="status"><span class="cur">Dự thảo</span><span>Đã phân ca</span></span></div>
+      <div class="sheet">
+        <div class="fl">Mã phiếu phân ca</div>
+        <div class="title">PC/2028/07/0003</div>
+        <div class="grp">
+          <div>
+            <div class="fr"><span class="l">Đơn vị</span><span class="v lk">SR Royal City</span></div>
+            <div class="fr"><span class="l">Đường dẫn cơ cấu</span><span class="v">[K&amp;G Corp] Kênh K&amp;G Retail / Kênh MT Miền Bắc / Khu vực Hà Nội 1 / SR Royal City</span></div>
+            <div class="fr"><span class="l">Loại kỳ</span><span class="v">Tuần</span></div>
+            <div class="fr"><span class="l">Kỳ phân ca</span><span class="v">10/07/2028 &nbsp;→&nbsp; 16/07/2028</span></div>
+          </div>
+          <div>
+            <div class="fr"><span class="l">Người lập</span><span class="v lk">Nguyễn Tùng Lâm</span></div>
+            <div class="fr"><span class="l">Công ty</span><span class="v lk">K&amp;G Corp</span></div>
+            <div class="fr"><span class="l">Tham số áp dụng</span><span class="v lk">[TEST CC-143] Chung - Tuần T6 17:00</span></div>
+            <div class="fr"><span class="l">Hạn khóa</span><span class="v">07/07/2028 17:00:00</span></div>
+          </div>
+        </div>
+        <div class="nb"><span class="on">Chi tiết phân ca</span></div>
+        <table class="grid">
+          <tr><th style="text-align:left">Nhân viên</th><th>10<small>T2</small></th><th>11<small>T3</small></th><th>12<small>T4</small></th><th>13<small>T5</small></th><th>14<small>T6</small></th><th class="we">15<small>T7</small></th><th class="we">16<small>CN</small></th></tr>
+          <tr><td class="emp">[TEST] NV Royal City 01</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td></tr>
+          <tr><td class="emp">[TEST] NV Royal City 02</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td></tr>
+          <tr><td class="emp">[TEST003] [TEST] NV Royal City 03</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td><td class="empty">Chưa xếp</td></tr>
+        </table>
+        <div class="lg"><span><i style="background:rgba(40,167,69,.15)"></i>Đã phân ca</span><span><i style="background:rgba(255,172,0,.35)"></i>⇄ Đã đổi theo phiếu</span><span><i style="border:2px dashed #ffac00"></i>⏳ Chờ quản lý khu vực duyệt</span><span><i style="border:1px dashed #5f636f"></i>Chưa công khai</span><span><i style="background:#ced4da"></i>NT · Ngày nghỉ tuần</span><span><i></i>Chưa xếp</span><span><i style="background:#e9ecef repeating-linear-gradient(135deg,transparent 0 4px,rgba(108,117,125,.35) 4px 6px)"></i>– Ngoài thời gian làm việc</span><span><i style="background:#f9dbde;box-shadow:inset 4px 0 0 #dc3545"></i>Nghỉ tuần vượt mức</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ann">Phiếu chỉ có header, lưới toàn “Chưa xếp” – đúng tình huống em muốn.</div>
+</div>
+
+<!-- 3 WIZARD -->
+<div class="screen">
+  <div class="cap"><span class="n">3</span>Wizard – trước khi tải template</div>
+  <div class="frame backdrop">
+    <div class="modal">
+      <div class="mh">📅 Xuất / nhập phân ca <span class="x">×</span></div>
+      <div class="mb">
+        <div class="alert alert-info">
+          <b>Tải template</b> trả về file Excel của các phiếu đã chọn, mỗi phiếu một sheet. Dòng là nhân viên đang có trên lưới phiếu (nhãn <code>[Mã NV] Họ tên</code>), cột là ngày trong kỳ.<br>
+          Chỉ điền <b>Mã ca</b> (vd <code>FULL.02</code>) hoặc <code>NT</code> vào ô trắng (Chưa xếp / Chưa công khai). Ô có màu (đã công khai, chờ duyệt, đã đổi theo phiếu, ngoài thời gian làm việc) bị khóa; màu và chú thích giống lưới.<br>
+          Phiếu được nhận diện bằng ô <b>Mã phiếu</b> trong file, nhân viên bằng dòng hệ thống xuất ra, ngày bằng cột. Ca nhập vào ở trạng thái <b>Chưa công khai</b>, vẫn phải bấm Công khai.
+        </div>
+        <div class="mfr"><span class="l">Phiếu phân ca</span><span><span class="tag">PC/2028/07/0003 · SR Royal City · 10/07 – 16/07/2028</span></span></div>
+        <div class="mfr"><span class="l">File</span><span><span class="btn btn-info">Upload your file</span></span></div>
+      </div>
+      <div class="mf"><span class="btn btn-primary">Kiểm tra file</span><span class="btn btn-secondary">⬇ Tải template</span><span class="btn btn-secondary">Đóng</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3b TEMPLATE -->
+<div class="screen">
+  <div class="cap"><span class="n">3b</span>File template – sheet PC-2028-06-0005 (dữ liệu thật trên dev)</div>
+  <div class="xl">
+    <table>
+      <tr><th class="rh"></th><th class="ch">A</th><th class="ch">B</th><th class="ch">C</th><th class="ch">D</th><th class="ch">E</th><th class="ch">F</th><th class="ch">G</th><th class="ch">H</th><th class="ch hid">I (ẩn)</th></tr>
+      <tr><td class="rh">1</td><td colspan="9" style="font-weight:700;font-size:15px;color:#00473b">PHIẾU PHÂN CA – TEMPLATE NHẬP CA</td></tr>
+      <tr><td class="rh">2</td><td class="k">Mã phiếu phân ca</td><td colspan="7"><b>PC/2028/06/0005</b> <span style="color:#c00">◥</span></td><td></td></tr>
+      <tr><td class="rh">3</td><td class="k">Đơn vị</td><td colspan="7">SR Royal City</td><td></td></tr>
+      <tr><td class="rh">4</td><td class="k">Đường dẫn cơ cấu</td><td colspan="7">[K&amp;G Corp] Kênh K&amp;G Retail / Kênh MT Miền Bắc / Khu vực Hà Nội 1 / SR Royal City</td><td></td></tr>
+      <tr><td class="rh">5</td><td class="k">Kỳ phân ca</td><td colspan="7">12/06/2028 – 18/06/2028 (Tuần)</td><td></td></tr>
+      <tr><td class="rh">6</td><td class="k">Hạn khóa</td><td colspan="7">09/06/2028 17:00</td><td></td></tr>
+      <tr><td class="rh">8</td><td colspan="9" style="color:#7a5b00;font-style:italic">Điền Mã ca (vd FULL.02) hoặc NT vào ô trắng (Chưa xếp / Chưa công khai). Ô có màu bị khóa. Không thêm / xóa dòng, cột.</td></tr>
+      <tr><td class="rh">10</td><td style="font-weight:700">Nhân viên</td><td class="c"><b>12</b><br>T2</td><td class="c"><b>13</b><br>T3</td><td class="c"><b>14</b><br>T4</td><td class="c"><b>15</b><br>T5</td><td class="c"><b>16</b><br>T6</td><td class="c we"><b>17</b><br>T7</td><td class="c we"><b>18</b><br>CN</td><td class="c hid">ID dòng</td></tr>
+      <tr><td class="rh">12</td><td>[TEST] NV Royal City 01</td><td class="c"></td><td class="c"></td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c nt">NT</td><td class="c pub">FULL.02</td><td class="c hid">582</td></tr>
+      <tr><td class="rh">13</td><td>[TEST] NV Royal City 02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c nt">NT</td><td class="c hid">583</td></tr>
+      <tr><td class="rh">14</td><td>[TEST003] [TEST] NV Royal City 03</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c pub">FULL.02</td><td class="c nt">NT</td><td class="c hid">82</td></tr>
+      <tr><td class="rh">16</td><td style="font-weight:700">Chú thích</td><td colspan="8"></td></tr>
+      <tr><td class="rh">17</td><td class="pub"></td><td colspan="8">Đã phân ca</td></tr>
+      <tr><td class="rh">18</td><td style="background:#ffe3a6"></td><td colspan="8">⇄ Đã đổi theo phiếu</td></tr>
+      <tr><td class="rh">19</td><td style="border:2px dashed #ffac00"></td><td colspan="8">⏳ Chờ quản lý khu vực duyệt</td></tr>
+      <tr><td class="rh">20</td><td class="dr"></td><td colspan="8">Chưa công khai – điền / sửa được</td></tr>
+      <tr><td class="rh">21</td><td class="nt"></td><td colspan="8">NT · Ngày nghỉ tuần</td></tr>
+      <tr><td class="rh">22</td><td></td><td colspan="8">Chưa xếp – điền được</td></tr>
+      <tr><td class="rh">23</td><td style="background:#e9ecef"></td><td colspan="8">– Ngoài thời gian làm việc</td></tr>
+      <tr><td class="rh">24</td><td style="background:#f9dbde;box-shadow:inset 4px 0 0 #dc3545"></td><td colspan="8">Nghỉ tuần vượt mức (tô ở tên nhân viên)</td></tr>
+    </table>
+  </div>
+  <div class="xtabs"><span>PC-2028-07-0003</span><span class="on">PC-2028-06-0005</span><span>Danh muc ca</span><span>Huong dan</span></div>
+  <div class="ann">Giống lưới PC/2028/06/0005 trên dev: ô đã công khai tô xanh / xám và bị khóa; chỉ 2 ô Chưa xếp (12, 13/06) của [TEST] NV Royal City 01 điền được, có danh sách thả xuống. Dòng 11 (ngày yyyy-mm-dd) và cột I (ID dòng) bị ẩn, hệ thống dùng khi nhập.</div>
+</div>
+
+<!-- 4 CHECK ERR -->
+<div class="screen">
+  <div class="cap"><span class="n">4</span>Upload → Kiểm tra file có lỗi (chưa ghi gì vào phiếu)</div>
+  <div class="frame backdrop">
+    <div class="modal">
+      <div class="mh">📅 Xuất / nhập phân ca <span class="x">×</span></div>
+      <div class="mb">
+        <div class="mfr" style="padding-top:0"><span class="l">File</span><span><span class="file">📄 Template_nhap_phan_ca_mau.xlsx <span style="color:#999">✕</span></span></span></div>
+        <div class="alert alert-danger"><b>4 lỗi – chưa nhập.</b> Sửa file rồi bấm Kiểm tra file lại. Phiếu còn lỗi thì không nhập ô nào của phiếu đó.</div>
+        <table class="res">
+          <tr><th>Mã phiếu</th><th>Dòng</th><th>Nhân viên</th><th>Ngày</th><th>Giá trị</th><th>Lỗi</th></tr>
+          <tr><td>PC/2028/07/0003</td><td>12</td><td>[TEST003] [TEST] NV Royal City 03</td><td>12/07</td><td>LH.99</td><td>Mã ca không tồn tại</td></tr>
+          <tr><td>PC/2028/07/0003</td><td>13</td><td>[TEST] NV Royal City 01</td><td>15/07</td><td>HC.03</td><td>Ca không nằm trong ca được phép của nhân viên</td></tr>
+          <tr><td>PC/2028/07/0003</td><td>15</td><td>[005306] Cao Thị Mai</td><td></td><td></td><td>Dòng không có trong lưới phiếu (thêm tay vào file) – chỉ nhập dòng hệ thống xuất ra</td></tr>
+          <tr><td>PC/2028/07/0003</td><td>–</td><td></td><td>17/07</td><td></td><td>Cột ngày ngoài kỳ phân ca – không thêm cột</td></tr>
+        </table>
+      </div>
+      <div class="mf"><span class="btn btn-primary">Kiểm tra file</span><span class="btn btn-secondary">⬇ Tải template</span><span class="btn btn-secondary">⬇ Tải danh sách lỗi</span><span class="btn btn-secondary">Đóng</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 CHECK OK -->
+<div class="screen">
+  <div class="cap"><span class="n">5</span>Kiểm tra file sạch lỗi → nút Nhập hiện ra</div>
+  <div class="frame backdrop">
+    <div class="modal">
+      <div class="mh">📅 Xuất / nhập phân ca <span class="x">×</span></div>
+      <div class="mb">
+        <div class="mfr" style="padding-top:0"><span class="l">File</span><span><span class="file">📄 Template_nhap_phan_ca_mau.xlsx <span style="color:#999">✕</span></span></span></div>
+        <div class="alert alert-success"><b>File hợp lệ.</b> Sẵn sàng nhập 18 ca và 3 NT vào PC/2028/07/0003.</div>
+        <table class="res">
+          <tr><th>Mã phiếu</th><th>Nhân viên</th><th>Ca mới</th><th>NT</th><th>Ô trống (giữ nguyên)</th></tr>
+          <tr><td>PC/2028/07/0003</td><td>[TEST003] [TEST] NV Royal City 03</td><td>6</td><td>1</td><td>0</td></tr>
+          <tr><td>PC/2028/07/0003</td><td>[TEST] NV Royal City 01</td><td>6</td><td>1</td><td>0</td></tr>
+          <tr><td>PC/2028/07/0003</td><td>[TEST] NV Royal City 02</td><td>6</td><td>1</td><td>0</td></tr>
+        </table>
+      </div>
+      <div class="mf"><span class="btn btn-primary">Nhập</span><span class="btn btn-secondary">Kiểm tra file</span><span class="btn btn-secondary">⬇ Tải template</span><span class="btn btn-secondary">Đóng</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 RESULT -->
+<div class="screen">
+  <div class="cap"><span class="n">6</span>Sau khi Nhập – quay lại phiếu, ca nhập vào ở trạng thái Chưa công khai</div>
+  <div class="frame">
+    <div class="o_nav"><span class="app"><span class="ico"></span>Quản lý lịch và ca làm việc</span><span class="m">Phân ca cửa hàng</span><span class="m">Phiếu thay đổi ca (Khối Sale)</span><span class="m">Phiếu thay đổi lịch làm việc (Khối Văn phòng/Nhà máy)</span><span class="m">Cấu hình</span><span class="sp"></span><span class="usr">K&amp;G Corp <span class="av">A</span><span>Nguyễn Tùng Lâm<br><span class="db">kg_dev</span></span></span></div>
+    <div class="toast"><b>Đã nhập 18 ca, 3 NT</b>Phiếu PC/2028/07/0003. Kiểm tra lưới rồi bấm Công khai.</div>
+    <div class="o_cp"><span class="btn btn-light">Mới</span><span class="bc"><small>Phiếu phân ca</small><b>PC/2028/07/0003</b> ⚙</span><span style="flex:1"></span><span class="btn btn-light">📅 Bảng phân ca <b style="color:var(--pri)">21</b></span></div>
+    <div class="o_form">
+      <div class="o_sb"><span class="btn btn-primary">Công khai</span><span class="btn btn-secondary">Sao chép kỳ trước</span><span class="status"><span class="cur">Dự thảo</span><span>Đã phân ca</span></span></div>
+      <div class="sheet">
+        <div class="nb" style="margin-top:0"><span class="on">Chi tiết phân ca</span></div>
+        <table class="grid">
+          <tr><th style="text-align:left">Nhân viên</th><th>10<small>T2</small></th><th>11<small>T3</small></th><th>12<small>T4</small></th><th>13<small>T5</small></th><th>14<small>T6</small></th><th class="we">15<small>T7</small></th><th class="we">16<small>CN</small></th></tr>
+          <tr><td class="emp">[TEST] NV Royal City 01</td><td class="draft">4.SR.03</td><td class="draft">4.SR.03</td><td class="draft">4.SR.03</td><td class="nt">NT</td><td class="draft">4.SR.03</td><td class="draft">MT FULL</td><td class="draft">MT FULL</td></tr>
+          <tr><td class="emp">[TEST] NV Royal City 02</td><td class="draft">6.SR.04</td><td class="nt">NT</td><td class="draft">6.SR.04</td><td class="draft">6.SR.04</td><td class="draft">6.SR.04</td><td class="draft">MT FULL</td><td class="draft">MT FULL</td></tr>
+          <tr><td class="emp">[TEST003] [TEST] NV Royal City 03</td><td class="draft">MT FULL</td><td class="draft">MT FULL</td><td class="draft">4.SR.03</td><td class="draft">4.SR.03</td><td class="draft">MT FULL</td><td class="draft">MT FULL</td><td class="nt">NT</td></tr>
+        </table>
+        <div class="lg"><span><i style="background:rgba(40,167,69,.15)"></i>Đã phân ca</span><span><i style="background:rgba(255,172,0,.35)"></i>⇄ Đã đổi theo phiếu</span><span><i style="border:2px dashed #ffac00"></i>⏳ Chờ quản lý khu vực duyệt</span><span><i style="border:1px dashed #5f636f"></i>Chưa công khai</span><span><i style="background:#ced4da"></i>NT · Ngày nghỉ tuần</span><span><i></i>Chưa xếp</span><span><i style="background:#e9ecef repeating-linear-gradient(135deg,transparent 0 4px,rgba(108,117,125,.35) 4px 6px)"></i>– Ngoài thời gian làm việc</span><span><i style="background:#f9dbde;box-shadow:inset 4px 0 0 #dc3545"></i>Nghỉ tuần vượt mức</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ann">Từ đây chạy y như xếp tay: kiểm tra “Chưa xếp” khi Công khai (LC-137), cảnh báo nghỉ tuần và duyệt ASM (LC-102).</div>
+</div>
+
+<!-- 7 RULES -->
+<div class="screen">
+  <div class="cap"><span class="n">7</span>Quy tắc kiểm tra khi Kiểm tra file / Nhập</div>
+  <div class="frame" style="background:#fff;padding:14px 18px">
+    <table class="res" style="margin-top:0">
+      <tr><th style="width:40%">Kiểm tra</th><th>Nếu sai</th></tr>
+      <tr><td>Ô Mã phiếu (B2) là 1 phiếu đã chọn trong wizard; đơn vị, kỳ khớp</td><td>Lỗi cả sheet</td></tr>
+      <tr><td>Cột ngày đúng kỳ, đủ, đúng thứ tự (đọc dòng ngày ẩn)</td><td>Lỗi cả sheet</td></tr>
+      <tr><td>ID dòng (cột ẩn) là nhân viên đang có trên lưới phiếu; dòng thêm tay không có ID</td><td>Lỗi dòng</td></tr>
+      <tr><td>Giá trị là Mã ca đang hoạt động trong danh sách ô lưới cho chọn, hoặc NT</td><td>Lỗi ô</td></tr>
+      <tr><td>Ô đã công khai (LC-117)</td><td>Giữ nguyên giá trị → bỏ qua; khác → lỗi ô</td></tr>
+      <tr><td>Ngày đã qua; hôm nay chỉ cho ô đang trống (LC-138)</td><td>Lỗi ô</td></tr>
+      <tr><td>Ngày nghỉ lễ, ngày có đơn nghỉ đã duyệt</td><td>Theo đúng quy tắc của lưới</td></tr>
+      <tr><td>Nghỉ tuần vượt mức (LC-102)</td><td>Không chặn; tạo cảnh báo, giải trình trước khi Công khai</td></tr>
+      <tr><td>Ghi từng ô bằng đúng hàm <code>set_grid_cell</code> của lưới, cả phiếu trong 1 transaction</td><td>Có lỗi thì hoàn lại, không ghi ô nào của phiếu đó</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="open">
+  <h2>Cần chốt</h2>
+  <ol>
+    <li><b>Ô trống khi nhập lại:</b> giữ nguyên ca dự thảo đang có (đề xuất) hay xóa?</li>
+    <li><b>Ai được xuất / nhập:</b> đề xuất đúng quyền ghi phiếu (người phân ca của đơn vị, kể cả người được ủy quyền LC-104).</li>
+    <li><b>Mã ca gõ chữ thường</b> (<code>lh.05</code>): đề xuất tự đổi sang chữ hoa rồi so, không báo lỗi.</li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>

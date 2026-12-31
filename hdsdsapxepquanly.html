@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn Sắp xếp quản lý – K&amp;G HRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#06392A; --g800:#0A4A35; --g700:#0F5C42; --g600:#167452; --g500:#1F8A62;
+  --g100:#E3F1EA; --g50:#F2F8F4;
+  --gold:#C9A24B; --gold50:#FBF5E6;
+  --ink:#16231D; --ink2:#43534B; --ink3:#6B7A72; --line:#DCE6E0; --bg:#F7FAF8; --card:#FFFFFF;
+  --red:#B42318; --red50:#FDECEA; --amber:#9A6700; --amber50:#FFF6DB; --blue:#1D5FA8; --blue50:#E8F1FB;
+  --r:14px; --shadow:0 1px 2px rgba(6,57,42,.06),0 6px 20px rgba(6,57,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--g600)}
+b,strong{font-weight:600;color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,rgba(201,162,75,.25),transparent 60%),linear-gradient(135deg,var(--g900),var(--g700) 60%,var(--g600));color:#fff;padding:44px max(20px,env(safe-area-inset-left,0px)) 88px}
+.hero-in{max-width:1180px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase;opacity:.95}
+.brand .dot{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--g800);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:0}
+.hero h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:18px 0 12px;font-weight:800;letter-spacing:-.01em}
+.hero p.lead{max-width:760px;font-size:17px;opacity:.92;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1180px;margin:-56px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.toc{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 10px;max-height:calc(100vh - 32px);overflow:auto}
+nav.toc .t{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;padding:4px 10px 8px}
+nav.toc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink2);padding:7px 10px;border-radius:9px;font-size:14px;font-weight:500}
+nav.toc a .n{width:22px;height:22px;flex:none;border-radius:7px;background:var(--g50);color:var(--g700);display:grid;place-items:center;font-size:11.5px;font-weight:700}
+nav.toc a:hover{background:var(--g50);color:var(--g800)}
+nav.toc a.on{background:var(--g700);color:#fff}
+nav.toc a.on .n{background:rgba(255,255,255,.2);color:#fff}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px 32px;margin-bottom:22px;scroll-margin-top:16px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sec-h .num{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--g700),var(--g500));color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.sec-h h2{margin:0;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--ink3);margin:0 0 20px 56px;font-size:14.5px}
+h3{font-size:17.5px;margin:26px 0 10px;font-weight:700;color:var(--g800)}
+h4{font-size:15.5px;margin:18px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+
+/* ---------- COMPONENTS ---------- */
+.btn{display:inline-block;background:var(--g700);color:#fff;border-radius:6px;padding:1px 8px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn.l{background:#fff;color:var(--g700);border:1px solid var(--g500)}
+.st{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--g100);color:var(--g800);white-space:nowrap}
+.st.y{background:var(--amber50);color:var(--amber)}
+.st.r{background:var(--red50);color:var(--red)}
+.st.b{background:var(--blue50);color:var(--blue)}
+.st.k{background:#EEF1EF;color:var(--ink2)}
+.path{font-family:inherit;background:var(--g50);border:1px solid var(--g100);border-radius:6px;padding:1px 8px;font-size:13.5px;color:var(--g800);font-weight:500;white-space:nowrap}
+
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.flow .s{position:relative;background:var(--g50);border:1px solid var(--g100);border-radius:12px;padding:14px 12px 12px}
+.flow .s .i{width:30px;height:30px;border-radius:9px;background:var(--g700);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-bottom:8px}
+.flow .s b{display:block;font-size:14px;line-height:1.3;margin-bottom:4px}
+.flow .s span{font-size:12.5px;color:var(--ink3);line-height:1.4;display:block}
+.flow .s:not(:last-child)::after{content:"";position:absolute;right:-9px;top:26px;width:8px;height:8px;border-top:2px solid var(--g500);border-right:2px solid var(--g500);transform:rotate(45deg)}
+
+.callout{border-radius:12px;padding:14px 16px 14px 48px;margin:14px 0;position:relative;font-size:14.8px}
+.callout::before{position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.callout b:first-child{display:block;margin-bottom:2px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.tip{background:var(--g50);border:1px solid var(--g100)} .tip::before{content:"✓";background:var(--g600)}
+.warn{background:var(--amber50);border:1px solid #F3DFA2} .warn::before{content:"!";background:#C08A00}
+.stop{background:var(--red50);border:1px solid #F5C2BD} .stop::before{content:"✕";background:var(--red)}
+.info{background:var(--blue50);border:1px solid #C9DCF3} .info::before{content:"i";background:var(--blue)}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px}
+.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:var(--g100);color:var(--g800);font-weight:700;display:grid;place-items:center;font-size:13px}
+.steps .res{display:block;margin-top:6px;font-size:14px;color:var(--g700);background:var(--g50);border-radius:8px;padding:6px 10px}
+.steps .res::before{content:"→ Kết quả: ";font-weight:600}
+
+.tbl{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.3px;min-width:560px}
+th{background:var(--g800);color:#fff;text-align:left;font-weight:600;padding:10px 12px;font-size:13.5px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#FAFCFB}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;min-width:0}
+.card h4{margin-top:0;display:flex;align-items:center;gap:8px}
+.card .tag{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--g600)}
+.card.hl{border-color:var(--g500);background:linear-gradient(180deg,var(--g50),#fff)}
+
+.lane{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.lane .ar{color:var(--g500);font-weight:700}
+.lane-note{font-size:13px;color:var(--ink3);margin:2px 0 14px}
+
+.formula{background:var(--g900);color:#fff;border-radius:12px;padding:16px 18px;font-size:15px;margin:12px 0}
+.formula div{margin:4px 0}
+.formula b{color:#F4D58D}
+
+details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g600);font-weight:700;font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding:0 16px 14px;color:var(--ink2)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--g700);border-color:var(--g700);color:#fff}
+.tabp{display:none}.tabp.on{display:block}
+
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+footer{text-align:center;color:var(--ink3);font-size:13px;padding:10px 0 30px}
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:18px;width:44px;height:44px;border-radius:12px;background:var(--g700);color:#fff;border:0;box-shadow:var(--shadow);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc .t{width:100%}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow .s:nth-child(3)::after{display:none}
+}
+@media (max-width:640px){
+  section{padding:22px 18px}
+  .sec-sub{margin-left:0}
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow .s::after{display:none}
+  nav.toc a{font-size:13px;padding:6px 8px}
+}
+@media print{nav.toc,.totop{display:none}.wrap{display:block;margin-top:0}.hero{padding-bottom:30px}section{box-shadow:none;break-inside:avoid}}
+
+figure.shot{margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+figure.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+figure.shot figcaption{font-size:13px;color:var(--ink3);padding:8px 14px;border-top:1px solid var(--line);background:var(--g50)}
+.lb{position:fixed;inset:0;background:rgba(6,30,22,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.who{display:inline-block;background:var(--gold50);color:#7A5B12;border:1px solid #EBD9A6;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;margin:0 0 10px}
+.steps .ref{font-size:12.5px;color:var(--ink3);margin-top:4px;display:block}
+td ul{margin:0;padding-left:18px}
+.path{white-space:normal}.grid2>*,.flow>*{min-width:0}</style></head>
+<body>
+<header class="hero"><div class="hero-in"><div class="brand"><span class="dot">K&amp;G</span> K&amp;G HRM · Quản lý tổ chức</div><h1>Hướng dẫn sử dụng Sắp xếp quản lý</h1><p class="lead">Đổi quản lý trực tiếp khối Back-office và ASM / SRM phụ trách showroom khối Sales: ai làm, bấm gì, hệ thống xử lý ra sao.</p><div class="chips"><span class="chip">Môi trường: dev-kg.vdx.vn</span><span class="chip">Cập nhật: 31/12/2026</span></div></div></header><div class="wrap"><nav class="toc" id="toc"><div class="t">Mục lục</div><a href="#s1"><span class="n">1</span>Tổng quan</a><a href="#s2"><span class="n">2</span>Truy cập và cấu hình</a><a href="#s3"><span class="n">3</span>Phiếu sắp xếp quản lý (Back-office)</a><a href="#s4"><span class="n">4</span>Phiếu phân công phụ trách showroom (Sales)</a><a href="#s5"><span class="n">5</span>Duyệt, từ chối, hủy</a><a href="#s6"><span class="n">6</span>Áp dụng theo ngày và lịch sử</a><a href="#s7"><span class="n">7</span>Kết quả kiểm thử (nội bộ)</a></nav><main><section id="s1"><div class="sec-h"><div class="num">1</div><h2>Tổng quan</h2></div>
+<h3>1.1. Mục đích</h3><p>Đổi <b>quản lý trực tiếp</b> (khối Back-office) và <b>người phụ trách showroom</b> ASM / SRM (khối Sales) theo ngày hiệu lực, có duyệt và lưu lịch sử <b>Từ ngày – Đến ngày</b>. Nhân viên <b>không bị điều chuyển</b> đơn vị.</p>
+<h3>1.2. Hai loại phiếu</h3>
+<div class="grid2"><div class="card hl"><div class="tag">Khối Back-office</div><h4>Phiếu sắp xếp quản lý</h4><p>Chọn <b>một đơn vị</b>, mỗi dòng một nhân viên: Quản lý hiện tại → Quản lý mới.</p></div>
+<div class="card hl"><div class="tag">Khối Sales</div><h4>Phiếu phân công phụ trách showroom</h4><p>Chọn <b>một vai trò</b> (ASM hoặc SRM), mỗi dòng một người: showroom đang phụ trách → showroom sau điều chỉnh.</p></div></div>
+<h3>1.3. Luồng chung</h3>
+<div class="flow"><div class="s"><div class="i">1</div><b>Khai báo</b><span>Lý do, vai trò ASM/SRM, người duyệt</span></div><div class="s"><div class="i">2</div><b>Lập phiếu</b><span>Lưu nháp</span></div><div class="s"><div class="i">3</div><b>Gửi duyệt</b><span>Hệ thống kiểm tra</span></div><div class="s"><div class="i">4</div><b>Duyệt</b><span>Ghi lịch sử</span></div><div class="s"><div class="i">5</div><b>Đến ngày</b><span>Job 00:05 áp dụng</span></div><div class="s"><div class="i">6</div><b>Tra cứu</b><span>Hai màn lịch sử</span></div></div><h3>1.4. Trạng thái phiếu</h3><div class="tbl"><table><tr><th>Trạng thái</th><th>Ý nghĩa</th><th>Làm được gì</th></tr><tr><td><span class="st k">Nháp</span></td><td>Đang soạn</td><td>Sửa; Gửi duyệt; Xóa phiếu nháp (nếu chưa từng gửi)</td></tr><tr><td><span class="st y">Chờ duyệt</span></td><td>Đã gửi, khóa nội dung</td><td>Người duyệt: Phê duyệt / Từ chối</td></tr><tr><td><span class="st ">Đã duyệt</span></td><td>Đã ghi lịch sử</td><td>Chỉ xem</td></tr><tr><td><span class="st r">Từ chối</span></td><td>Người duyệt trả lại kèm lý do</td><td>Sửa và Gửi duyệt lại, hoặc Hủy phiếu</td></tr><tr><td><span class="st k">Đã huỷ</span></td><td>Bỏ phiếu đã từng gửi duyệt</td><td>Chỉ xem</td></tr></table></div></section><section id="s2"><div class="sec-h"><div class="num">2</div><h2>Truy cập và cấu hình</h2></div><div class="who">Người thực hiện: Quản trị hệ thống</div><h3>2.1. Đường dẫn menu</h3><div class="tbl"><table><tr><th>Menu</th><th>Dùng để</th></tr><tr><td><span class="path">Quản lý tổ chức › Sắp xếp quản lý › Khối Back-office › Phiếu sắp xếp quản lý</span></td><td>Lập, duyệt phiếu BO</td></tr><tr><td><span class="path">… › Khối Back-office › Lịch sử quản lý trực tiếp</span></td><td>Xem ai quản lý ai, từ ngày nào</td></tr><tr><td><span class="path">… › Khối Sales › Phiếu phân công phụ trách showroom</span></td><td>Lập, duyệt phiếu Sales</td></tr><tr><td><span class="path">… › Khối Sales › Lịch sử phụ trách showroom</span></td><td>Xem ai phụ trách showroom nào</td></tr></table></div><h3>2.2. Khai báo trước khi dùng</h3><ol class="steps"><li><span class="path">Quản lý tổ chức › Vị trí công việc › 1 - Chức danh</span>: chọn <b>Vai trò phụ trách showroom</b> (ASM – Quản lý khu vực / SRM – Cửa hàng trưởng) cho đúng chức danh.<span class="res">Chỉ nhân viên có chức danh đã gán vai trò mới chọn được trên phiếu Sales. Thiếu bước này thì danh sách người trống.</span></li><li><span class="path">Quản lý tổ chức › Cấu hình › Lý do sắp xếp quản lý</span> và <span class="path">Lý do phân công showroom</span>: kiểm tra danh mục lý do.<span class="res">Đã có sẵn 5 lý do cho mỗi loại (LDQ001–005, LDS001–005).</span></li><li><span class="path">Quản lý tổ chức › Cấu hình › Phân quyền duyệt › 2 - Cấu hình phê duyệt</span>: kiểm tra <b>Sắp xếp quản lý: Trưởng đơn vị</b> và <b>Phân công showroom: Giám đốc Kênh</b>.<span class="res">Một cấp duyệt. Mặc định: Trưởng đơn vị của nhân viên.</span></li><li>Đơn vị của phiếu BO có <b>Trưởng đơn vị đã có tài khoản</b>; showroom là đơn vị loại Điểm bán, nằm trong đơn vị loại Khu vực.<span class="res">Thiếu Trưởng đơn vị có tài khoản thì không gửi duyệt được phiếu BO.</span></li></ol><div class="callout warn"><b>Không đổi cấu hình duyệt khi còn phiếu Chờ duyệt</b><p>Đổi người duyệt lúc này làm phiếu đang chờ mất nút Phê duyệt (MS-123).</p></div></section><section id="s3"><div class="sec-h"><div class="num">3</div><h2>Phiếu sắp xếp quản lý (Back-office)</h2></div><div class="who">Người thực hiện: Người lập phiếu (Nhân sự)</div><h3>3.1. Lập và gửi duyệt</h3><ol class="steps"><li>Vào <span class="path">Khối Back-office › Phiếu sắp xếp quản lý</span>, bấm <span class="btn">Mới</span>.<span class="res">Công ty, Người lập, Ngày yêu cầu tự điền.</span></li><li>Chọn <b>Đơn vị</b>, <b>Ngày hiệu lực</b>, <b>Lý do</b>; nhập Ghi chú nếu cần.<span class="res">Hiện <b>Đường dẫn cơ cấu</b>. Đơn vị bị khóa khi phiếu đã có dòng.</span></li><li>Tab <b>Nhân viên</b>: Thêm một dòng, chọn <b>Nhân viên</b> (chỉ người thuộc đơn vị đã chọn).<span class="res">Tự điền Vị trí, Chức danh, <b>Quản lý hiện tại</b>, Từ ngày = Ngày hiệu lực.</span></li><li>Chọn <b>Quản lý mới</b> (người cùng công ty, khác chính nhân viên). Sửa <b>Từ ngày</b> từng dòng nếu khác.<span class="res">Cột <b>Cảnh báo</b> nhắc: <i>Quản lý khác đơn vị</i>, <i>Trùng QL hiện tại</i>.</span></li><li>Tab <b>Theo quản lý (trước / sau)</b>: rà số nhân viên trước – sau của từng quản lý.</li><li><span class="btn">Lưu</span> rồi <span class="btn">Gửi duyệt</span>, xác nhận.<span class="res">Phiếu sang <b>Chờ duyệt</b>, người duyệt nhận hoạt động nhắc.</span></li></ol><h3>3.2. Hệ thống chặn khi gửi duyệt hoặc lưu</h3><ul><li>Thiếu Đơn vị, Lý do hoặc không có dòng nào.</li><li>Dòng thiếu Quản lý mới; Quản lý mới là chính nhân viên, hoặc trùng quản lý hiện tại.</li><li>Một nhân viên xuất hiện hai lần; nhân viên ngoài đơn vị.</li><li>Tạo vòng quản lý (A quản lý B, B quản lý A).</li><li>Nhân viên đang nằm trong một phiếu Chờ duyệt khác.</li><li>Từ ngày lùi trước một lịch sử sinh ra từ phiếu khác.</li><li>Đơn vị chưa có Trưởng đơn vị có tài khoản.</li></ul><div class="callout stop"><b>Chưa được chọn Từ ngày lùi hoặc trùng ngày bắt đầu của quản lý đang hiệu lực</b><p>Hệ thống vẫn cho duyệt nhưng <b>xóa mất</b> dòng lịch sử quản lý cũ (MS-119, mức Cao). Trước khi lập phiếu, mở Lịch sử quản lý trực tiếp và chọn Từ ngày <b>sau</b> Từ ngày của dòng Đang hiệu lực.</p></div><h3>3.3. Logic khi duyệt</h3><div class="tbl"><table><tr><th>Trường hợp</th><th>Hệ thống làm gì</th></tr><tr><td>Từ ngày = hôm nay</td><td>Đóng quản lý cũ vào ngày liền trước, mở quản lý mới, đổi ngay Quản lý trực tiếp trên hồ sơ. Dòng phiếu: <b>Đã áp dụng</b>.</td></tr><tr><td>Từ ngày tương lai</td><td>Ghi sẵn lịch sử <b>Chưa hiệu lực</b>; dòng phiếu <b>Chờ đến ngày hiệu lực</b>; hồ sơ giữ quản lý cũ đến ngày đó.</td></tr><tr><td>Một phiếu nhiều Từ ngày</td><td>Mỗi dòng chạy theo ngày của dòng đó.</td></tr><tr><td>Đơn từ gửi trước ngày hiệu lực</td><td>Theo thiết kế: quản lý cũ duyệt nốt (chưa kiểm).</td></tr></table></div><div class="formula"><div><b>Ví dụ:</b> NV1 đổi QL cũ → QL mới, Từ ngày 05/01/2027, duyệt ngày 31/12/2026.</div><div>QL cũ: đến <b>04/01/2027</b> · QL mới: từ <b>05/01/2027</b></div></div></section><section id="s4"><div class="sec-h"><div class="num">4</div><h2>Phiếu phân công phụ trách showroom (Sales)</h2></div><div class="who">Người thực hiện: Người lập phiếu (Nhân sự)</div><h3>4.1. Nguyên tắc</h3><ul><li>Một phiếu chỉ đổi <b>một vai trò</b> (ASM hoặc SRM).</li><li>Mỗi showroom tại một thời điểm có đúng <b>1 ASM và 1 SRM</b>. Showroom bỏ khỏi người này phải giao cho người khác.</li><li>Một người phụ trách được nhiều showroom, kể cả showroom <b>ngoài khu vực</b> của mình. Showroom <b>không đổi khu vực</b>.</li><li><b>Đến ngày</b> để trống = lâu dài; có Đến ngày = tạm thời, hết hạn tự trả về người trước.</li></ul><h3>4.2. Lập và gửi duyệt</h3><ol class="steps"><li>Vào <span class="path">Khối Sales › Phiếu phân công phụ trách showroom</span>, bấm <span class="btn">Mới</span>.</li><li>Chọn <b>Vai trò</b>, <b>Ngày hiệu lực</b>, <b>Lý do</b>.<span class="res">Vai trò bị khóa khi phiếu đã có dòng.</span></li><li>Tab <b>Phân công theo người</b>: thêm dòng, chọn <b>ASM</b> (hoặc <b>SRM</b>).<span class="res">Cột <b>Showroom đang phụ trách</b> tự hiện.</span></li><li>Chỉnh <b>Showroom sau điều chỉnh</b> (thêm hoặc bỏ tag), nhập <b>Từ ngày</b>, <b>Đến ngày</b> nếu tạm thời.<span class="res">Cột <b>Cảnh báo</b> hiện số SR trước → sau, SR nhận thêm, chuyển đi, ngoài khu vực chính, quản lý thêm.</span></li><li><span class="btn">Lưu</span>.<span class="res">Lấy showroom từ người khác thì hệ thống <b>tự thêm dòng</b> cho người đó (chữ mờ, không sửa được).</span></li><li>Rà tab <b>Thay đổi theo showroom</b> (mỗi showroom: người hiện tại → người mới) và tab <b>Ảnh hưởng quản lý trực tiếp</b>.</li><li><span class="btn">Gửi duyệt</span>, xác nhận.<span class="res">Phiếu sang <b>Chờ duyệt</b>.</span></li></ol><h3>4.3. Hệ thống chặn</h3><ul><li>Phiếu trống hoặc không có thay đổi nào.</li><li>Một showroom giao cho hai người; một người khai hai dòng.</li><li>Người không đúng vai trò; đơn vị chọn không phải showroom.</li><li>Đến ngày nhỏ hơn Từ ngày.</li><li>Showroom bỏ ra mà chưa có người nhận.</li><li>Showroom + vai trò đang nằm trong phiếu Chờ duyệt khác.</li><li>Từ ngày lùi trước một phân công đã có.</li></ul><h3>4.4. Logic quản lý trực tiếp tự đổi theo</h3><div class="tbl"><table><tr><th>Đối tượng</th><th>Quản lý trực tiếp</th><th>Đã kiểm</th></tr><tr><td>SRM</td><td>ASM của <b>cửa hàng chính</b></td><td><span class="st ">Đạt</span></td></tr><tr><td>Nhân viên showroom</td><td>SRM của showroom (theo thiết kế)</td><td><span class="st y">Chưa kiểm</span></td></tr><tr><td>Nhân viên mới vào showroom</td><td>Chưa tự gán SRM (theo thiết kế, chờ K&amp;G xác nhận)</td><td><span class="st y">Chưa kiểm</span></td></tr></table></div><h3>4.5. Ví dụ: ASM kiêm thêm showroom của khu vực khác, có thời hạn</h3><p>Khu vực 1: SR1, SR2 (ASM một). Khu vực 2: SR3 (ASM hai, SRM 3). Giao ASM một kiêm SR3 từ 10/01 đến 20/01/2027.</p><div class="tbl"><table><tr><th>Thời gian</th><th>ASM của SR3</th><th>Quản lý trực tiếp của SRM 3</th></tr><tr><td>đến 09/01</td><td>ASM hai</td><td>ASM hai</td></tr><tr><td>10/01 – 20/01</td><td>ASM một (<b>Ngoài khu vực</b>)</td><td>ASM một</td></tr><tr><td>từ 21/01</td><td>ASM hai (tự trả về)</td><td>ASM hai</td></tr></table></div><div class="callout info"><b>Ý nghĩa cho KPI</b><p>Lịch sử ghi theo showroom và khoảng ngày, nên KPI showroom tính được đúng người theo từng giai đoạn. SR3 vẫn thuộc khu vực 2. Công thức KPI không nằm trong chức năng này.</p></div></section><section id="s5"><div class="sec-h"><div class="num">5</div><h2>Duyệt, từ chối, hủy</h2></div><div class="who">Người thực hiện: Người được cấu hình duyệt; người lập phiếu</div><h3>5.1. Phê duyệt / Từ chối</h3><ol class="steps"><li>Mở danh sách phiếu, lọc <b>Chờ tôi duyệt</b>, mở phiếu.<span class="res">Tab <b>Lịch sử phê duyệt</b> cho biết ai đang duyệt.</span></li><li>Bấm <span class="btn">Phê duyệt</span> và xác nhận, hoặc <span class="btn">Từ chối</span> và nhập lý do.<span class="res">Duyệt: ghi lịch sử. Từ chối: phiếu sang <b>Từ chối</b>, hiện lý do.</span></li></ol><h3>5.2. Sau khi bị từ chối / bỏ phiếu</h3><div class="tbl"><table><tr><th>Nút</th><th>Hiện khi</th><th>Kết quả</th></tr><tr><td><span class="btn">Gửi duyệt</span></td><td>Nháp hoặc Từ chối</td><td>Gửi lại sau khi sửa</td></tr><tr><td><span class="btn">Hủy phiếu</span></td><td>Phiếu đã từng gửi duyệt, đang Nháp / Từ chối</td><td>Nhập Lý do hủy → Đã huỷ</td></tr><tr><td><span class="btn">Xóa phiếu nháp</span></td><td>Nháp, chưa từng gửi duyệt</td><td>Xóa hẳn</td></tr></table></div><div class="callout warn"><b>Ô "Người phê duyệt" có thể hiện sai</b><p>Khi cấu hình duyệt khác mặc định, ô này vẫn hiện Trưởng đơn vị / trưởng Kênh. Xem người duyệt thật ở tab Lịch sử phê duyệt (MS-120).</p></div></section><section id="s6"><div class="sec-h"><div class="num">6</div><h2>Áp dụng theo ngày và lịch sử</h2></div><div class="who">Người thực hiện: Hệ thống; mọi người tra cứu</div><h3>6.1. Job hằng ngày</h3><p>Lúc <b>00:05</b>, hệ thống áp dụng các dòng đến Từ ngày và trả về các phụ trách tạm thời đã hết Đến ngày.</p><div class="callout warn"><b>Chưa nghiệm thu</b><p>Job đang bật trên dev; kết quả áp dụng đúng ngày sẽ kiểm sau 00:05 ngày 01/01/2027.</p></div><h3>6.2. Lịch sử quản lý trực tiếp</h3><p>Nhân viên, Đơn vị, Đường dẫn cơ cấu, Chức danh, Quản lý trực tiếp, Từ ngày, Đến ngày, Chứng từ, Nguồn, Trạng thái. Lọc / nhóm theo nhân viên, quản lý, đơn vị.</p><h3>6.3. Lịch sử phụ trách showroom</h3><p>Showroom, Khu vực, Vai trò, Người phụ trách, Phạm vi, Từ ngày, Đến ngày, Chứng từ, Trạng thái. Có khung lọc theo Khu vực bên trái.</p><div class="tbl"><table><tr><th>Phạm vi</th><th>Ý nghĩa</th></tr><tr><td>Trong khu vực / Ngoài khu vực</td><td>ASM phụ trách showroom thuộc / không thuộc khu vực của mình</td></tr><tr><td>Cửa hàng chính / Quản lý thêm</td><td>SRM: showroom chính / showroom kiêm</td></tr></table></div><div class="tbl"><table><tr><th>Trạng thái lịch sử</th><th>Ý nghĩa</th></tr><tr><td><span class="st b">Chưa hiệu lực</span></td><td>Đã duyệt, chưa tới Từ ngày</td></tr><tr><td><span class="st ">Đang hiệu lực</span></td><td>Đang áp dụng</td></tr><tr><td><span class="st k">Hết hạn</span></td><td>Đã qua Đến ngày</td></tr></table></div><div class="callout info"><b>Lưu ý</b><p>Lịch sử do hệ thống ghi khi duyệt phiếu. Nút "Mới" trên hai màn này không dùng (MS-121).</p></div></section><section id="s7"><div class="sec-h"><div class="num">7</div><h2>Kết quả kiểm thử (nội bộ)</h2></div><p>Môi trường dev-kg.vdx.vn, ngày 31/12/2026, dữ liệu TEST-SXQL.</p><div class="tbl"><table><tr><th>Chức năng</th><th>Kết quả</th><th>Ghi chú</th></tr><tr><td>BO: kiểm tra dữ liệu khi lập / gửi duyệt</td><td><span class="st ">Đạt</span></td><td>Trừ lùi ngày (MS-119)</td></tr><tr><td>BO: duyệt, ghi lịch sử hôm nay và tương lai</td><td><span class="st y">Đạt, còn lỗi</span></td><td>MS-119</td></tr><tr><td>Sales: kiểm tra dữ liệu</td><td><span class="st ">Đạt</span></td><td></td></tr><tr><td>Sales: tự thêm dòng người bị lấy showroom</td><td><span class="st ">Đạt</span></td><td></td></tr><tr><td>Sales: kiêm showroom ngoài khu vực, có Đến ngày (ghi lịch)</td><td><span class="st ">Đạt</span></td><td></td></tr><tr><td>SRM đổi quản lý theo ASM (ghi lịch)</td><td><span class="st ">Đạt</span></td><td></td></tr><tr><td>Phê duyệt / Từ chối / Hủy</td><td><span class="st y">Đạt, còn lỗi</span></td><td>MS-120, MS-123</td></tr><tr><td>Giao diện phiếu và lịch sử</td><td><span class="st y">Đạt, còn lỗi</span></td><td>MS-121, MS-122</td></tr><tr><td>Áp dụng và tự trả về đúng ngày (job 00:05)</td><td><span class="st k">Chưa kiểm</span></td><td>Kiểm sau 00:05 ngày 01/01/2027</td></tr><tr><td>Người duyệt theo cấu hình mặc định (phiếu showroom)</td><td><span class="st k">Chưa kiểm</span></td><td></td></tr><tr><td>Quyền người dùng thường, thông báo, khóa kỳ công, nghỉ việc, import</td><td><span class="st k">Chưa kiểm</span></td><td>Để đợt sau</td></tr></table></div><h3>Lỗi đang mở</h3><div class="tbl"><table><tr><th>Mã</th><th>Mức</th><th>Lỗi</th><th>Trạng thái (31/12)</th><th>Cách tránh khi dùng</th></tr><tr><td>MS-119</td><td><span class="st r">Cao</span></td><td>Duyệt phiếu BO lùi ngày làm mất lịch sử quản lý cũ</td><td>Đang xử lý</td><td>Không chọn Từ ngày ≤ Từ ngày đang hiệu lực</td></tr><tr><td>MS-120</td><td>Trung bình</td><td>Ô Người phê duyệt không theo cấu hình</td><td>Đang xử lý</td><td>Xem tab Lịch sử phê duyệt</td></tr><tr><td>MS-123</td><td>Trung bình</td><td>Đổi cấu hình duyệt làm phiếu chờ mất nút Phê duyệt</td><td>Mới</td><td>Duyệt hết phiếu rồi mới đổi cấu hình</td></tr><tr><td>MS-121</td><td>Thấp</td><td>Màn Lịch sử còn nút Mới</td><td>Đang xử lý</td><td>Không dùng nút này</td></tr><tr><td>MS-122</td><td>Thấp</td><td>Tiêu đề "New", thiếu dấu bắt buộc ở Đơn vị, Lý do</td><td>Đang xử lý</td><td>Chọn đủ trước khi gửi duyệt</td></tr></table></div></section><footer>K&amp;G HRM · Hướng dẫn Sắp xếp quản lý · Cập nhật 31/12/2026</footer></main></div>
+<div class="lb" id="lb"><img alt=""></div>
+<button class="totop" id="totop" aria-label="Lên đầu trang">↑</button>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('#toc a'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function onScroll(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});document.getElementById('totop').classList.toggle('show',window.scrollY>600)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+var lb=document.getElementById('lb');document.querySelectorAll('figure.shot img').forEach(function(i){i.addEventListener('click',function(){lb.querySelector('img').src=i.src;lb.classList.add('on')})});
+lb.addEventListener('click',function(){lb.classList.remove('on')});
+})();
+</script>
+</body></html>
